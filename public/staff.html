@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DesInk Workspace — Hệ thống Nội bộ Nhân viên &amp; Quản lý</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>window.DESINK_PORTAL = 'STAFF';</script>
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Auth View (Staff Login / Register / Forgot / OTP) -->
+  <div id="auth-root" class="auth-root hidden"></div>
+
+  <!-- Main Application Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng nội bộ"></aside>
+    <div class="main-surface">
+      <header id="topbar" class="topbar"></header>
+      <main id="view-root" class="view-root"></main>
+    </div>
+  </div>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" class="back-to-top" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- Modal Container -->
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- Internal Staff & Admin Scripts ONLY (Customer views are NOT loaded here) -->
+  <script src="js/data.js"></script>
+  <script src="js/views-shared.js"></script>
+  <script src="js/views-auth.js"></script>
+  <script src="js/views-staff.js"></script>
+  <script src="js/views-admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

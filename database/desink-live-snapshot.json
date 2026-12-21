@@ -1,0 +1,4048 @@
+{
+  "version": 183,
+  "db": {
+    "users": [
+      {
+        "id": "KH01",
+        "code": "#KH01",
+        "name": "Nguyễn Văn A",
+        "email": "nguyenvana@gmail.com",
+        "phone": "0900100001",
+        "passwordHash": "$2b$10$r4aqnvdsnk",
+        "role": "CUSTOMER",
+        "status": "ACTIVE",
+        "position": "Khách hàng",
+        "failedLoginCount": 0,
+        "lockedUntil": null,
+        "createdAt": "2026-08-12T08:00:00Z",
+        "addresses": [
+          {
+            "id": "ADDR1",
+            "receiver": "Nguyễn Văn A",
+            "phone": "0900100001",
+            "detail": "123 Đường ABC, Phường DEF, TP.HCM",
+            "isDefault": true
+          },
+          {
+            "id": "ADDR2",
+            "receiver": "Nguyễn Văn A (Công ty)",
+            "phone": "0900100001",
+            "detail": "97 Man Thiện, Hiệp Phú, Thủ Đức, TP.HCM",
+            "isDefault": false
+          }
+        ],
+        "isDemo": true
+      },
+      {
+        "id": "NV02",
+        "code": "#NV02",
+        "name": "Lê Minh Tuấn",
+        "email": "sales@desink.vn",
+        "phone": "0900200001",
+        "passwordHash": "$2b$10$r4aqnvdsnk",
+        "role": "SALES",
+        "status": "ACTIVE",
+        "position": "Nhân viên Sales",
+        "failedLoginCount": 0,
+        "lockedUntil": null,
+        "createdAt": "2026-05-01T08:00:00Z",
+        "addresses": [],
+        "isDemo": true
+      },
+      {
+        "id": "NV01",
+        "code": "#NV01",
+        "name": "Trần Thị B",
+        "email": "designer@desink.vn",
+        "phone": "0900300001",
+        "passwordHash": "$2b$10$r4aqnvdsnk",
+        "role": "DESIGNER",
+        "status": "ACTIVE",
+        "position": "Thiết kế",
+        "failedLoginCount": 0,
+        "lockedUntil": null,
+        "createdAt": "2026-05-05T08:00:00Z",
+        "addresses": [],
+        "isDemo": true
+      },
+      {
+        "id": "NV03",
+        "code": "#NV03",
+        "name": "Phạm Hoàng Nam",
+        "email": "produce@desink.vn",
+        "phone": "0900400001",
+        "passwordHash": "$2b$10$r4aqnvdsnk",
+        "role": "PRODUCE",
+        "status": "ACTIVE",
+        "position": "Sản xuất & Kho",
+        "failedLoginCount": 0,
+        "lockedUntil": null,
+        "createdAt": "2026-05-10T08:00:00Z",
+        "addresses": [],
+        "isDemo": true
+      },
+      {
+        "id": "NV00",
+        "code": "#NV00",
+        "name": "Quách Học Kỳ",
+        "email": "admin@desink.vn",
+        "phone": "0900500001",
+        "passwordHash": "$2b$10$r4aqnvdsnk",
+        "role": "ADMIN",
+        "status": "ACTIVE",
+        "position": "Quản lý xưởng",
+        "failedLoginCount": 0,
+        "lockedUntil": null,
+        "createdAt": "2026-04-01T08:00:00Z",
+        "addresses": [],
+        "isDemo": true
+      },
+      {
+        "id": "KH02",
+        "code": "#KH02",
+        "name": "Hoàng Việt Anh",
+        "email": "vietanh@gmail.com",
+        "phone": "0912345678",
+        "passwordHash": "$2b$10$r4aqnvdsnk",
+        "role": "CUSTOMER",
+        "status": "ACTIVE",
+        "position": "Khách hàng",
+        "failedLoginCount": 0,
+        "lockedUntil": null,
+        "createdAt": "2026-08-20T09:30:00Z",
+        "addresses": [
+          {
+            "id": "ADDR3",
+            "receiver": "Hoàng Việt Anh",
+            "phone": "0912345678",
+            "detail": "45 Nguyễn Đình Chiểu, Quận 1, TP.HCM",
+            "isDefault": true
+          }
+        ],
+        "isDemo": true
+      },
+      {
+        "id": "KHRVW9QK",
+        "code": "#KH03",
+        "name": "Lê Netlify KH",
+        "email": "nl.kh@test.vn",
+        "phone": "0933111222",
+        "passwordHash": "$2b$10$sm11pxdsnk",
+        "role": "CUSTOMER",
+        "isDemo": false,
+        "status": "ACTIVE",
+        "position": "Khách hàng",
+        "failedLoginCount": 0,
+        "lockedUntil": null,
+        "createdAt": "2026-12-20T14:35:12.671Z",
+        "addresses": []
+      },
+      {
+        "id": "NVQ1XYNP",
+        "code": "#NV05",
+        "name": "Lê Netlify Sales",
+        "email": "nl.sales@test.vn",
+        "phone": "0922111222",
+        "passwordHash": "$2b$10$sm11pxdsnk",
+        "role": "SALES",
+        "isDemo": false,
+        "status": "ACTIVE",
+        "position": "Nhân viên Sales",
+        "failedLoginCount": 0,
+        "lockedUntil": null,
+        "createdAt": "2026-12-20T14:35:43.238Z",
+        "addresses": []
+      },
+      {
+        "id": "KH9TD637",
+        "code": "#KH04",
+        "name": "ggggggggggg",
+        "email": "",
+        "phone": "0900000000",
+        "passwordHash": "$2b$10$sm11pxdsnk",
+        "role": "CUSTOMER",
+        "isDemo": false,
+        "status": "ACTIVE",
+        "position": "Khách hàng",
+        "failedLoginCount": 0,
+        "lockedUntil": null,
+        "createdAt": "2026-12-20T15:37:07.826Z",
+        "addresses": []
+      },
+      {
+        "id": "KHSQIYJW",
+        "code": "#KH05",
+        "name": "Kiểm Thử Flow",
+        "email": "",
+        "phone": "0987612345",
+        "passwordHash": "$2b$10$xcjoz3dsnk",
+        "role": "CUSTOMER",
+        "isDemo": false,
+        "status": "ACTIVE",
+        "position": "Khách hàng",
+        "failedLoginCount": 0,
+        "lockedUntil": null,
+        "createdAt": "2026-12-20T15:58:52.940Z",
+        "addresses": []
+      },
+      {
+        "id": "KHBREXO3",
+        "code": "#KH06",
+        "name": "ggggggggggg",
+        "email": "",
+        "phone": "0901111111",
+        "passwordHash": "$2b$10$x50bxzdsnk",
+        "role": "CUSTOMER",
+        "isDemo": false,
+        "status": "ACTIVE",
+        "position": "Khách hàng",
+        "failedLoginCount": 0,
+        "lockedUntil": null,
+        "createdAt": "2026-12-20T16:02:18.526Z",
+        "addresses": []
+      }
+    ],
+    "products": [
+      {
+        "id": "TS01",
+        "sku": "#TS01",
+        "name": "Áo đồng phục polo \"FORGET\"",
+        "category": "Áo polo",
+        "fabric": "Cotton 100%",
+        "color": "Xanh nhạt phối xanh navy",
+        "price": 199000,
+        "status": "Hết hàng",
+        "isActive": true,
+        "featured": true,
+        "materialId": "VT01",
+        "image": "assets/images/polo-forget.png",
+        "description": "Form oversize trẻ trung, cổ polo bo dệt chắc chắn, thấm hút mồ hôi tốt phù hợp đồng phục lớp và sự kiện."
+      },
+      {
+        "id": "TS02",
+        "sku": "#TS02",
+        "name": "Áo đồng phục polo \"CRIMSON\"",
+        "category": "Áo polo",
+        "fabric": "CVC 65/35",
+        "color": "Trắng phối đỏ đô",
+        "price": 199000,
+        "status": "Còn hàng",
+        "isActive": true,
+        "featured": true,
+        "materialId": "VT01",
+        "image": "assets/images/polo-burgundy.png",
+        "description": "Thiết kế raglan tay đỏ đô nổi bật, logo in sắc nét bền màu sau nhiều lần giặt."
+      },
+      {
+        "id": "TS03",
+        "sku": "#TS03",
+        "name": "Áo đồng phục polo \"Together FOREVER\"",
+        "category": "Áo polo",
+        "fabric": "Cá sấu poly",
+        "color": "Navy phối kem",
+        "price": 215000,
+        "status": "Còn hàng",
+        "isActive": true,
+        "featured": true,
+        "materialId": "VT01",
+        "image": "assets/images/polo-forever.png",
+        "description": "Dải ngang ngực phối màu kem hiện đại, thích hợp in typo kỷ niệm nhóm hoặc câu lạc bộ."
+      },
+      {
+        "id": "TS04",
+        "sku": "#TS04",
+        "name": "Áo đồng phục polo \"A3 CLASSIC\"",
+        "category": "Áo polo",
+        "fabric": "Cotton 100%",
+        "color": "Kem phối xanh rêu",
+        "price": 199000,
+        "status": "Còn hàng",
+        "isActive": true,
+        "featured": true,
+        "materialId": "VT01",
+        "image": "assets/images/polo-green.png",
+        "description": "Phong cách retro tối giản, chất vải mịn nhẹ không nhăn, giữ form tốt."
+      },
+      {
+        "id": "TS05",
+        "sku": "#TS05",
+        "name": "Áo đồng phục polo \"A1 SWEET\"",
+        "category": "Áo polo",
+        "fabric": "Cotton 100%",
+        "color": "Hồng pastel phối trắng",
+        "price": 199000,
+        "status": "Còn hàng",
+        "isActive": true,
+        "featured": true,
+        "materialId": "VT01",
+        "image": "assets/images/polo-pink.png",
+        "description": "Cổ chữ V năng động, tông hồng pastel nổi bật khi chụp ảnh kỷ yếu hoặc team building."
+      },
+      {
+        "id": "TS06",
+        "sku": "#TS06",
+        "name": "Áo thun vải cotton đen (Phôi)",
+        "category": "Áo thun",
+        "fabric": "Cotton 100%",
+        "color": "Đen",
+        "price": 199000,
+        "status": "Còn hàng",
+        "isActive": true,
+        "featured": false,
+        "materialId": "VT02",
+        "image": "assets/images/blank-tee-black.png",
+        "description": "Phôi áo thun cotton 2 chiều dày dặn 250gsm, tối ưu cho in DTG, in lụa và in chuyển nhiệt."
+      },
+      {
+        "id": "TS07",
+        "sku": "#TS07",
+        "name": "Áo thun thiết kế \"HÀ NỘI STREET\"",
+        "category": "Áo thun",
+        "fabric": "Cotton 100%",
+        "color": "Đen",
+        "price": 239000,
+        "status": "Còn hàng",
+        "isActive": true,
+        "featured": false,
+        "materialId": "VT02",
+        "image": "assets/images/mockup-hanoi.png",
+        "description": "Mẫu áo minh họa công nghệ in DTG đa sắc độ nét cao 300 DPI chuẩn màu CMYK."
+      },
+      {
+        "id": "TS08",
+        "sku": "#TS08",
+        "name": "Áo thun sự kiện Cotton PE",
+        "category": "Áo thun",
+        "fabric": "PE",
+        "color": "Trắng",
+        "price": 129000,
+        "status": "Còn hàng",
+        "isActive": true,
+        "featured": false,
+        "materialId": "VT03",
+        "image": "assets/images/hero-banner.png",
+        "description": "Phôi áo tiết kiệm chi phí cho đơn số lượng lớn, chạy sự kiện hoặc hội trại."
+      },
+      {
+        "id": "TS09",
+        "sku": "#TS09",
+        "name": "Áo polo đồng phục cao cấp",
+        "category": "Áo polo",
+        "fabric": "Cá sấu poly",
+        "color": "Xanh dương",
+        "price": 360000,
+        "status": "Còn hàng",
+        "isActive": true,
+        "featured": false,
+        "materialId": "VT01",
+        "image": "assets/images/polo-forget.png",
+        "description": "Phiên bản polo cao cấp may đo theo yêu cầu doanh nghiệp, có sẵn bo cổ chống giãn."
+      },
+      {
+        "id": "TS10",
+        "sku": "#TS10",
+        "name": "Áo thun mẫu thử (Chưa phát sinh đơn)",
+        "category": "Áo thun",
+        "fabric": "CVC 65/35",
+        "color": "Xám tiêu",
+        "price": 155000,
+        "status": "Còn hàng",
+        "isActive": true,
+        "featured": false,
+        "materialId": "VT03",
+        "image": "assets/images/blank-tee-black.png",
+        "description": "Sản phẩm mẫu mới tạo chưa có đơn hàng nào để minh họa cơ chế Hard Delete vs Soft Delete."
+      }
+    ],
+    "materials": [
+      {
+        "id": "VT01",
+        "code": "#VT01",
+        "name": "Áo polo vải cotton",
+        "type": "Phôi áo",
+        "unit": "Áo",
+        "stock": 210,
+        "minThreshold": 200
+      },
+      {
+        "id": "VT02",
+        "code": "#VT02",
+        "name": "Áo thun vải cotton đen",
+        "type": "Phôi áo",
+        "unit": "Áo",
+        "stock": 400,
+        "minThreshold": 100
+      },
+      {
+        "id": "VT03",
+        "code": "#VT03",
+        "name": "Áo thun phôi PE trắng",
+        "type": "Phôi áo",
+        "unit": "Áo",
+        "stock": 320,
+        "minThreshold": 80
+      },
+      {
+        "id": "VT04",
+        "code": "#VT04",
+        "name": "Mực in nhiệt CMYK",
+        "type": "Mực in",
+        "unit": "Lít",
+        "stock": 208.86,
+        "minThreshold": 10
+      },
+      {
+        "id": "VT05",
+        "code": "#VT05",
+        "name": "Decal ép nhiệt PU",
+        "type": "Decal",
+        "unit": "Cuộn",
+        "stock": 16,
+        "minThreshold": 8
+      },
+      {
+        "id": "VT06",
+        "code": "#VT06",
+        "name": "Túi zip đóng gói DesInk",
+        "type": "Đóng gói",
+        "unit": "Cái",
+        "stock": 800,
+        "minThreshold": 150
+      }
+    ],
+    "restockRequests": [],
+    "inventoryLogs": [
+      {
+        "id": "LOG1T5V6L",
+        "materialId": "VT02",
+        "materialName": "Áo thun vải cotton đen",
+        "type": "Xuất kho",
+        "qty": 5,
+        "supplier": "In lại #DH0134",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Tự động xuất phôi bổ sung do lỗi QC (Bong tróc mực)",
+        "isDemoData": false,
+        "createdAt": "2026-12-20T16:15:29.295Z"
+      },
+      {
+        "id": "LOGRV646V",
+        "materialId": "VT02",
+        "materialName": "Áo thun vải cotton đen",
+        "type": "Xuất kho",
+        "qty": 39,
+        "supplier": "In lại #DH0134",
+        "staffName": "Quách Học Kỳ",
+        "note": "Tự động xuất phôi bổ sung do lỗi QC (Bong tróc mực)",
+        "isDemoData": false,
+        "createdAt": "2026-12-20T16:07:03.023Z"
+      },
+      {
+        "id": "LOGONQ8V4",
+        "materialId": "VT02",
+        "materialName": "Áo thun vải cotton đen",
+        "type": "Xuất kho",
+        "qty": 1,
+        "supplier": "In lại #DH0134",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Tự động xuất phôi bổ sung do lỗi QC (Sai vị trí in)",
+        "isDemoData": false,
+        "createdAt": "2026-12-20T16:05:50.619Z"
+      },
+      {
+        "id": "LOGBUOXZ1",
+        "materialId": "VT04",
+        "materialName": "Mực in nhiệt CMYK",
+        "type": "Xuất kho",
+        "qty": 0.07,
+        "supplier": "Đơn #DH0134",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Xuất mực ước tính cho 5 áo",
+        "createdAt": "2026-12-20T16:05:33.460Z",
+        "isDemoData": false
+      },
+      {
+        "id": "LOGADF8QL",
+        "materialId": "VT02",
+        "materialName": "Áo thun vải cotton đen",
+        "type": "Xuất kho",
+        "qty": 5,
+        "supplier": "Đơn #DH0134",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Xuất phôi tự động cho đơn #DH0134",
+        "createdAt": "2026-12-20T16:05:33.460Z",
+        "isDemoData": false
+      },
+      {
+        "id": "LOG5BZKXY",
+        "materialId": "VT04",
+        "materialName": "Mực in nhiệt CMYK",
+        "type": "Nhập kho",
+        "qty": 200,
+        "supplier": "Dệt May Hòa Thọ",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Nhập bổ sung vật tư.",
+        "isDemoData": true,
+        "createdAt": "2026-12-20T15:48:01.275Z"
+      },
+      {
+        "id": "LOGJZ86V5",
+        "materialId": "VT01",
+        "materialName": "Áo polo vải cotton",
+        "type": "Nhập kho",
+        "qty": 200,
+        "supplier": "Dệt May Hòa Thọ",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Nhập bổ sung vật tư.",
+        "isDemoData": true,
+        "createdAt": "2026-12-20T15:47:59.171Z"
+      },
+      {
+        "id": "LOG61WX50",
+        "materialId": "VT05",
+        "materialName": "Decal ép nhiệt PU",
+        "type": "Nhập kho",
+        "qty": 10,
+        "supplier": "Dệt May Hòa Thọ",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Nhập bổ sung vật tư.",
+        "isDemoData": true,
+        "createdAt": "2026-12-20T15:47:51.166Z"
+      },
+      {
+        "id": "LOG9RM4PU",
+        "materialId": "VT01",
+        "materialName": "Áo polo vải cotton",
+        "type": "Nhập kho",
+        "qty": 5,
+        "supplier": "Dệt May Hòa Thọ",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Nhập bổ sung vật tư.",
+        "isDemoData": true,
+        "createdAt": "2026-12-20T15:47:49.492Z"
+      },
+      {
+        "id": "LOGB3Y5T8",
+        "materialId": "VT04",
+        "materialName": "Mực in nhiệt CMYK",
+        "type": "Xuất kho",
+        "qty": 0.07,
+        "supplier": "Đơn #DH0132",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Xuất mực ước tính cho 5 áo",
+        "createdAt": "2026-12-20T15:47:30.341Z",
+        "isDemoData": false
+      },
+      {
+        "id": "LOGFCRUDY",
+        "materialId": "VT01",
+        "materialName": "Áo polo vải cotton",
+        "type": "Xuất kho",
+        "qty": 5,
+        "supplier": "Đơn #DH0132",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Xuất phôi tự động cho đơn #DH0132",
+        "createdAt": "2026-12-20T15:47:30.341Z",
+        "isDemoData": false
+      },
+      {
+        "id": "LOGNZYIWK",
+        "materialId": "VT01",
+        "materialName": "Áo polo vải cotton",
+        "type": "Nhập kho",
+        "qty": 10,
+        "supplier": "Dệt May Hòa Thọ",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Nhập bổ sung vật tư.",
+        "isDemoData": true,
+        "createdAt": "2026-12-20T15:46:29.642Z"
+      },
+      {
+        "id": "LOGKDXEOI",
+        "materialId": "VT04",
+        "materialName": "Mực in nhiệt CMYK",
+        "type": "Xuất kho",
+        "qty": 9,
+        "supplier": "Đơn #DH0128",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Xuất mực ước tính cho 600 áo",
+        "createdAt": "2026-12-20T14:56:05.113Z",
+        "isDemoData": false
+      },
+      {
+        "id": "LOGWJFKQT",
+        "materialId": "VT01",
+        "materialName": "Áo polo vải cotton",
+        "type": "Xuất kho",
+        "qty": 600,
+        "supplier": "Đơn #DH0128",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Xuất phôi tự động cho đơn #DH0128",
+        "createdAt": "2026-12-20T14:56:05.113Z",
+        "isDemoData": false
+      },
+      {
+        "id": "LOGG41X5A",
+        "materialId": "VT01",
+        "materialName": "Áo polo vải cotton",
+        "type": "Nhập kho",
+        "qty": 480,
+        "supplier": "Dệt May Hòa Thọ",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Nhập bổ sung vật tư.",
+        "isDemoData": true,
+        "createdAt": "2026-12-20T14:53:14.712Z"
+      },
+      {
+        "id": "LOG1",
+        "materialId": "VT02",
+        "materialName": "Áo thun vải cotton đen",
+        "type": "Xuất kho",
+        "qty": 5,
+        "supplier": "Đơn #DH0123",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Xuất phôi cho sản xuất #DH0123",
+        "createdAt": "2026-09-27T08:30:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "LOG2",
+        "materialId": "VT01",
+        "materialName": "Áo polo vải cotton",
+        "type": "Nhập kho",
+        "qty": 150,
+        "supplier": "Dệt May Hòa Thọ",
+        "staffName": "Phạm Hoàng Nam",
+        "note": "Nhập bổ sung đầu tháng",
+        "createdAt": "2026-09-18T14:20:00Z",
+        "isDemoData": true
+      }
+    ],
+    "pricingRules": [
+      {
+        "id": "PR1",
+        "printType": "In nhiệt",
+        "minQty": 1,
+        "maxQty": 19,
+        "unitPrintFee": 35000
+      },
+      {
+        "id": "PR2",
+        "printType": "In nhiệt",
+        "minQty": 20,
+        "maxQty": 99,
+        "unitPrintFee": 25000
+      },
+      {
+        "id": "PR3",
+        "printType": "In nhiệt",
+        "minQty": 100,
+        "maxQty": 9999,
+        "unitPrintFee": 18000
+      },
+      {
+        "id": "PR4",
+        "printType": "In lụa",
+        "minQty": 1,
+        "maxQty": 19,
+        "unitPrintFee": 30000
+      },
+      {
+        "id": "PR5",
+        "printType": "In lụa",
+        "minQty": 20,
+        "maxQty": 99,
+        "unitPrintFee": 20000
+      },
+      {
+        "id": "PR6",
+        "printType": "In lụa",
+        "minQty": 100,
+        "maxQty": 9999,
+        "unitPrintFee": 12000
+      },
+      {
+        "id": "PR7",
+        "printType": "In kỹ thuật số (DTG)",
+        "minQty": 1,
+        "maxQty": 19,
+        "unitPrintFee": 55000
+      },
+      {
+        "id": "PR8",
+        "printType": "In kỹ thuật số (DTG)",
+        "minQty": 20,
+        "maxQty": 99,
+        "unitPrintFee": 42000
+      },
+      {
+        "id": "PR9",
+        "printType": "In kỹ thuật số (DTG)",
+        "minQty": 100,
+        "maxQty": 9999,
+        "unitPrintFee": 32000
+      },
+      {
+        "id": "PR10",
+        "printType": "In decal phản quang",
+        "minQty": 1,
+        "maxQty": 9999,
+        "unitPrintFee": 45000
+      }
+    ],
+    "vouchers": [
+      {
+        "id": "VC1",
+        "code": "DESINK10",
+        "type": "PERCENT",
+        "value": 10,
+        "maxDiscount": 200000,
+        "minOrder": 500000,
+        "startDate": "2026-01-01",
+        "endDate": "2027-12-31",
+        "maxUses": 100,
+        "usedCount": 12,
+        "status": "ACTIVE"
+      },
+      {
+        "id": "VC2",
+        "code": "GIAM50K",
+        "type": "FIXED",
+        "value": 50000,
+        "maxDiscount": 50000,
+        "minOrder": 300000,
+        "startDate": "2026-01-01",
+        "endDate": "2027-12-31",
+        "maxUses": 50,
+        "usedCount": 8,
+        "status": "ACTIVE"
+      },
+      {
+        "id": "VC3",
+        "code": "FREESHIP",
+        "type": "FIXED",
+        "value": 25000,
+        "maxDiscount": 25000,
+        "minOrder": 200000,
+        "startDate": "2026-01-01",
+        "endDate": "2027-12-31",
+        "maxUses": 200,
+        "usedCount": 34,
+        "status": "ACTIVE"
+      },
+      {
+        "id": "VC4",
+        "code": "OLD2025",
+        "type": "PERCENT",
+        "value": 15,
+        "maxDiscount": 150000,
+        "minOrder": 400000,
+        "startDate": "2025-01-01",
+        "endDate": "2025-12-31",
+        "maxUses": 50,
+        "usedCount": 50,
+        "status": "EXPIRED"
+      }
+    ],
+    "orders": [
+      {
+        "id": "DH0134",
+        "code": "#DH0134",
+        "isDemoData": false,
+        "customerId": "KHBREXO3",
+        "customerName": "ggggggggggg",
+        "customerPhone": "0901111111",
+        "productId": "TS06",
+        "productName": "Áo thun vải cotton đen (Phôi)",
+        "productCategory": "Áo thun",
+        "fabric": "Cotton 100%",
+        "color": "Đỏ đô",
+        "printType": "In nhiệt",
+        "printPosition": "Mặt trước",
+        "sizes": {
+          "S": 1,
+          "M": 2,
+          "L": 2,
+          "XL": 0,
+          "2XL": 0
+        },
+        "totalQty": 5,
+        "unitPrice": 199000,
+        "printFeePerUnit": 35000,
+        "designFee": 100000,
+        "shippingFee": 25000,
+        "shippingMethod": "Giao hàng tiêu chuẩn",
+        "paymentMethod": "Chuyển khoản ngân hàng",
+        "discountAmount": 0,
+        "voucherCode": "",
+        "depositPercent": 30,
+        "depositAmount": 388500,
+        "depositPaid": true,
+        "remainingPaid": true,
+        "totalAmount": 1295000,
+        "dueDate": "2027-01-03",
+        "address": "123 Đường ABC, Phường DEF, TP.HCM",
+        "note": "[Mặt trước]: aaaaaaaaaaaaa",
+        "referenceImages": [
+          "assets/images/blank-tee-black.png"
+        ],
+        "status": "DANG_QC",
+        "progress": 100,
+        "qcStatus": "FAIL",
+        "trackingCode": "",
+        "carrier": "",
+        "materialReserved": true,
+        "thieuVatTu": false,
+        "assignedDesignerId": "NV01",
+        "assignedDesignerName": "Trần Thị B",
+        "versions": [
+          {
+            "version": 1,
+            "label": "Phiên bản 1",
+            "createdAt": "2026-12-20T16:04:29.984Z",
+            "author": "Trần Thị B",
+            "note": "Bản thiết kế hoàn chỉnh 4 góc.",
+            "vectorFile": "DH0134-v1.ai",
+            "angles": {
+              "front": "assets/images/mockup-hanoi.png",
+              "back": "assets/images/mockup-hanoi.png",
+              "right": "assets/images/mockup-hanoi.png",
+              "left": "assets/images/mockup-hanoi.png"
+            },
+            "customerFeedback": "aaaaaaaaaaaaaaaaa",
+            "isFinal": false
+          },
+          {
+            "version": 2,
+            "label": "Phiên bản 2",
+            "createdAt": "2026-12-20T16:05:04.836Z",
+            "author": "Trần Thị B",
+            "note": "Bản thiết kế hoàn chỉnh 4 góc.",
+            "vectorFile": "DH0134-v2.ai",
+            "angles": {
+              "front": "assets/images/mockup-hanoi.png",
+              "back": "assets/images/mockup-hanoi.png",
+              "right": "assets/images/mockup-hanoi.png",
+              "left": "assets/images/mockup-hanoi.png"
+            },
+            "customerFeedback": "",
+            "isFinal": true
+          }
+        ],
+        "history": [
+          {
+            "status": "CHO_XAC_NHAN",
+            "label": "Đã gửi yêu cầu thiết kế mới",
+            "time": "2026-12-20T16:03:18.049Z",
+            "note": "SL: 5 áo (S(1), M(2), L(2)) · In nhiệt · Mặt trước."
+          },
+          {
+            "status": "CHO_THANH_TOAN_COC",
+            "label": "Sales đã lập báo giá & hóa đơn cọc",
+            "time": "2026-12-20T16:03:38.674Z",
+            "note": "Tổng ước tính 1.295.000đ. Cọc 30%: 388.500đ."
+          },
+          {
+            "status": "CHO_THIET_KE",
+            "label": "Đã thanh toán cọc (388.500đ)",
+            "time": "2026-12-20T16:03:59.759Z",
+            "note": "Xác nhận webhook thanh toán thành công qua Chuyển khoản ngân hàng. Tự động phân công cho Trần Thị B."
+          },
+          {
+            "status": "CHO_DUYET_MAU",
+            "label": "Designer đã gửi Phiên bản 1",
+            "time": "2026-12-20T16:04:29.984Z",
+            "note": "File in gốc: DH0134-v1.ai. Chờ khách hàng kiểm duyệt."
+          },
+          {
+            "status": "YEU_CAU_CHINH_SUA",
+            "label": "Khách yêu cầu chỉnh sửa Phiên bản 1",
+            "time": "2026-12-20T16:04:56.035Z",
+            "note": "aaaaaaaaaaaaaaaaa"
+          },
+          {
+            "status": "CHO_DUYET_MAU",
+            "label": "Designer đã gửi Phiên bản 2",
+            "time": "2026-12-20T16:05:04.836Z",
+            "note": "File in gốc: DH0134-v2.ai. Chờ khách hàng kiểm duyệt."
+          },
+          {
+            "status": "DA_DUYET_MAU",
+            "label": "Khách hàng đã duyệt mẫu (Phiên bản 2)",
+            "time": "2026-12-20T16:05:08.399Z",
+            "note": "Đã khóa file chuẩn in Is_Final = TRUE (DH0134-v2.ai). Chờ khách xác nhận đặt hàng sản xuất."
+          },
+          {
+            "status": "CHO_SAN_XUAT",
+            "label": "Đặt hàng & thanh toán hoàn tất",
+            "time": "2026-12-20T16:05:18.774Z",
+            "note": "SL: 5 (S(1), M(2), L(2)). Đã thanh toán 906.500đ."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Bắt đầu sản xuất & xuất kho vật tư",
+            "time": "2026-12-20T16:05:33.461Z",
+            "note": "Phạm Hoàng Nam đã tiếp nhận file chuẩn in và bắt đầu sản xuất."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Hoàn thành công đoạn: Chuẩn bị phôi & File in (25%)",
+            "time": "2026-12-20T16:05:34.854Z",
+            "note": "Phạm Hoàng Nam xác nhận hoàn tất công đoạn Chuẩn bị phôi & File in."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Hoàn thành công đoạn: Đang in ấn (50%)",
+            "time": "2026-12-20T16:05:35.257Z",
+            "note": "Phạm Hoàng Nam xác nhận hoàn tất công đoạn Đang in ấn."
+          },
+          {
+            "status": "LOI_SAN_XUAT_IN_LAI",
+            "label": "Báo lỗi QC (1 áo - Sai vị trí in)",
+            "time": "2026-12-20T16:05:50.619Z",
+            "note": "Cần in lại sản phẩm lỗi. Đã tạo lệnh xuất phôi bù để in lại."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Bắt đầu sản xuất & xuất kho vật tư",
+            "time": "2026-12-20T16:05:52.764Z",
+            "note": "Phạm Hoàng Nam đã tiếp nhận file chuẩn in và bắt đầu sản xuất."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Hoàn thành công đoạn: Sấy & Ép nhiệt (75%)",
+            "time": "2026-12-20T16:05:54.326Z",
+            "note": "Phạm Hoàng Nam xác nhận hoàn tất công đoạn Sấy & Ép nhiệt."
+          },
+          {
+            "status": "DANG_QC",
+            "label": "Hoàn tất in ấn (100%) — Chuyển sang QC",
+            "time": "2026-12-20T16:05:54.921Z",
+            "note": "Phạm Hoàng Nam hoàn thành tất cả công đoạn in, chuyển sang kiểm tra chất lượng (QC)."
+          },
+          {
+            "status": "LOI_SAN_XUAT_IN_LAI",
+            "label": "Báo lỗi QC (39 áo - Bong tróc mực)",
+            "time": "2026-12-20T16:07:03.023Z",
+            "note": "Cần in lại sản phẩm lỗi. Đã tạo lệnh xuất phôi bù để in lại."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Bắt đầu sản xuất & xuất kho vật tư",
+            "time": "2026-12-20T16:07:08.733Z",
+            "note": "Quách Học Kỳ đã tiếp nhận file chuẩn in và bắt đầu sản xuất."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Hoàn thành công đoạn: Sấy & Ép nhiệt (75%)",
+            "time": "2026-12-20T16:07:09.328Z",
+            "note": "Quách Học Kỳ xác nhận hoàn tất công đoạn Sấy & Ép nhiệt."
+          },
+          {
+            "status": "DANG_QC",
+            "label": "Hoàn tất in ấn (100%) — Chuyển sang QC",
+            "time": "2026-12-20T16:07:09.894Z",
+            "note": "Quách Học Kỳ hoàn thành tất cả công đoạn in, chuyển sang kiểm tra chất lượng (QC)."
+          },
+          {
+            "status": "LOI_SAN_XUAT_IN_LAI",
+            "label": "Báo lỗi QC (5 áo - Bong tróc mực)",
+            "time": "2026-12-20T16:15:29.295Z",
+            "note": "Cần in lại sản phẩm lỗi. Đã tạo lệnh xuất phôi bù để in lại."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Bắt đầu sản xuất & xuất kho vật tư",
+            "time": "2026-12-20T16:15:43.201Z",
+            "note": "Phạm Hoàng Nam đã tiếp nhận file chuẩn in và bắt đầu sản xuất."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Hoàn thành công đoạn: Sấy & Ép nhiệt (75%)",
+            "time": "2026-12-20T16:15:44.691Z",
+            "note": "Phạm Hoàng Nam xác nhận hoàn tất công đoạn Sấy & Ép nhiệt."
+          },
+          {
+            "status": "DANG_QC",
+            "label": "Hoàn tất in ấn (100%) — Chuyển sang QC",
+            "time": "2026-12-20T16:15:47.204Z",
+            "note": "Phạm Hoàng Nam hoàn thành tất cả công đoạn in, chuyển sang kiểm tra chất lượng (QC)."
+          }
+        ],
+        "cancelRequest": null,
+        "reviewed": false,
+        "createdAt": "2026-12-20T16:03:18.049Z"
+      },
+      {
+        "id": "DH0133",
+        "code": "#DH0133",
+        "isDemoData": false,
+        "customerId": "KHSQIYJW",
+        "customerName": "Kiểm Thử Flow",
+        "customerPhone": "0987612345",
+        "productId": "TS06",
+        "productName": "Áo thun vải cotton đen (Phôi)",
+        "productCategory": "Áo thun",
+        "fabric": "Cotton 100%",
+        "color": "Đen",
+        "printType": "In nhiệt",
+        "printPosition": "Mặt trước",
+        "sizes": {
+          "S": 1,
+          "M": 2,
+          "L": 2,
+          "XL": 0,
+          "2XL": 0
+        },
+        "totalQty": 5,
+        "unitPrice": 199000,
+        "printFeePerUnit": 35000,
+        "designFee": 100000,
+        "shippingFee": 25000,
+        "shippingMethod": "Giao hàng tiêu chuẩn",
+        "paymentMethod": "Chuyển khoản ngân hàng",
+        "discountAmount": 0,
+        "voucherCode": "",
+        "depositPercent": 30,
+        "depositAmount": 0,
+        "depositPaid": false,
+        "remainingPaid": false,
+        "totalAmount": 0,
+        "dueDate": "2027-01-03",
+        "address": "123 Đường ABC, Phường DEF, TP.HCM",
+        "note": "[Mặt trước]: Logo nhỏ trước ngực màu trắng",
+        "referenceImages": [
+          "assets/images/blank-tee-black.png"
+        ],
+        "status": "CHO_XAC_NHAN",
+        "progress": 0,
+        "qcStatus": "PENDING",
+        "trackingCode": "",
+        "carrier": "",
+        "materialReserved": false,
+        "thieuVatTu": false,
+        "assignedDesignerId": "NV01",
+        "assignedDesignerName": "Trần Thị B",
+        "versions": [],
+        "history": [
+          {
+            "status": "CHO_XAC_NHAN",
+            "label": "Đã gửi yêu cầu thiết kế mới",
+            "time": "2026-12-20T15:59:02.702Z",
+            "note": "SL: 5 áo (S(1), M(2), L(2)) · In nhiệt · Mặt trước."
+          }
+        ],
+        "cancelRequest": null,
+        "reviewed": false,
+        "createdAt": "2026-12-20T15:59:02.702Z"
+      },
+      {
+        "id": "DH0132",
+        "code": "#DH0132",
+        "isDemoData": false,
+        "customerId": "KH9TD637",
+        "customerName": "ggggggggggg",
+        "customerPhone": "0900000000",
+        "productId": "TS01",
+        "productName": "Áo đồng phục polo \"FORGET\"",
+        "productCategory": "Áo polo",
+        "fabric": "Cotton 100%",
+        "color": "Trắng",
+        "printType": "In nhiệt",
+        "printPosition": "Mặt trước",
+        "sizes": {
+          "S": 1,
+          "M": 2,
+          "L": 2,
+          "XL": 0,
+          "2XL": 0
+        },
+        "totalQty": 5,
+        "unitPrice": 199000,
+        "printFeePerUnit": 35000,
+        "designFee": 100000,
+        "shippingFee": 0,
+        "shippingMethod": "Nhận tại cửa hàng",
+        "paymentMethod": "Ví điện tử",
+        "discountAmount": 0,
+        "voucherCode": "",
+        "depositPercent": 30,
+        "depositAmount": 388500,
+        "depositPaid": true,
+        "remainingPaid": true,
+        "totalAmount": 1270000,
+        "dueDate": "2027-01-03",
+        "address": "123 Đường ABC, Phường DEF, TP.HCM",
+        "note": "",
+        "referenceImages": [
+          "assets/images/polo-forget.png"
+        ],
+        "status": "HOAN_TAT",
+        "progress": 100,
+        "qcStatus": "PASS",
+        "trackingCode": "GHN4693756",
+        "carrier": "GHN",
+        "materialReserved": true,
+        "thieuVatTu": false,
+        "assignedDesignerId": "NV01",
+        "assignedDesignerName": "Trần Thị B",
+        "versions": [
+          {
+            "version": 1,
+            "label": "Phiên bản 1",
+            "createdAt": "2026-12-20T15:41:30.824Z",
+            "author": "Trần Thị B",
+            "note": "Bản thiết kế hoàn chỉnh 4 góc.",
+            "vectorFile": "DH0132-v1.ai",
+            "angles": {
+              "front": "assets/images/mockup-hanoi.png",
+              "back": "assets/images/mockup-hanoi.png",
+              "right": "assets/images/mockup-hanoi.png",
+              "left": "assets/images/mockup-hanoi.png"
+            },
+            "customerFeedback": "ffffffffffffffffffff",
+            "isFinal": false
+          },
+          {
+            "version": 2,
+            "label": "Phiên bản 2",
+            "createdAt": "2026-12-20T15:42:30.883Z",
+            "author": "Trần Thị B",
+            "note": "Bản thiết kế hoàn chỉnh 4 góc.",
+            "vectorFile": "DH0132-v2.ai",
+            "angles": {
+              "front": "assets/images/mockup-hanoi.png",
+              "back": "assets/images/mockup-hanoi.png",
+              "right": "assets/images/mockup-hanoi.png",
+              "left": "assets/images/mockup-hanoi.png"
+            },
+            "customerFeedback": "",
+            "isFinal": true
+          }
+        ],
+        "history": [
+          {
+            "status": "CHO_XAC_NHAN",
+            "label": "Đã gửi yêu cầu thiết kế mới",
+            "time": "2026-12-20T15:40:15.306Z",
+            "note": "SL: 5 áo (S(1), M(2), L(2)) · In nhiệt · Mặt trước."
+          },
+          {
+            "status": "CHO_THANH_TOAN_COC",
+            "label": "Sales đã lập báo giá & hóa đơn cọc",
+            "time": "2026-12-20T15:40:50.357Z",
+            "note": "Tổng ước tính 1.295.000đ. Cọc 30%: 388.500đ."
+          },
+          {
+            "status": "CHO_THIET_KE",
+            "label": "Đã thanh toán cọc (388.500đ)",
+            "time": "2026-12-20T15:41:10.608Z",
+            "note": "Xác nhận webhook thanh toán thành công qua Chuyển khoản ngân hàng. Tự động phân công cho Trần Thị B."
+          },
+          {
+            "status": "CHO_DUYET_MAU",
+            "label": "Designer đã gửi Phiên bản 1",
+            "time": "2026-12-20T15:41:30.824Z",
+            "note": "File in gốc: DH0132-v1.ai. Chờ khách hàng kiểm duyệt."
+          },
+          {
+            "status": "YEU_CAU_CHINH_SUA",
+            "label": "Khách yêu cầu chỉnh sửa Phiên bản 1",
+            "time": "2026-12-20T15:42:12.832Z",
+            "note": "ffffffffffffffffffff"
+          },
+          {
+            "status": "CHO_DUYET_MAU",
+            "label": "Designer đã gửi Phiên bản 2",
+            "time": "2026-12-20T15:42:30.883Z",
+            "note": "File in gốc: DH0132-v2.ai. Chờ khách hàng kiểm duyệt."
+          },
+          {
+            "status": "DA_DUYET_MAU",
+            "label": "Khách hàng đã duyệt mẫu (Phiên bản 2)",
+            "time": "2026-12-20T15:45:40.833Z",
+            "note": "Đã khóa file chuẩn in Is_Final = TRUE (DH0132-v2.ai). Chờ khách xác nhận đặt hàng sản xuất."
+          },
+          {
+            "status": "CHO_SAN_XUAT",
+            "label": "Đặt hàng & thanh toán hoàn tất",
+            "time": "2026-12-20T15:45:49.982Z",
+            "note": "SL: 5 (S(1), M(2), L(2)). Đã thanh toán 881.500đ."
+          },
+          {
+            "status": "CHO_SAN_XUAT",
+            "label": "Đã đủ vật tư sản xuất",
+            "time": "2026-12-20T15:46:29.642Z",
+            "note": "Sau khi nhập Áo polo vải cotton, đơn đã sẵn sàng bấm Bắt đầu sản xuất."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Bắt đầu sản xuất & xuất kho vật tư",
+            "time": "2026-12-20T15:47:30.342Z",
+            "note": "Phạm Hoàng Nam đã tiếp nhận file chuẩn in và bắt đầu sản xuất."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Hoàn thành công đoạn: Chuẩn bị phôi & File in (25%)",
+            "time": "2026-12-20T15:47:30.653Z",
+            "note": "Phạm Hoàng Nam xác nhận hoàn tất công đoạn Chuẩn bị phôi & File in."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Hoàn thành công đoạn: Đang in ấn (50%)",
+            "time": "2026-12-20T15:47:30.859Z",
+            "note": "Phạm Hoàng Nam xác nhận hoàn tất công đoạn Đang in ấn."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Hoàn thành công đoạn: Sấy & Ép nhiệt (75%)",
+            "time": "2026-12-20T15:47:31.324Z",
+            "note": "Phạm Hoàng Nam xác nhận hoàn tất công đoạn Sấy & Ép nhiệt."
+          },
+          {
+            "status": "DANG_QC",
+            "label": "Hoàn tất in ấn (100%) — Chuyển sang QC",
+            "time": "2026-12-20T15:47:35.358Z",
+            "note": "Phạm Hoàng Nam hoàn thành tất cả công đoạn in, chuyển sang kiểm tra chất lượng (QC)."
+          },
+          {
+            "status": "DANG_GIAO_HANG",
+            "label": "QC Đạt — Đã tạo vận đơn GHN4693756",
+            "time": "2026-12-20T15:47:43.367Z",
+            "note": "Bàn giao đơn vị vận chuyển GHN."
+          },
+          {
+            "status": "HOAN_TAT",
+            "label": "Giao hàng thành công — Hoàn tất đơn",
+            "time": "2026-12-20T16:05:32.384Z",
+            "note": "Khách hàng đã nhận hàng, đơn hàng hoàn tất."
+          }
+        ],
+        "cancelRequest": null,
+        "reviewed": false,
+        "createdAt": "2026-12-20T15:40:15.306Z"
+      },
+      {
+        "id": "DH0131",
+        "code": "#DH0131",
+        "isDemoData": false,
+        "customerId": "KH9TD637",
+        "customerName": "ggggggggggg",
+        "customerPhone": "0900000000",
+        "productId": "TS01",
+        "productName": "Áo đồng phục polo \"FORGET\"",
+        "productCategory": "Áo polo",
+        "fabric": "Cotton 100%",
+        "color": "Trắng",
+        "printType": "In nhiệt",
+        "printPosition": "Mặt trước",
+        "sizes": {
+          "S": 1,
+          "M": 2,
+          "L": 2,
+          "XL": 0,
+          "2XL": 0
+        },
+        "totalQty": 5,
+        "unitPrice": 199000,
+        "printFeePerUnit": 35000,
+        "designFee": 100000,
+        "shippingFee": 25000,
+        "shippingMethod": "Giao hàng tiêu chuẩn",
+        "paymentMethod": "Chuyển khoản ngân hàng",
+        "discountAmount": 0,
+        "voucherCode": "",
+        "depositPercent": 30,
+        "depositAmount": 0,
+        "depositPaid": false,
+        "remainingPaid": false,
+        "totalAmount": 0,
+        "dueDate": "2027-01-03",
+        "address": "123 Đường ABC, Phường DEF, TP.HCM",
+        "note": "",
+        "referenceImages": [
+          "assets/images/polo-forget.png"
+        ],
+        "status": "DA_HUY",
+        "progress": 0,
+        "qcStatus": "PENDING",
+        "trackingCode": "",
+        "carrier": "",
+        "materialReserved": false,
+        "thieuVatTu": false,
+        "assignedDesignerId": "NV01",
+        "assignedDesignerName": "Trần Thị B",
+        "versions": [],
+        "history": [
+          {
+            "status": "CHO_XAC_NHAN",
+            "label": "Đã gửi yêu cầu thiết kế mới",
+            "time": "2026-12-20T15:38:34.141Z",
+            "note": "SL: 5 áo (S(1), M(2), L(2)) · In nhiệt · Mặt trước."
+          },
+          {
+            "status": "CHO_DUYET_HUY",
+            "label": "Khách hàng gửi yêu cầu hủy đơn",
+            "time": "2026-12-20T15:38:43.211Z",
+            "note": "Lý do: aaaaaaaaaaa"
+          },
+          {
+            "status": "DA_HUY",
+            "label": "Admin đã duyệt hủy đơn & hoàn tiền",
+            "time": "2026-12-20T16:06:44.113Z",
+            "note": "Hoàn trả 100% tương đương 0đ."
+          }
+        ],
+        "cancelRequest": {
+          "reason": "aaaaaaaaaaa",
+          "requestedBy": "ggggggggggg",
+          "requestedAt": "2026-12-20T15:38:43.211Z",
+          "refundPercent": 100,
+          "refundAmount": 0,
+          "salesProposed": false,
+          "adminStatus": "APPROVED"
+        },
+        "reviewed": false,
+        "createdAt": "2026-12-20T15:38:34.141Z"
+      },
+      {
+        "id": "DH0130",
+        "code": "#DH0130",
+        "isDemoData": false,
+        "customerId": "KHRVW9QK",
+        "customerName": "Lê Netlify KH",
+        "customerPhone": "0933111222",
+        "productId": "TS06",
+        "productName": "Áo thun vải cotton đen (Phôi)",
+        "productCategory": "Áo thun",
+        "fabric": "Cotton 100%",
+        "color": "Đen",
+        "printType": "In nhiệt",
+        "printPosition": "Mặt trước",
+        "sizes": {
+          "S": 1,
+          "M": 2,
+          "L": 2,
+          "XL": 0,
+          "2XL": 0
+        },
+        "totalQty": 5,
+        "unitPrice": 199000,
+        "printFeePerUnit": 35000,
+        "designFee": 100000,
+        "shippingFee": 25000,
+        "shippingMethod": "Giao hàng tiêu chuẩn",
+        "paymentMethod": "Chuyển khoản ngân hàng",
+        "discountAmount": 0,
+        "voucherCode": "",
+        "depositPercent": 30,
+        "depositAmount": 388500,
+        "depositPaid": false,
+        "remainingPaid": false,
+        "totalAmount": 1295000,
+        "dueDate": "2027-01-03",
+        "address": "123 Đường ABC, Phường DEF, TP.HCM",
+        "note": "Áo polo trắng phối cổ xanh, in logo Netlify trước ngực, size S-XL",
+        "referenceImages": [
+          "assets/images/blank-tee-black.png"
+        ],
+        "status": "CHO_THANH_TOAN_COC",
+        "progress": 0,
+        "qcStatus": "PENDING",
+        "trackingCode": "",
+        "carrier": "",
+        "materialReserved": false,
+        "thieuVatTu": false,
+        "assignedDesignerId": "NV01",
+        "assignedDesignerName": "Trần Thị B",
+        "versions": [],
+        "history": [
+          {
+            "status": "CHO_XAC_NHAN",
+            "label": "Đã gửi yêu cầu thiết kế mới",
+            "time": "2026-12-20T14:35:21.667Z",
+            "note": "SL: 5 áo (S(1), M(2), L(2)) · In nhiệt · Mặt trước."
+          },
+          {
+            "status": "CHO_THANH_TOAN_COC",
+            "label": "Sales đã lập báo giá & hóa đơn cọc",
+            "time": "2026-12-20T14:35:51.328Z",
+            "note": "Tổng ước tính 1.295.000đ. Cọc 30%: 388.500đ."
+          }
+        ],
+        "cancelRequest": null,
+        "reviewed": false,
+        "createdAt": "2026-12-20T14:35:21.667Z"
+      },
+      {
+        "id": "DH0123",
+        "code": "#DH0123",
+        "customerId": "KH01",
+        "customerName": "Nguyễn Văn A",
+        "customerPhone": "0900100001",
+        "productId": "TS06",
+        "productName": "Áo thun vải cotton",
+        "productCategory": "Áo thun",
+        "fabric": "Cotton 100%",
+        "color": "Đen",
+        "printType": "In nhiệt",
+        "printPosition": "Mặt trước",
+        "sizes": {
+          "S": 1,
+          "M": 3,
+          "L": 1,
+          "XL": 0,
+          "2XL": 0
+        },
+        "totalQty": 5,
+        "unitPrice": 199000,
+        "printFeePerUnit": 0,
+        "designFee": 0,
+        "shippingFee": 25000,
+        "shippingMethod": "Giao hàng tiêu chuẩn",
+        "paymentMethod": "Chuyển khoản ngân hàng",
+        "discountAmount": 0,
+        "voucherCode": "",
+        "depositPercent": 30,
+        "depositAmount": 300000,
+        "depositPaid": true,
+        "remainingPaid": true,
+        "totalAmount": 1020000,
+        "dueDate": "2026-10-05",
+        "address": "123 Đường ABC, Phường DEF, TP.HCM",
+        "note": "In sắc nét logo Hà Nội mặt trước.",
+        "referenceImages": [
+          "assets/images/mockup-hanoi.png"
+        ],
+        "status": "HOAN_TAT",
+        "progress": 100,
+        "qcStatus": "PASS",
+        "trackingCode": "GHN6392349",
+        "carrier": "GHN",
+        "materialReserved": true,
+        "thieuVatTu": false,
+        "assignedDesignerId": "NV01",
+        "assignedDesignerName": "Trần Thị B",
+        "versions": [
+          {
+            "version": 1,
+            "label": "Phiên bản 1",
+            "createdAt": "2026-09-23T10:00:00Z",
+            "author": "Trần Thị B",
+            "note": "Bản vẽ nháp mặt trước kích thước A3.",
+            "vectorFile": "DH0123-v1.ai",
+            "angles": {
+              "front": "assets/images/mockup-hanoi.png",
+              "back": "assets/images/blank-tee-black.png",
+              "right": "assets/images/blank-tee-black.png",
+              "left": "assets/images/blank-tee-black.png"
+            },
+            "customerFeedback": "Tăng kích thước chữ HANOI lên 10%.",
+            "isFinal": false
+          },
+          {
+            "version": 2,
+            "label": "Phiên bản 2",
+            "createdAt": "2026-09-24T12:00:00Z",
+            "author": "Trần Thị B",
+            "note": "Đã chỉnh theo phản hồi, chuẩn CMYK 300 DPI.",
+            "vectorFile": "DH0123-final-v2.ai",
+            "angles": {
+              "front": "assets/images/mockup-hanoi.png",
+              "back": "assets/images/blank-tee-black.png",
+              "right": "assets/images/blank-tee-black.png",
+              "left": "assets/images/blank-tee-black.png"
+            },
+            "customerFeedback": "",
+            "isFinal": true
+          }
+        ],
+        "history": [
+          {
+            "status": "CHO_XAC_NHAN",
+            "label": "Yêu cầu thiết kế đã được xác nhận",
+            "time": "2026-09-20T09:00:00Z",
+            "note": "Sales đã tiếp nhận và báo giá cọc 30%."
+          },
+          {
+            "status": "CHO_THANH_TOAN_COC",
+            "label": "Đã thanh toán tiền cọc",
+            "time": "2026-09-20T12:00:00Z",
+            "note": "Nhận 300.000đ qua chuyển khoản QR."
+          },
+          {
+            "status": "DA_DUYET_MAU",
+            "label": "Đã duyệt mẫu thiết kế (v2)",
+            "time": "2026-09-24T12:00:00Z",
+            "note": "Khách hàng xác nhận khóa file in Is_Final."
+          },
+          {
+            "status": "CHO_SAN_XUAT",
+            "label": "Đặt hàng & Thanh toán đủ",
+            "time": "2026-09-26T12:00:00Z",
+            "note": "Cảm ơn bạn đã đặt hàng tại DesInk!"
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Đang sản xuất in ấn (70%)",
+            "time": "2026-09-27T08:30:00Z",
+            "note": "Đã xuất 5 áo phôi & 0.08L mực in."
+          },
+          {
+            "status": "DANG_QC",
+            "label": "Hoàn tất in ấn — Chuyển sang QC",
+            "time": "2026-12-20T14:55:06.660Z",
+            "note": "Tiến độ đạt 100%, chờ kiểm tra chất lượng (QC)."
+          },
+          {
+            "status": "DANG_GIAO_HANG",
+            "label": "QC Đạt — Đã tạo vận đơn GHN6392349",
+            "time": "2026-12-20T15:01:22.904Z",
+            "note": "Bàn giao đơn vị vận chuyển GHN."
+          },
+          {
+            "status": "HOAN_TAT",
+            "label": "Giao hàng thành công — Hoàn tất đơn",
+            "time": "2026-12-20T15:01:24.866Z",
+            "note": "Hệ thống đã mở khóa đánh giá sản phẩm và dịch vụ cho khách hàng."
+          }
+        ],
+        "cancelRequest": null,
+        "reviewed": false,
+        "createdAt": "2026-09-20T09:00:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "DH0124",
+        "code": "#DH0124",
+        "customerId": "KH01",
+        "customerName": "Nguyễn Văn A",
+        "customerPhone": "0900100001",
+        "productId": "TS01",
+        "productName": "Áo đồng phục polo \"FORGET\"",
+        "productCategory": "Áo polo",
+        "fabric": "Cotton 100%",
+        "color": "Xanh nhạt phối navy",
+        "printType": "In lụa",
+        "printPosition": "Cả hai mặt",
+        "sizes": {
+          "S": 4,
+          "M": 8,
+          "L": 5,
+          "XL": 3,
+          "2XL": 0
+        },
+        "totalQty": 20,
+        "unitPrice": 199000,
+        "printFeePerUnit": 20000,
+        "designFee": 150000,
+        "shippingFee": 25000,
+        "shippingMethod": "Giao hàng tiêu chuẩn",
+        "paymentMethod": "Chuyển khoản ngân hàng",
+        "discountAmount": 0,
+        "voucherCode": "",
+        "depositPercent": 30,
+        "depositAmount": 1366500,
+        "depositPaid": true,
+        "remainingPaid": false,
+        "totalAmount": 4555000,
+        "dueDate": "2026-10-12",
+        "address": "123 Đường ABC, Phường DEF, TP.HCM",
+        "note": "Đồng phục lớp 11A2, font chữ sắc nét.",
+        "referenceImages": [
+          "assets/images/polo-forget.png"
+        ],
+        "status": "CHO_DUYET_MAU",
+        "progress": 0,
+        "qcStatus": "PENDING",
+        "trackingCode": "",
+        "carrier": "",
+        "materialReserved": false,
+        "thieuVatTu": false,
+        "assignedDesignerId": "NV01",
+        "assignedDesignerName": "Trần Thị B",
+        "versions": [
+          {
+            "version": 1,
+            "label": "Phiên bản 1",
+            "createdAt": "2026-09-25T10:15:00Z",
+            "author": "Trần Thị B",
+            "note": "Bản vẽ bố cục chữ FORGET ở ngực.",
+            "vectorFile": "DH0124-v1.ai",
+            "angles": {
+              "front": "assets/images/polo-forget.png",
+              "back": "assets/images/polo-green.png",
+              "right": "assets/images/polo-forget.png",
+              "left": "assets/images/polo-forget.png"
+            },
+            "customerFeedback": "Đổi màu viền cổ đậm hơn một chút.",
+            "isFinal": false
+          },
+          {
+            "version": 2,
+            "label": "Phiên bản 2",
+            "createdAt": "2026-09-26T16:40:00Z",
+            "author": "Trần Thị B",
+            "note": "Đã chỉnh viền cổ navy đậm hơn theo yêu cầu.",
+            "vectorFile": "DH0124-v2.ai",
+            "angles": {
+              "front": "assets/images/polo-forget.png",
+              "back": "assets/images/polo-burgundy.png",
+              "right": "assets/images/polo-forget.png",
+              "left": "assets/images/polo-forget.png"
+            },
+            "customerFeedback": "",
+            "isFinal": false
+          },
+          {
+            "version": 3,
+            "label": "Phiên bản 3",
+            "createdAt": "2026-12-20T14:51:02.703Z",
+            "author": "Trần Thị B",
+            "note": "Bản thiết kế hoàn chỉnh 4 góc.",
+            "vectorFile": "DH0124-v3.ai",
+            "angles": {
+              "front": "assets/images/mockup-hanoi.png",
+              "back": "assets/images/mockup-hanoi.png",
+              "right": "assets/images/mockup-hanoi.png",
+              "left": "assets/images/mockup-hanoi.png"
+            },
+            "customerFeedback": "",
+            "isFinal": false
+          },
+          {
+            "version": 4,
+            "label": "Phiên bản 4",
+            "createdAt": "2026-12-20T14:52:24.903Z",
+            "author": "Trần Thị B",
+            "note": "Bản thiết kế hoàn chỉnh 4 góc.",
+            "vectorFile": "DH0124-v4.ai",
+            "angles": {
+              "front": "assets/images/mockup-hanoi.png",
+              "back": "assets/images/mockup-hanoi.png",
+              "right": "assets/images/mockup-hanoi.png",
+              "left": "assets/images/mockup-hanoi.png"
+            },
+            "customerFeedback": "",
+            "isFinal": false
+          }
+        ],
+        "history": [
+          {
+            "status": "CHO_XAC_NHAN",
+            "label": "Khách gửi yêu cầu thiết kế",
+            "time": "2026-09-24T09:00:00Z",
+            "note": "SL: 20 áo polo."
+          },
+          {
+            "status": "CHO_THANH_TOAN_COC",
+            "label": "Đã lập báo giá & đặt cọc",
+            "time": "2026-09-24T14:00:00Z",
+            "note": "Đã thanh toán cọc 1.366.500đ."
+          },
+          {
+            "status": "CHO_DUYET_MAU",
+            "label": "Designer đã gửi mẫu v2",
+            "time": "2026-09-26T16:40:00Z",
+            "note": "Chờ khách hàng xem và xác nhận duyệt."
+          },
+          {
+            "status": "CHO_DUYET_MAU",
+            "label": "Designer đã gửi Phiên bản 3",
+            "time": "2026-12-20T14:51:02.703Z",
+            "note": "File in gốc: DH0124-v3.ai. Chờ khách hàng kiểm duyệt."
+          },
+          {
+            "status": "CHO_DUYET_MAU",
+            "label": "Designer đã gửi Phiên bản 4",
+            "time": "2026-12-20T14:52:24.903Z",
+            "note": "File in gốc: DH0124-v4.ai. Chờ khách hàng kiểm duyệt."
+          }
+        ],
+        "cancelRequest": null,
+        "reviewed": false,
+        "createdAt": "2026-09-24T09:00:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "DH0125",
+        "code": "#DH0125",
+        "customerId": "KH01",
+        "customerName": "Nguyễn Văn A",
+        "customerPhone": "0900100001",
+        "productId": "TS02",
+        "productName": "Áo đồng phục polo \"CRIMSON\"",
+        "productCategory": "Áo polo",
+        "fabric": "CVC 65/35",
+        "color": "Trắng phối đỏ đô",
+        "printType": "In nhiệt",
+        "printPosition": "Mặt trước",
+        "sizes": {
+          "S": 3,
+          "M": 6,
+          "L": 4,
+          "XL": 2,
+          "2XL": 0
+        },
+        "totalQty": 15,
+        "unitPrice": 199000,
+        "printFeePerUnit": 35000,
+        "designFee": 100000,
+        "shippingFee": 25000,
+        "shippingMethod": "Giao hàng tiêu chuẩn",
+        "paymentMethod": "Chuyển khoản ngân hàng",
+        "discountAmount": 0,
+        "voucherCode": "",
+        "depositPercent": 30,
+        "depositAmount": 1090500,
+        "depositPaid": true,
+        "remainingPaid": false,
+        "totalAmount": 3635000,
+        "dueDate": "2026-10-18",
+        "address": "123 Đường ABC, Phường DEF, TP.HCM",
+        "note": "Cần báo giá gấp cho team marketing.",
+        "referenceImages": [
+          "assets/images/polo-burgundy.png"
+        ],
+        "status": "CHO_THIET_KE",
+        "progress": 0,
+        "qcStatus": "PENDING",
+        "trackingCode": "",
+        "carrier": "",
+        "materialReserved": false,
+        "thieuVatTu": false,
+        "assignedDesignerId": "NV01",
+        "assignedDesignerName": "Trần Thị B",
+        "versions": [],
+        "history": [
+          {
+            "status": "CHO_XAC_NHAN",
+            "label": "Yêu cầu thiết kế mới gửi lên",
+            "time": "2026-09-27T07:45:00Z",
+            "note": "Chờ Sales lập báo giá và hóa đơn cọc."
+          },
+          {
+            "status": "CHO_THANH_TOAN_COC",
+            "label": "Sales đã lập báo giá & hóa đơn cọc",
+            "time": "2026-12-20T14:40:22.497Z",
+            "note": "Tổng ước tính 3.635.000đ. Cọc 30%: 1.090.500đ."
+          },
+          {
+            "status": "CHO_THIET_KE",
+            "label": "Đã thanh toán cọc (1.090.500đ)",
+            "time": "2026-12-20T14:48:06.275Z",
+            "note": "Xác nhận webhook thanh toán thành công qua Chuyển khoản ngân hàng. Tự động phân công cho Trần Thị B."
+          }
+        ],
+        "cancelRequest": null,
+        "reviewed": false,
+        "createdAt": "2026-09-27T07:45:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "DH0126",
+        "code": "#DH0126",
+        "customerId": "KH01",
+        "customerName": "Nguyễn Văn A",
+        "customerPhone": "0900100001",
+        "productId": "TS03",
+        "productName": "Áo đồng phục polo \"Together FOREVER\"",
+        "productCategory": "Áo polo",
+        "fabric": "Cá sấu poly",
+        "color": "Navy phối kem",
+        "printType": "In lụa",
+        "printPosition": "Mặt trước",
+        "sizes": {
+          "S": 5,
+          "M": 10,
+          "L": 10,
+          "XL": 5,
+          "2XL": 0
+        },
+        "totalQty": 30,
+        "unitPrice": 215000,
+        "printFeePerUnit": 20000,
+        "designFee": 200000,
+        "shippingFee": 25000,
+        "shippingMethod": "Giao hàng tiêu chuẩn",
+        "paymentMethod": "Ví điện tử",
+        "discountAmount": 0,
+        "voucherCode": "",
+        "depositPercent": 30,
+        "depositAmount": 2182500,
+        "depositPaid": false,
+        "remainingPaid": false,
+        "totalAmount": 7275000,
+        "dueDate": "2026-10-20",
+        "address": "123 Đường ABC, Phường DEF, TP.HCM",
+        "note": "Áo kỷ niệm 5 năm ra trường.",
+        "referenceImages": [
+          "assets/images/polo-forever.png"
+        ],
+        "status": "CHO_THANH_TOAN_COC",
+        "progress": 0,
+        "qcStatus": "PENDING",
+        "trackingCode": "",
+        "carrier": "",
+        "materialReserved": false,
+        "thieuVatTu": false,
+        "assignedDesignerId": "NV01",
+        "assignedDesignerName": "Trần Thị B",
+        "versions": [],
+        "history": [
+          {
+            "status": "CHO_XAC_NHAN",
+            "label": "Khách gửi yêu cầu thiết kế",
+            "time": "2026-09-26T09:00:00Z",
+            "note": ""
+          },
+          {
+            "status": "CHO_THANH_TOAN_COC",
+            "label": "Sales đã gửi báo giá & hóa đơn cọc 30%",
+            "time": "2026-09-26T15:30:00Z",
+            "note": "Chờ khách thanh toán cọc 2.182.500đ để bắt đầu vẽ mẫu."
+          }
+        ],
+        "cancelRequest": null,
+        "reviewed": false,
+        "createdAt": "2026-09-26T09:00:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "DH0127",
+        "code": "#DH0127",
+        "customerId": "KH01",
+        "customerName": "Nguyễn Văn A",
+        "customerPhone": "0900100001",
+        "productId": "TS05",
+        "productName": "Áo đồng phục polo \"A1 SWEET\"",
+        "productCategory": "Áo polo",
+        "fabric": "Cotton 100%",
+        "color": "Hồng pastel phối trắng",
+        "printType": "In nhiệt",
+        "printPosition": "Mặt trước",
+        "sizes": {
+          "S": 2,
+          "M": 4,
+          "L": 3,
+          "XL": 1,
+          "2XL": 0
+        },
+        "totalQty": 10,
+        "unitPrice": 199000,
+        "printFeePerUnit": 35000,
+        "designFee": 100000,
+        "shippingFee": 25000,
+        "shippingMethod": "Giao hàng tiêu chuẩn",
+        "paymentMethod": "Chuyển khoản ngân hàng",
+        "discountAmount": 0,
+        "voucherCode": "",
+        "depositPercent": 30,
+        "depositAmount": 739500,
+        "depositPaid": true,
+        "remainingPaid": true,
+        "totalAmount": 2465000,
+        "dueDate": "2026-09-22",
+        "address": "123 Đường ABC, Phường DEF, TP.HCM",
+        "note": "Đã nhận đủ hàng và hài lòng.",
+        "referenceImages": [
+          "assets/images/polo-pink.png"
+        ],
+        "status": "DANG_SAN_XUAT",
+        "progress": 25,
+        "qcStatus": "FAIL",
+        "trackingCode": "GHN8829103",
+        "carrier": "GHN",
+        "materialReserved": true,
+        "thieuVatTu": false,
+        "assignedDesignerId": "NV01",
+        "assignedDesignerName": "Trần Thị B",
+        "versions": [
+          {
+            "version": 1,
+            "label": "Phiên bản 1",
+            "createdAt": "2026-09-12T10:00:00Z",
+            "author": "Trần Thị B",
+            "note": "Thiết kế hoàn chỉnh A1 Sweet.",
+            "vectorFile": "DH0127-final.ai",
+            "angles": {
+              "front": "assets/images/polo-pink.png",
+              "back": "assets/images/polo-pink.png",
+              "right": "assets/images/polo-pink.png",
+              "left": "assets/images/polo-pink.png"
+            },
+            "customerFeedback": "",
+            "isFinal": true
+          }
+        ],
+        "history": [
+          {
+            "status": "CHO_XAC_NHAN",
+            "label": "Tiếp nhận yêu cầu thiết kế",
+            "time": "2026-09-10T08:00:00Z",
+            "note": ""
+          },
+          {
+            "status": "DA_DUYET_MAU",
+            "label": "Đã duyệt mẫu v1",
+            "time": "2026-09-13T11:00:00Z",
+            "note": ""
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Hoàn tất sản xuất & QC đạt",
+            "time": "2026-09-18T17:00:00Z",
+            "note": ""
+          },
+          {
+            "status": "DANG_GIAO_HANG",
+            "label": "Đã tạo vận đơn GHN8829103",
+            "time": "2026-09-19T09:00:00Z",
+            "note": ""
+          },
+          {
+            "status": "HOAN_TAT",
+            "label": "Giao hàng thành công",
+            "time": "2026-09-21T15:30:00Z",
+            "note": "Đơn hàng hoàn tất."
+          },
+          {
+            "status": "CHO_SAN_XUAT",
+            "label": "Đặt hàng & thanh toán hoàn tất",
+            "time": "2026-12-20T14:49:49.120Z",
+            "note": "SL: 10 (S(2), M(4), L(3), XL(1)). Đã thanh toán 1.725.500đ."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Bắt đầu sản xuất & xuất kho vật tư",
+            "time": "2026-12-20T14:53:34.397Z",
+            "note": "Phạm Hoàng Nam đã tiếp nhận file chuẩn in và bắt đầu sản xuất."
+          },
+          {
+            "status": "DANG_QC",
+            "label": "Hoàn tất in ấn — Chuyển sang QC",
+            "time": "2026-12-20T15:02:47.799Z",
+            "note": "Tiến độ đạt 100%, chờ kiểm tra chất lượng (QC)."
+          },
+          {
+            "status": "LOI_SAN_XUAT_IN_LAI",
+            "label": "Báo lỗi QC (1 áo - Sai vị trí in)",
+            "time": "2026-12-20T15:02:58.406Z",
+            "note": "Cần in lại sản phẩm lỗi. Đã tạo lệnh xuất phôi bù để in lại."
+          },
+          {
+            "status": "LOI_SAN_XUAT_IN_LAI",
+            "label": "Cập nhật tiến độ sản xuất (100%)",
+            "time": "2026-12-20T15:03:23.710Z",
+            "note": "Nhân viên Phạm Hoàng Nam cập nhật tiến độ."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Bắt đầu sản xuất & xuất kho vật tư",
+            "time": "2026-12-20T15:50:47.001Z",
+            "note": "Quách Học Kỳ đã tiếp nhận file chuẩn in và bắt đầu sản xuất."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Hoàn thành công đoạn: Chuẩn bị phôi & File in (25%)",
+            "time": "2026-12-20T16:15:31.571Z",
+            "note": "Phạm Hoàng Nam xác nhận hoàn tất công đoạn Chuẩn bị phôi & File in."
+          }
+        ],
+        "cancelRequest": null,
+        "reviewed": false,
+        "createdAt": "2026-09-10T08:00:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "DH0128",
+        "code": "#DH0128",
+        "customerId": "KH02",
+        "customerName": "Hoàng Việt Anh",
+        "customerPhone": "0912345678",
+        "productId": "TS04",
+        "productName": "Áo đồng phục polo \"A3 CLASSIC\"",
+        "productCategory": "Áo polo",
+        "fabric": "Cotton 100%",
+        "color": "Kem phối xanh rêu",
+        "printType": "In lụa",
+        "printPosition": "Cả hai mặt",
+        "sizes": {
+          "S": 100,
+          "M": 200,
+          "L": 180,
+          "XL": 80,
+          "2XL": 40
+        },
+        "totalQty": 600,
+        "unitPrice": 165000,
+        "printFeePerUnit": 12000,
+        "designFee": 0,
+        "shippingFee": 0,
+        "shippingMethod": "Nhận tại cửa hàng",
+        "paymentMethod": "Chuyển khoản ngân hàng",
+        "discountAmount": 200000,
+        "voucherCode": "DESINK10",
+        "depositPercent": 30,
+        "depositAmount": 31860000,
+        "depositPaid": true,
+        "remainingPaid": true,
+        "totalAmount": 106000000,
+        "dueDate": "2026-10-30",
+        "address": "45 Nguyễn Đình Chiểu, Quận 1, TP.HCM",
+        "note": "Đơn hàng số lượng lớn cho trường học (cần nhập thêm phôi polo).",
+        "referenceImages": [
+          "assets/images/polo-green.png"
+        ],
+        "status": "DANG_SAN_XUAT",
+        "progress": 25,
+        "qcStatus": "PENDING",
+        "trackingCode": "",
+        "carrier": "",
+        "materialReserved": true,
+        "thieuVatTu": false,
+        "assignedDesignerId": "NV01",
+        "assignedDesignerName": "Trần Thị B",
+        "versions": [
+          {
+            "version": 1,
+            "label": "Phiên bản 1",
+            "createdAt": "2026-09-22T14:00:00Z",
+            "author": "Trần Thị B",
+            "note": "Bản vẽ chuẩn logo A3.",
+            "vectorFile": "DH0128-final.ai",
+            "angles": {
+              "front": "assets/images/polo-green.png",
+              "back": "assets/images/polo-green.png",
+              "right": "assets/images/polo-green.png",
+              "left": "assets/images/polo-green.png"
+            },
+            "customerFeedback": "",
+            "isFinal": true
+          }
+        ],
+        "history": [
+          {
+            "status": "CHO_XAC_NHAN",
+            "label": "Tiếp nhận đơn hàng lớn",
+            "time": "2026-09-20T09:00:00Z",
+            "note": ""
+          },
+          {
+            "status": "DA_DUYET_MAU",
+            "label": "Đã duyệt mẫu v1",
+            "time": "2026-09-23T10:00:00Z",
+            "note": ""
+          },
+          {
+            "status": "CHO_SAN_XUAT",
+            "label": "Tạm giữ chờ nhập kho vật tư",
+            "time": "2026-09-27T08:00:00Z",
+            "note": "Thiếu 480 áo phôi #VT01. Đã tạo yêu cầu nhập vật tư tự động."
+          },
+          {
+            "status": "CHO_SAN_XUAT",
+            "label": "Đã đủ vật tư sản xuất",
+            "time": "2026-12-20T14:53:14.712Z",
+            "note": "Sau khi nhập Áo polo vải cotton, đơn đã sẵn sàng bấm Bắt đầu sản xuất."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Bắt đầu sản xuất & xuất kho vật tư",
+            "time": "2026-12-20T14:56:05.113Z",
+            "note": "Phạm Hoàng Nam đã tiếp nhận file chuẩn in và bắt đầu sản xuất."
+          },
+          {
+            "status": "DANG_SAN_XUAT",
+            "label": "Hoàn thành công đoạn: Chuẩn bị phôi & File in (25%)",
+            "time": "2026-12-20T15:13:53.033Z",
+            "note": "Phạm Hoàng Nam xác nhận hoàn tất công đoạn Chuẩn bị phôi & File in."
+          }
+        ],
+        "cancelRequest": null,
+        "reviewed": false,
+        "createdAt": "2026-09-20T09:00:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "DH0129",
+        "code": "#DH0129",
+        "customerId": "KH02",
+        "customerName": "Hoàng Việt Anh",
+        "customerPhone": "0912345678",
+        "productId": "TS06",
+        "productName": "Áo thun vải cotton đen",
+        "productCategory": "Áo thun",
+        "fabric": "Cotton 100%",
+        "color": "Đen",
+        "printType": "In nhiệt",
+        "printPosition": "Mặt trước",
+        "sizes": {
+          "S": 2,
+          "M": 3,
+          "L": 2,
+          "XL": 1,
+          "2XL": 0
+        },
+        "totalQty": 8,
+        "unitPrice": 199000,
+        "printFeePerUnit": 35000,
+        "designFee": 100000,
+        "shippingFee": 25000,
+        "shippingMethod": "Giao hàng tiêu chuẩn",
+        "paymentMethod": "Chuyển khoản ngân hàng",
+        "discountAmount": 0,
+        "voucherCode": "",
+        "depositPercent": 30,
+        "depositAmount": 599100,
+        "depositPaid": true,
+        "remainingPaid": false,
+        "totalAmount": 1997000,
+        "dueDate": "2026-10-10",
+        "address": "45 Nguyễn Đình Chiểu, Quận 1, TP.HCM",
+        "note": "Đổi kế hoạch sự kiện nên xin hủy đơn.",
+        "referenceImages": [
+          "assets/images/blank-tee-black.png"
+        ],
+        "status": "CHO_DUYET_HUY",
+        "progress": 0,
+        "qcStatus": "PENDING",
+        "trackingCode": "",
+        "carrier": "",
+        "materialReserved": false,
+        "thieuVatTu": false,
+        "assignedDesignerId": "NV01",
+        "assignedDesignerName": "Trần Thị B",
+        "versions": [],
+        "history": [
+          {
+            "status": "CHO_XAC_NHAN",
+            "label": "Khách gửi yêu cầu",
+            "time": "2026-09-23T11:00:00Z",
+            "note": ""
+          },
+          {
+            "status": "CHO_THIET_KE",
+            "label": "Đã thanh toán cọc 599.100đ",
+            "time": "2026-09-24T09:00:00Z",
+            "note": ""
+          },
+          {
+            "status": "CHO_DUYET_HUY",
+            "label": "Khách yêu cầu hủy đơn",
+            "time": "2026-09-27T10:20:00Z",
+            "note": "Lý do: Thay đổi lịch sự kiện công ty."
+          }
+        ],
+        "cancelRequest": {
+          "reason": "Thay đổi lịch sự kiện công ty, chưa thể tổ chức trong tháng 10.",
+          "requestedBy": "Hoàng Việt Anh",
+          "requestedAt": "2026-09-27T10:20:00Z",
+          "refundPercent": 80,
+          "refundAmount": 479280,
+          "salesProposed": false,
+          "adminStatus": "PENDING"
+        },
+        "reviewed": false,
+        "createdAt": "2026-09-23T11:00:00Z",
+        "isDemoData": true
+      }
+    ],
+    "payments": [
+      {
+        "id": "PAYVGBE9N",
+        "invoiceCode": "HD-F-0134",
+        "orderId": "DH0134",
+        "orderCode": "#DH0134",
+        "amount": 906500,
+        "type": "Thanh toán còn lại",
+        "method": "Chuyển khoản ngân hàng",
+        "status": "PAID",
+        "isDemoData": false,
+        "createdAt": "2026-12-20T16:05:18.774Z"
+      },
+      {
+        "id": "PAYP8MC6F",
+        "invoiceCode": "HD-C-0134",
+        "orderId": "DH0134",
+        "orderCode": "#DH0134",
+        "amount": 388500,
+        "type": "Cọc thiết kế",
+        "method": "Chuyển khoản ngân hàng",
+        "status": "PAID",
+        "isDemoData": false,
+        "createdAt": "2026-12-20T16:03:59.759Z"
+      },
+      {
+        "id": "PAYUEUE7H",
+        "invoiceCode": "HD-F-0132",
+        "orderId": "DH0132",
+        "orderCode": "#DH0132",
+        "amount": 881500,
+        "type": "Thanh toán còn lại",
+        "method": "Ví điện tử",
+        "status": "PAID",
+        "isDemoData": false,
+        "createdAt": "2026-12-20T15:45:49.982Z"
+      },
+      {
+        "id": "PAYTDUN94",
+        "invoiceCode": "HD-C-0132",
+        "orderId": "DH0132",
+        "orderCode": "#DH0132",
+        "amount": 388500,
+        "type": "Cọc thiết kế",
+        "method": "Chuyển khoản ngân hàng",
+        "status": "PAID",
+        "isDemoData": false,
+        "createdAt": "2026-12-20T15:41:10.608Z"
+      },
+      {
+        "id": "PAY5RDHPY",
+        "invoiceCode": "HD-F-0127",
+        "orderId": "DH0127",
+        "orderCode": "#DH0127",
+        "amount": 1725500,
+        "type": "Thanh toán còn lại",
+        "method": "Chuyển khoản ngân hàng",
+        "status": "PAID",
+        "isDemoData": true,
+        "createdAt": "2026-12-20T14:49:49.120Z"
+      },
+      {
+        "id": "PAY8ILXS3",
+        "invoiceCode": "HD-C-0125",
+        "orderId": "DH0125",
+        "orderCode": "#DH0125",
+        "amount": 1090500,
+        "type": "Cọc thiết kế",
+        "method": "Chuyển khoản ngân hàng",
+        "status": "PAID",
+        "isDemoData": true,
+        "createdAt": "2026-12-20T14:48:06.275Z"
+      },
+      {
+        "id": "PAY01",
+        "invoiceCode": "HD-C-0123",
+        "orderId": "DH0123",
+        "orderCode": "#DH0123",
+        "amount": 300000,
+        "type": "Cọc thiết kế",
+        "method": "Chuyển khoản ngân hàng",
+        "status": "PAID",
+        "createdAt": "2026-09-20T12:00:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "PAY02",
+        "invoiceCode": "HD-F-0123",
+        "orderId": "DH0123",
+        "orderCode": "#DH0123",
+        "amount": 720000,
+        "type": "Thanh toán còn lại",
+        "method": "Chuyển khoản ngân hàng",
+        "status": "PAID",
+        "createdAt": "2026-09-26T12:00:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "PAY03",
+        "invoiceCode": "HD-C-0124",
+        "orderId": "DH0124",
+        "orderCode": "#DH0124",
+        "amount": 1366500,
+        "type": "Cọc thiết kế",
+        "method": "Chuyển khoản ngân hàng",
+        "status": "PAID",
+        "createdAt": "2026-09-24T14:00:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "PAY04",
+        "invoiceCode": "HD-C-0127",
+        "orderId": "DH0127",
+        "orderCode": "#DH0127",
+        "amount": 739500,
+        "type": "Cọc thiết kế",
+        "method": "Chuyển khoản ngân hàng",
+        "status": "PAID",
+        "createdAt": "2026-09-11T10:00:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "PAY05",
+        "invoiceCode": "HD-F-0127",
+        "orderId": "DH0127",
+        "orderCode": "#DH0127",
+        "amount": 1525500,
+        "type": "Thanh toán còn lại",
+        "method": "Chuyển khoản ngân hàng",
+        "status": "PAID",
+        "createdAt": "2026-09-14T10:00:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "PAY06",
+        "invoiceCode": "HD-C-0128",
+        "orderId": "DH0128",
+        "orderCode": "#DH0128",
+        "amount": 31860000,
+        "type": "Cọc thiết kế",
+        "method": "Chuyển khoản ngân hàng",
+        "status": "PAID",
+        "createdAt": "2026-09-21T09:00:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "PAY07",
+        "invoiceCode": "HD-C-0129",
+        "orderId": "DH0129",
+        "orderCode": "#DH0129",
+        "amount": 599100,
+        "type": "Cọc thiết kế",
+        "method": "Chuyển khoản ngân hàng",
+        "status": "PAID",
+        "createdAt": "2026-09-24T09:00:00Z",
+        "isDemoData": true
+      }
+    ],
+    "incidents": [
+      {
+        "id": "INC8VZHAS",
+        "orderId": "DH0134",
+        "orderCode": "#DH0134",
+        "reporter": "Phạm Hoàng Nam",
+        "errorType": "Bong tróc mực",
+        "defectQty": 5,
+        "description": "Cần in lại sản phẩm lỗi.",
+        "status": "PENDING",
+        "resolution": "",
+        "isDemoData": false,
+        "createdAt": "2026-12-20T16:15:29.295Z"
+      },
+      {
+        "id": "INC10HMY3",
+        "orderId": "DH0134",
+        "orderCode": "#DH0134",
+        "reporter": "Quách Học Kỳ",
+        "errorType": "Bong tróc mực",
+        "defectQty": 39,
+        "description": "Cần in lại sản phẩm lỗi.",
+        "status": "RESOLVED",
+        "resolution": "Đã duyệt xuất bù phôi và kiểm tra máy in.",
+        "isDemoData": false,
+        "createdAt": "2026-12-20T16:07:03.023Z"
+      },
+      {
+        "id": "INCRLVO9Y",
+        "orderId": "DH0134",
+        "orderCode": "#DH0134",
+        "reporter": "Phạm Hoàng Nam",
+        "errorType": "Sai vị trí in",
+        "defectQty": 1,
+        "description": "Cần in lại sản phẩm lỗi.",
+        "status": "RESOLVED",
+        "resolution": "Đã duyệt xuất bù phôi và kiểm tra máy in.",
+        "isDemoData": false,
+        "createdAt": "2026-12-20T16:05:50.619Z"
+      },
+      {
+        "id": "INC0P1KIQ",
+        "orderId": "DH0127",
+        "orderCode": "#DH0127",
+        "reporter": "Phạm Hoàng Nam",
+        "errorType": "Sai vị trí in",
+        "defectQty": 1,
+        "description": "Cần in lại sản phẩm lỗi.",
+        "status": "RESOLVED",
+        "resolution": "Đã duyệt xuất bù phôi và kiểm tra máy in.",
+        "isDemoData": true,
+        "createdAt": "2026-12-20T15:02:58.406Z"
+      },
+      {
+        "id": "INC01",
+        "orderId": "DH0127",
+        "orderCode": "#DH0127",
+        "reporter": "Phạm Hoàng Nam",
+        "errorType": "Lệch màu nhẹ",
+        "defectQty": 1,
+        "description": "Phát hiện 1 áo size M bị lệch tông màu hồng nhạt khi ép nhiệt lần 1.",
+        "status": "RESOLVED",
+        "resolution": "Đã tự động xuất bù 1 phôi áo và in lại đạt chuẩn QC.",
+        "createdAt": "2026-09-17T14:00:00Z",
+        "isDemoData": true
+      }
+    ],
+    "reviews": [
+      {
+        "id": "REV01",
+        "orderId": "DH0122",
+        "orderCode": "#DH0122",
+        "productName": "Áo đồng phục polo \"FORGET\"",
+        "customerName": "Hoàng Việt Anh",
+        "qualityStars": 5,
+        "serviceStars": 5,
+        "comment": "Áo dày dặn, màu in cực kỳ sắc nét và giao đúng hẹn trước ngày sự kiện.",
+        "sentiment": "Tích cực",
+        "verifiedPurchase": true,
+        "createdAt": "2026-09-18T11:20:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "REV02",
+        "orderId": "DH0119",
+        "orderCode": "#DH0119",
+        "productName": "Áo thun sự kiện Cotton PE",
+        "customerName": "Trần Minh Khôi",
+        "qualityStars": 2,
+        "serviceStars": 3,
+        "comment": "Giao hàng hơi trễ 1 ngày so với dự kiến, mong xưởng cải thiện tốc độ đóng gói.",
+        "sentiment": "Tiêu cực",
+        "verifiedPurchase": true,
+        "createdAt": "2026-09-15T16:45:00Z",
+        "isDemoData": true
+      }
+    ],
+    "notifications": [
+      {
+        "id": "NTUVIQZ2",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Đơn #DH0134 đã in xong — Đang kiểm tra QC",
+        "body": "Xưởng đã hoàn thành in ấn và đang kiểm tra chất lượng sản phẩm trước khi giao.",
+        "time": "2026-12-20T16:15:47.204Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTPO8LUC",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Đơn #DH0134 đã bắt đầu sản xuất",
+        "body": "Xưởng DesInk đang tiến hành in ấn theo đúng mẫu đã duyệt.",
+        "time": "2026-12-20T16:15:43.201Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTJ855QQ",
+        "role": "ADMIN",
+        "userId": null,
+        "category": "system",
+        "title": "Sự cố sản xuất #DH0134",
+        "body": "5 áo lỗi (Bong tróc mực). Chờ theo dõi xử lý.",
+        "time": "2026-12-20T16:15:29.295Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTCJQ6BR",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Đơn #DH0134 đã in xong — Đang kiểm tra QC",
+        "body": "Xưởng đã hoàn thành in ấn và đang kiểm tra chất lượng sản phẩm trước khi giao.",
+        "time": "2026-12-20T16:07:09.894Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTDNYHAK",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Đơn #DH0134 đã bắt đầu sản xuất",
+        "body": "Xưởng DesInk đang tiến hành in ấn theo đúng mẫu đã duyệt.",
+        "time": "2026-12-20T16:07:08.733Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT5BG1F3",
+        "role": "ADMIN",
+        "userId": null,
+        "category": "system",
+        "title": "Sự cố sản xuất #DH0134",
+        "body": "39 áo lỗi (Bong tróc mực). Chờ theo dõi xử lý.",
+        "time": "2026-12-20T16:07:03.023Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTNWSWFK",
+        "role": "CUSTOMER",
+        "userId": "KH9TD637",
+        "category": "order",
+        "title": "Đơn #DH0131 đã được hủy",
+        "body": "Hoàn tiền 100% (0đ) đang được xử lý.",
+        "time": "2026-12-20T16:06:44.113Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTWCRILA",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Đơn #DH0134 đã in xong — Đang kiểm tra QC",
+        "body": "Xưởng đã hoàn thành in ấn và đang kiểm tra chất lượng sản phẩm trước khi giao.",
+        "time": "2026-12-20T16:05:54.921Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT1BBFH6",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Đơn #DH0134 đã bắt đầu sản xuất",
+        "body": "Xưởng DesInk đang tiến hành in ấn theo đúng mẫu đã duyệt.",
+        "time": "2026-12-20T16:05:52.764Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTB32HVF",
+        "role": "ADMIN",
+        "userId": null,
+        "category": "system",
+        "title": "Sự cố sản xuất #DH0134",
+        "body": "1 áo lỗi (Sai vị trí in). Chờ theo dõi xử lý.",
+        "time": "2026-12-20T16:05:50.619Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTI4M2A8",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Đơn #DH0134 đã bắt đầu sản xuất",
+        "body": "Xưởng DesInk đang tiến hành in ấn theo đúng mẫu đã duyệt.",
+        "time": "2026-12-20T16:05:33.461Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT6FBXE5",
+        "role": "CUSTOMER",
+        "userId": "KH9TD637",
+        "category": "order",
+        "title": "Đơn #DH0132 đã hoàn tất!",
+        "body": "Cảm ơn bạn đã tin tưởng và đặt đồng phục tại DesInk!",
+        "time": "2026-12-20T16:05:32.384Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTPCB91P",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Đặt hàng thành công #DH0134",
+        "body": "Đơn hàng đã chuyển xuống xưởng chờ sản xuất.",
+        "time": "2026-12-20T16:05:18.775Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTPS514X",
+        "role": "PRODUCE",
+        "userId": null,
+        "category": "order",
+        "title": "Lệnh sản xuất mới #DH0134",
+        "body": "Kho đủ vật tư cho 5 × Áo thun vải cotton đen (Phôi). Sẵn sàng in ấn!",
+        "time": "2026-12-20T16:05:18.775Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT4V3G6F",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Đã duyệt mẫu #DH0134",
+        "body": "Bạn có thể tiến hành đặt hàng sản xuất ngay!",
+        "time": "2026-12-20T16:05:08.399Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTS992G5",
+        "role": "DESIGNER",
+        "userId": null,
+        "category": "order",
+        "title": "Khách đã duyệt #DH0134",
+        "body": "Phiên bản 2 đã được chốt để in ấn.",
+        "time": "2026-12-20T16:05:08.399Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT0AR4KG",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Có mẫu thiết kế mới (Phiên bản 2) cho #DH0134",
+        "body": "Nhấn \"Xem mẫu\" để kiểm tra 4 góc và xác nhận hoặc yêu cầu sửa.",
+        "time": "2026-12-20T16:05:04.836Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTWO7JLY",
+        "role": "DESIGNER",
+        "userId": null,
+        "category": "order",
+        "title": "Khách yêu cầu sửa mẫu #DH0134",
+        "body": "aaaaaaaaaaaaaaaaa",
+        "time": "2026-12-20T16:04:56.035Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTZLNJZS",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Có mẫu thiết kế mới (Phiên bản 1) cho #DH0134",
+        "body": "Nhấn \"Xem mẫu\" để kiểm tra 4 góc và xác nhận hoặc yêu cầu sửa.",
+        "time": "2026-12-20T16:04:29.984Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTGUDSBF",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Thanh toán cọc #DH0134 thành công",
+        "body": "Đơn đã được chuyển tới nhà thiết kế Trần Thị B.",
+        "time": "2026-12-20T16:03:59.759Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTQUDIID",
+        "role": "DESIGNER",
+        "userId": null,
+        "category": "order",
+        "title": "Đơn thiết kế mới #DH0134",
+        "body": "Khách đã thanh toán cọc. Vui lòng lên mẫu mockup 4 góc.",
+        "time": "2026-12-20T16:03:59.759Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTY7HLGP",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Có báo giá mới cho đơn #DH0134",
+        "body": "Vui lòng thanh toán cọc 388.500đ để bắt đầu thiết kế.",
+        "time": "2026-12-20T16:03:38.675Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTE8W35Z",
+        "role": "CUSTOMER",
+        "userId": "KHBREXO3",
+        "category": "order",
+        "title": "Đã tiếp nhận yêu cầu #DH0134",
+        "body": "Bộ phận Sales sẽ sớm kiểm tra và gửi báo giá đặt cọc.",
+        "time": "2026-12-20T16:03:18.049Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTIB24LZ",
+        "role": "SALES",
+        "userId": null,
+        "category": "order",
+        "title": "Yêu cầu thiết kế mới #DH0134",
+        "body": "ggggggggggg gửi yêu cầu 5 × Áo thun vải cotton đen (Phôi).",
+        "time": "2026-12-20T16:03:18.049Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT35NJNR",
+        "role": "CUSTOMER",
+        "userId": "KHSQIYJW",
+        "category": "order",
+        "title": "Đã tiếp nhận yêu cầu #DH0133",
+        "body": "Bộ phận Sales sẽ sớm kiểm tra và gửi báo giá đặt cọc.",
+        "time": "2026-12-20T15:59:02.702Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTPWOSCO",
+        "role": "SALES",
+        "userId": null,
+        "category": "order",
+        "title": "Yêu cầu thiết kế mới #DH0133",
+        "body": "Kiểm Thử Flow gửi yêu cầu 5 × Áo thun vải cotton đen (Phôi).",
+        "time": "2026-12-20T15:59:02.702Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT1VCDWK",
+        "role": "CUSTOMER",
+        "userId": "KH01",
+        "category": "order",
+        "title": "Đơn #DH0127 đã bắt đầu sản xuất",
+        "body": "Xưởng DesInk đang tiến hành in ấn theo đúng mẫu đã duyệt.",
+        "time": "2026-12-20T15:50:47.001Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT8JJXAP",
+        "role": "ADMIN",
+        "userId": null,
+        "category": "system",
+        "title": "Tạm giữ sản xuất #DH0127",
+        "body": "Đơn bị tạm giữ do thiếu nguyên vật liệu trong kho.",
+        "time": "2026-12-20T15:47:44.640Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTK6NMJV",
+        "role": "PRODUCE",
+        "userId": null,
+        "category": "system",
+        "title": "Cảnh báo thiếu vật tư cho #DH0127",
+        "body": "Đơn #DH0127 cần 10 Áo polo vải cotton và 0.15L mực. Vui lòng nhập kho!",
+        "time": "2026-12-20T15:47:44.640Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT3L3INF",
+        "role": "CUSTOMER",
+        "userId": "KH9TD637",
+        "category": "order",
+        "title": "Đơn #DH0132 đang được giao!",
+        "body": "Mã vận đơn GHN: GHN4693756.",
+        "time": "2026-12-20T15:47:43.367Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTL2OWCL",
+        "role": "CUSTOMER",
+        "userId": "KH9TD637",
+        "category": "order",
+        "title": "Đơn #DH0132 đã in xong — Đang kiểm tra QC",
+        "body": "Xưởng đã hoàn thành in ấn và đang kiểm tra chất lượng sản phẩm trước khi giao.",
+        "time": "2026-12-20T15:47:35.358Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTWG4OWC",
+        "role": "CUSTOMER",
+        "userId": "KH9TD637",
+        "category": "order",
+        "title": "Đơn #DH0132 đã bắt đầu sản xuất",
+        "body": "Xưởng DesInk đang tiến hành in ấn theo đúng mẫu đã duyệt.",
+        "time": "2026-12-20T15:47:30.342Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTFS5VRQ",
+        "role": "PRODUCE",
+        "userId": null,
+        "category": "system",
+        "title": "Vật tư #VT04 sắp hết",
+        "body": "Tồn kho Mực in nhiệt CMYK còn 8.93 Lít.",
+        "time": "2026-12-20T15:47:30.341Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT9EG8OF",
+        "role": "ADMIN",
+        "userId": null,
+        "category": "system",
+        "title": "Cảnh báo tồn kho #VT01",
+        "body": "Áo polo vải cotton dưới ngưỡng tối thiểu (5/200).",
+        "time": "2026-12-20T15:47:30.341Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTHEMS8I",
+        "role": "PRODUCE",
+        "userId": null,
+        "category": "system",
+        "title": "Vật tư #VT01 sắp hết",
+        "body": "Tồn kho Áo polo vải cotton còn 5 Áo (tối thiểu 200).",
+        "time": "2026-12-20T15:47:30.341Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT5VI8M0",
+        "role": "PRODUCE",
+        "userId": null,
+        "category": "system",
+        "title": "Đã đủ vật tư cho #DH0132",
+        "body": "Các đơn hàng chờ đã được mở khóa sẵn sàng sản xuất.",
+        "time": "2026-12-20T15:46:29.642Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTJ6UP2E",
+        "role": "ADMIN",
+        "userId": null,
+        "category": "system",
+        "title": "Tạm giữ sản xuất #DH0127",
+        "body": "Đơn bị tạm giữ do thiếu nguyên vật liệu trong kho.",
+        "time": "2026-12-20T15:46:03.384Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTTASQK4",
+        "role": "PRODUCE",
+        "userId": null,
+        "category": "system",
+        "title": "Cảnh báo thiếu vật tư cho #DH0127",
+        "body": "Đơn #DH0127 cần 10 Áo polo vải cotton và 0.15L mực. Vui lòng nhập kho!",
+        "time": "2026-12-20T15:46:03.384Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT8ILLTH",
+        "role": "CUSTOMER",
+        "userId": "KH9TD637",
+        "category": "order",
+        "title": "Đặt hàng thành công #DH0132",
+        "body": "Đơn đang chờ xưởng bổ sung phôi áo và sẽ sớm sản xuất.",
+        "time": "2026-12-20T15:45:49.983Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTF5EJWF",
+        "role": "ADMIN",
+        "userId": null,
+        "category": "system",
+        "title": "Tạm giữ sản xuất #DH0132",
+        "body": "Đơn bị tạm giữ do thiếu nguyên vật liệu trong kho.",
+        "time": "2026-12-20T15:45:49.982Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTGHRYB5",
+        "role": "PRODUCE",
+        "userId": null,
+        "category": "system",
+        "title": "Cảnh báo thiếu vật tư cho #DH0132",
+        "body": "Đơn #DH0132 cần 5 Áo polo vải cotton và 0.07L mực. Vui lòng nhập kho!",
+        "time": "2026-12-20T15:45:49.982Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTC3ERH0",
+        "role": "CUSTOMER",
+        "userId": "KH9TD637",
+        "category": "order",
+        "title": "Đã duyệt mẫu #DH0132",
+        "body": "Bạn có thể tiến hành đặt hàng sản xuất ngay!",
+        "time": "2026-12-20T15:45:40.833Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTVA727Y",
+        "role": "DESIGNER",
+        "userId": null,
+        "category": "order",
+        "title": "Khách đã duyệt #DH0132",
+        "body": "Phiên bản 2 đã được chốt để in ấn.",
+        "time": "2026-12-20T15:45:40.833Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTU8KYC6",
+        "role": "CUSTOMER",
+        "userId": "KH9TD637",
+        "category": "order",
+        "title": "Có mẫu thiết kế mới (Phiên bản 2) cho #DH0132",
+        "body": "Nhấn \"Xem mẫu\" để kiểm tra 4 góc và xác nhận hoặc yêu cầu sửa.",
+        "time": "2026-12-20T15:42:30.883Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT5MT847",
+        "role": "DESIGNER",
+        "userId": null,
+        "category": "order",
+        "title": "Khách yêu cầu sửa mẫu #DH0132",
+        "body": "ffffffffffffffffffff",
+        "time": "2026-12-20T15:42:12.832Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTJ1E6Q3",
+        "role": "CUSTOMER",
+        "userId": "KH9TD637",
+        "category": "order",
+        "title": "Có mẫu thiết kế mới (Phiên bản 1) cho #DH0132",
+        "body": "Nhấn \"Xem mẫu\" để kiểm tra 4 góc và xác nhận hoặc yêu cầu sửa.",
+        "time": "2026-12-20T15:41:30.824Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTCIBG9W",
+        "role": "CUSTOMER",
+        "userId": "KH9TD637",
+        "category": "order",
+        "title": "Thanh toán cọc #DH0132 thành công",
+        "body": "Đơn đã được chuyển tới nhà thiết kế Trần Thị B.",
+        "time": "2026-12-20T15:41:10.608Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTWX0ORB",
+        "role": "DESIGNER",
+        "userId": null,
+        "category": "order",
+        "title": "Đơn thiết kế mới #DH0132",
+        "body": "Khách đã thanh toán cọc. Vui lòng lên mẫu mockup 4 góc.",
+        "time": "2026-12-20T15:41:10.608Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT2OGX94",
+        "role": "CUSTOMER",
+        "userId": "KH9TD637",
+        "category": "order",
+        "title": "Có báo giá mới cho đơn #DH0132",
+        "body": "Vui lòng thanh toán cọc 388.500đ để bắt đầu thiết kế.",
+        "time": "2026-12-20T15:40:50.357Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT8JYXAY",
+        "role": "CUSTOMER",
+        "userId": "KH9TD637",
+        "category": "order",
+        "title": "Đã tiếp nhận yêu cầu #DH0132",
+        "body": "Bộ phận Sales sẽ sớm kiểm tra và gửi báo giá đặt cọc.",
+        "time": "2026-12-20T15:40:15.306Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTKC1QC4",
+        "role": "SALES",
+        "userId": null,
+        "category": "order",
+        "title": "Yêu cầu thiết kế mới #DH0132",
+        "body": "ggggggggggg gửi yêu cầu 5 × Áo đồng phục polo \"FORGET\".",
+        "time": "2026-12-20T15:40:15.306Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT7IBPKF",
+        "role": "ADMIN",
+        "userId": null,
+        "category": "system",
+        "title": "Đơn #DH0131 chờ duyệt hủy",
+        "body": "Đề xuất hoàn dự kiến: 100%",
+        "time": "2026-12-20T15:38:43.211Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTOK631Y",
+        "role": "SALES",
+        "userId": null,
+        "category": "order",
+        "title": "Yêu cầu hủy đơn #DH0131",
+        "body": "aaaaaaaaaaa",
+        "time": "2026-12-20T15:38:43.211Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTHU2WQ0",
+        "role": "CUSTOMER",
+        "userId": "KH9TD637",
+        "category": "order",
+        "title": "Đã tiếp nhận yêu cầu #DH0131",
+        "body": "Bộ phận Sales sẽ sớm kiểm tra và gửi báo giá đặt cọc.",
+        "time": "2026-12-20T15:38:34.141Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTFH71V7",
+        "role": "SALES",
+        "userId": null,
+        "category": "order",
+        "title": "Yêu cầu thiết kế mới #DH0131",
+        "body": "ggggggggggg gửi yêu cầu 5 × Áo đồng phục polo \"FORGET\".",
+        "time": "2026-12-20T15:38:34.141Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTQUII5S",
+        "role": "ADMIN",
+        "userId": null,
+        "category": "system",
+        "title": "Tạm giữ sản xuất #DH0127",
+        "body": "Đơn bị tạm giữ do thiếu nguyên vật liệu trong kho.",
+        "time": "2026-12-20T15:03:01.931Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTLC89KH",
+        "role": "PRODUCE",
+        "userId": null,
+        "category": "system",
+        "title": "Cảnh báo thiếu vật tư cho #DH0127",
+        "body": "Đơn #DH0127 cần 10 Áo polo vải cotton và 0.15L mực. Vui lòng nhập kho!",
+        "time": "2026-12-20T15:03:01.931Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTJ3E4E3",
+        "role": "ADMIN",
+        "userId": null,
+        "category": "system",
+        "title": "Sự cố sản xuất #DH0127",
+        "body": "1 áo lỗi (Sai vị trí in). Chờ theo dõi xử lý.",
+        "time": "2026-12-20T15:02:58.406Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTMPBEQ7",
+        "role": "CUSTOMER",
+        "userId": "KH01",
+        "category": "order",
+        "title": "Đơn #DH0123 đã hoàn tất!",
+        "body": "Hãy để lại đánh giá để DesInk phục vụ bạn tốt hơn nhé.",
+        "time": "2026-12-20T15:01:24.866Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT0QIM11",
+        "role": "CUSTOMER",
+        "userId": "KH01",
+        "category": "order",
+        "title": "Đơn #DH0123 đang được giao!",
+        "body": "Mã vận đơn GHN: GHN6392349.",
+        "time": "2026-12-20T15:01:22.904Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTWGGXMP",
+        "role": "CUSTOMER",
+        "userId": "KH02",
+        "category": "order",
+        "title": "Đơn #DH0128 đã bắt đầu sản xuất",
+        "body": "Xưởng DesInk đang tiến hành in ấn theo đúng mẫu đã duyệt.",
+        "time": "2026-12-20T14:56:05.113Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTT1454C",
+        "role": "PRODUCE",
+        "userId": null,
+        "category": "system",
+        "title": "Vật tư #VT04 sắp hết",
+        "body": "Tồn kho Mực in nhiệt CMYK còn 9 Lít.",
+        "time": "2026-12-20T14:56:05.113Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTC2VZX9",
+        "role": "ADMIN",
+        "userId": null,
+        "category": "system",
+        "title": "Cảnh báo tồn kho #VT01",
+        "body": "Áo polo vải cotton dưới ngưỡng tối thiểu (0/200).",
+        "time": "2026-12-20T14:56:05.113Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTRQRGYV",
+        "role": "PRODUCE",
+        "userId": null,
+        "category": "system",
+        "title": "Vật tư #VT01 sắp hết",
+        "body": "Tồn kho Áo polo vải cotton còn 0 Áo (tối thiểu 200).",
+        "time": "2026-12-20T14:56:05.113Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT782518",
+        "role": "CUSTOMER",
+        "userId": "KH01",
+        "category": "order",
+        "title": "Đơn #DH0127 đã bắt đầu sản xuất",
+        "body": "Xưởng DesInk đang tiến hành in ấn theo đúng mẫu đã duyệt.",
+        "time": "2026-12-20T14:53:34.397Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTGRFXA3",
+        "role": "PRODUCE",
+        "userId": null,
+        "category": "system",
+        "title": "Đã đủ vật tư cho #DH0128",
+        "body": "Các đơn hàng chờ đã được mở khóa sẵn sàng sản xuất.",
+        "time": "2026-12-20T14:53:14.712Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT27FZCI",
+        "role": "CUSTOMER",
+        "userId": "KH01",
+        "category": "order",
+        "title": "Có mẫu thiết kế mới (Phiên bản 4) cho #DH0124",
+        "body": "Nhấn \"Xem mẫu\" để kiểm tra 4 góc và xác nhận hoặc yêu cầu sửa.",
+        "time": "2026-12-20T14:52:24.903Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT5X0OHV",
+        "role": "CUSTOMER",
+        "userId": "KH01",
+        "category": "order",
+        "title": "Có mẫu thiết kế mới (Phiên bản 3) cho #DH0124",
+        "body": "Nhấn \"Xem mẫu\" để kiểm tra 4 góc và xác nhận hoặc yêu cầu sửa.",
+        "time": "2026-12-20T14:51:02.703Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTPIKP2A",
+        "role": "CUSTOMER",
+        "userId": "KH01",
+        "category": "order",
+        "title": "Đặt hàng thành công #DH0127",
+        "body": "Đơn hàng đã chuyển xuống xưởng chờ sản xuất.",
+        "time": "2026-12-20T14:49:49.122Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTWNEY29",
+        "role": "PRODUCE",
+        "userId": null,
+        "category": "order",
+        "title": "Lệnh sản xuất mới #DH0127",
+        "body": "Kho đủ vật tư cho 10 × Áo đồng phục polo \"A1 SWEET\". Sẵn sàng in ấn!",
+        "time": "2026-12-20T14:49:49.122Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT5QABVO",
+        "role": "CUSTOMER",
+        "userId": "KH01",
+        "category": "order",
+        "title": "Thanh toán cọc #DH0125 thành công",
+        "body": "Đơn đã được chuyển tới nhà thiết kế Trần Thị B.",
+        "time": "2026-12-20T14:48:06.275Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTE654B9",
+        "role": "DESIGNER",
+        "userId": null,
+        "category": "order",
+        "title": "Đơn thiết kế mới #DH0125",
+        "body": "Khách đã thanh toán cọc. Vui lòng lên mẫu mockup 4 góc.",
+        "time": "2026-12-20T14:48:06.275Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTAI4NR0",
+        "role": "CUSTOMER",
+        "userId": "KH01",
+        "category": "order",
+        "title": "Có báo giá mới cho đơn #DH0125",
+        "body": "Vui lòng thanh toán cọc 1.090.500đ để bắt đầu thiết kế.",
+        "time": "2026-12-20T14:40:22.497Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTQ2AN3N",
+        "role": "CUSTOMER",
+        "userId": "KHRVW9QK",
+        "category": "order",
+        "title": "Có báo giá mới cho đơn #DH0130",
+        "body": "Vui lòng thanh toán cọc 388.500đ để bắt đầu thiết kế.",
+        "time": "2026-12-20T14:35:51.328Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTQ9KFVU",
+        "role": "CUSTOMER",
+        "userId": "KHRVW9QK",
+        "category": "order",
+        "title": "Đã tiếp nhận yêu cầu #DH0130",
+        "body": "Bộ phận Sales sẽ sớm kiểm tra và gửi báo giá đặt cọc.",
+        "time": "2026-12-20T14:35:21.667Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NTZCAG6F",
+        "role": "SALES",
+        "userId": null,
+        "category": "order",
+        "title": "Yêu cầu thiết kế mới #DH0130",
+        "body": "Lê Netlify KH gửi yêu cầu 5 × Áo thun vải cotton đen (Phôi).",
+        "time": "2026-12-20T14:35:21.667Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
+        "id": "NT1",
+        "role": "CUSTOMER",
+        "userId": "KH01",
+        "category": "order",
+        "title": "Đơn hàng #DH0123 đang sản xuất",
+        "body": "Xưởng đã xuất kho vật tư và đạt 70% tiến độ in ấn.",
+        "time": "2026-09-27T08:30:00Z",
+        "read": false,
+        "isDemoData": true
+      },
+      {
+        "id": "NT2",
+        "role": "CUSTOMER",
+        "userId": "KH01",
+        "category": "order",
+        "title": "Mẫu thiết kế #DH0124 đã sẵn sàng",
+        "body": "Nhân viên thiết kế Trần Thị B đã gửi Phiên bản 2. Vui lòng xem và xác nhận duyệt.",
+        "time": "2026-09-26T16:40:00Z",
+        "read": false,
+        "isDemoData": true
+      },
+      {
+        "id": "NT4",
+        "role": "SALES",
+        "userId": null,
+        "category": "order",
+        "title": "Yêu cầu báo giá mới #DH0125",
+        "body": "Khách hàng Nguyễn Văn A vừa gửi yêu cầu 15 áo polo \"CRIMSON\".",
+        "time": "2026-09-27T07:45:00Z",
+        "read": false,
+        "isDemoData": true
+      },
+      {
+        "id": "NT5",
+        "role": "SALES",
+        "userId": null,
+        "category": "order",
+        "title": "Yêu cầu hủy đơn #DH0129",
+        "body": "Khách hàng Hoàng Việt Anh đề nghị hủy đơn và hoàn tiền cọc.",
+        "time": "2026-09-27T10:20:00Z",
+        "read": false,
+        "isDemoData": true
+      },
+      {
+        "id": "NT6",
+        "role": "DESIGNER",
+        "userId": null,
+        "category": "order",
+        "title": "Đợi duyệt mẫu #DH0124",
+        "body": "Phiên bản 2 của đơn #DH0124 đang chờ khách phản hồi.",
+        "time": "2026-09-26T16:40:00Z",
+        "read": false,
+        "isDemoData": true
+      },
+      {
+        "id": "NT7",
+        "role": "PRODUCE",
+        "userId": null,
+        "category": "system",
+        "title": "Cảnh báo thiếu vật tư #VT01",
+        "body": "Đơn #DH0128 cần 600 áo polo vải cotton nhưng kho chỉ còn 120 áo.",
+        "time": "2026-09-27T08:00:00Z",
+        "read": false,
+        "isDemoData": true
+      },
+      {
+        "id": "NT8",
+        "role": "ADMIN",
+        "userId": null,
+        "category": "system",
+        "title": "Cảnh báo kho & đơn hủy",
+        "body": "Có 2 vật tư chạm ngưỡng tối thiểu và 1 yêu cầu hủy đơn chờ phê duyệt.",
+        "time": "2026-09-27T10:25:00Z",
+        "read": false,
+        "isDemoData": true
+      }
+    ],
+    "auditLogs": [
+      {
+        "id": "AUDCLVG20",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0134",
+        "detail": "Hoàn tất in — Chuyển sang QC (100%)",
+        "time": "2026-12-20T16:15:47.204Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD00AL4P",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0134",
+        "detail": "Sấy & Ép nhiệt (75%)",
+        "time": "2026-12-20T16:15:44.691Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDZU9B1G",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Bắt đầu sản xuất",
+        "target": "#DH0134",
+        "detail": "Xuất kho phôi & mực, chuyển trạng thái Đang sản xuất.",
+        "time": "2026-12-20T16:15:43.201Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD01TGH5",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0127",
+        "detail": "Chuẩn bị phôi & File in (25%)",
+        "time": "2026-12-20T16:15:31.571Z",
+        "isDemoData": true
+      },
+      {
+        "id": "AUDDGCIRI",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Báo lỗi QC",
+        "target": "#DH0134",
+        "detail": "5 áo lỗi - Bong tróc mực",
+        "time": "2026-12-20T16:15:29.295Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDHNL0PK",
+        "actor": "Quách Học Kỳ",
+        "action": "Duyệt xử lý sự cố",
+        "target": "#DH0127",
+        "detail": "Đã duyệt xuất bù phôi và kiểm tra máy in.",
+        "time": "2026-12-20T16:12:10.294Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD8XCBIP",
+        "actor": "Quách Học Kỳ",
+        "action": "Duyệt xử lý sự cố",
+        "target": "#DH0134",
+        "detail": "Đã duyệt xuất bù phôi và kiểm tra máy in.",
+        "time": "2026-12-20T16:12:09.747Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDJ4BJ2U",
+        "actor": "Quách Học Kỳ",
+        "action": "Duyệt xử lý sự cố",
+        "target": "#DH0134",
+        "detail": "Đã duyệt xuất bù phôi và kiểm tra máy in.",
+        "time": "2026-12-20T16:12:08.960Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD04F2WH",
+        "actor": "Quách Học Kỳ",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0134",
+        "detail": "Hoàn tất in — Chuyển sang QC (100%)",
+        "time": "2026-12-20T16:07:09.894Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDMKNPJI",
+        "actor": "Quách Học Kỳ",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0134",
+        "detail": "Sấy & Ép nhiệt (75%)",
+        "time": "2026-12-20T16:07:09.328Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDL5BOFR",
+        "actor": "Quách Học Kỳ",
+        "action": "Bắt đầu sản xuất",
+        "target": "#DH0134",
+        "detail": "Xuất kho phôi & mực, chuyển trạng thái Đang sản xuất.",
+        "time": "2026-12-20T16:07:08.733Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD76B71S",
+        "actor": "Quách Học Kỳ",
+        "action": "Báo lỗi QC",
+        "target": "#DH0134",
+        "detail": "39 áo lỗi - Bong tróc mực",
+        "time": "2026-12-20T16:07:03.023Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDKGOBJE",
+        "actor": "Quách Học Kỳ",
+        "action": "Duyệt hủy đơn",
+        "target": "#DH0131",
+        "detail": "Hoàn 100% (0đ).",
+        "time": "2026-12-20T16:06:44.113Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD4KIEXN",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0134",
+        "detail": "Hoàn tất in — Chuyển sang QC (100%)",
+        "time": "2026-12-20T16:05:54.921Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDEDLYMS",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0134",
+        "detail": "Sấy & Ép nhiệt (75%)",
+        "time": "2026-12-20T16:05:54.326Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDZRITPG",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Bắt đầu sản xuất",
+        "target": "#DH0134",
+        "detail": "Xuất kho phôi & mực, chuyển trạng thái Đang sản xuất.",
+        "time": "2026-12-20T16:05:52.764Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD2KA89W",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Báo lỗi QC",
+        "target": "#DH0134",
+        "detail": "1 áo lỗi - Sai vị trí in",
+        "time": "2026-12-20T16:05:50.619Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDTI170A",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0134",
+        "detail": "Đang in ấn (50%)",
+        "time": "2026-12-20T16:05:35.257Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD4S5WWR",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0134",
+        "detail": "Chuẩn bị phôi & File in (25%)",
+        "time": "2026-12-20T16:05:34.854Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDU3P86I",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Bắt đầu sản xuất",
+        "target": "#DH0134",
+        "detail": "Xuất kho phôi & mực, chuyển trạng thái Đang sản xuất.",
+        "time": "2026-12-20T16:05:33.461Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD7TIJJT",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Hoàn tất giao hàng",
+        "target": "#DH0132",
+        "detail": "Đơn vị vận chuyển báo giao thành công.",
+        "time": "2026-12-20T16:05:32.384Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD8RZBVT",
+        "actor": "ggggggggggg",
+        "action": "Chốt đơn & Thanh toán",
+        "target": "#DH0134",
+        "detail": "Tổng 1.295.000đ.",
+        "time": "2026-12-20T16:05:18.775Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDST6C1H",
+        "actor": "ggggggggggg",
+        "action": "Duyệt mẫu thiết kế",
+        "target": "#DH0134",
+        "detail": "Khóa phiên bản Phiên bản 2.",
+        "time": "2026-12-20T16:05:08.399Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDER0XI8",
+        "actor": "Trần Thị B",
+        "action": "Gửi mẫu thiết kế",
+        "target": "#DH0134",
+        "detail": "Tải lên Phiên bản 2 (DH0134-v2.ai).",
+        "time": "2026-12-20T16:05:04.836Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDQV0ZW8",
+        "actor": "ggggggggggg",
+        "action": "Yêu cầu chỉnh sửa mẫu",
+        "target": "#DH0134",
+        "detail": "aaaaaaaaaaaaaaaaa",
+        "time": "2026-12-20T16:04:56.035Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD6QCFXC",
+        "actor": "Trần Thị B",
+        "action": "Gửi mẫu thiết kế",
+        "target": "#DH0134",
+        "detail": "Tải lên Phiên bản 1 (DH0134-v1.ai).",
+        "time": "2026-12-20T16:04:29.984Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD4JIQTF",
+        "actor": "ggggggggggg",
+        "action": "Thanh toán cọc (Webhook)",
+        "target": "#DH0134",
+        "detail": "Thu 388.500đ qua Chuyển khoản ngân hàng.",
+        "time": "2026-12-20T16:03:59.759Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD90MRN0",
+        "actor": "Lê Minh Tuấn",
+        "action": "Lập báo giá & cọc",
+        "target": "#DH0134",
+        "detail": "Tổng 1.295.000đ, cọc 30% (388.500đ).",
+        "time": "2026-12-20T16:03:38.675Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDVRP3RL",
+        "actor": "ggggggggggg",
+        "action": "Gửi yêu cầu thiết kế",
+        "target": "#DH0134",
+        "detail": "Sản phẩm Áo thun vải cotton đen (Phôi), SL: 5",
+        "time": "2026-12-20T16:03:18.049Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDLG5ZSQ",
+        "actor": "ggggggggggg",
+        "action": "Đăng ký tài khoản mới",
+        "target": "#KH06",
+        "detail": "Xác thực OTP thành công (Khách hàng - 0901111111).",
+        "time": "2026-12-20T16:02:18.526Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDDDYR2R",
+        "actor": "Kiểm Thử Flow",
+        "action": "Gửi yêu cầu thiết kế",
+        "target": "#DH0133",
+        "detail": "Sản phẩm Áo thun vải cotton đen (Phôi), SL: 5",
+        "time": "2026-12-20T15:59:02.702Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDC0M54J",
+        "actor": "Kiểm Thử Flow",
+        "action": "Đăng ký tài khoản mới",
+        "target": "#KH05",
+        "detail": "Xác thực OTP thành công (Khách hàng - 0987612345).",
+        "time": "2026-12-20T15:58:52.942Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD51FGSA",
+        "actor": "Quách Học Kỳ",
+        "action": "Bắt đầu sản xuất",
+        "target": "#DH0127",
+        "detail": "Xuất kho phôi & mực, chuyển trạng thái Đang sản xuất.",
+        "time": "2026-12-20T15:50:47.001Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDT3ILGE",
+        "actor": "Quách Học Kỳ",
+        "action": "Cập nhật sản phẩm",
+        "target": "#TS01",
+        "detail": "Áo đồng phục polo \"FORGET\" - 199.000đ",
+        "time": "2026-12-20T15:49:41.013Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDT33K3F",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Nhập kho vật tư",
+        "target": "#VT04",
+        "detail": "+200 Lít từ Dệt May Hòa Thọ.",
+        "time": "2026-12-20T15:48:01.275Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDGBB8IF",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Nhập kho vật tư",
+        "target": "#VT01",
+        "detail": "+200 Áo từ Dệt May Hòa Thọ.",
+        "time": "2026-12-20T15:47:59.171Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDPHRPEP",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Nhập kho vật tư",
+        "target": "#VT05",
+        "detail": "+10 Cuộn từ Dệt May Hòa Thọ.",
+        "time": "2026-12-20T15:47:51.166Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDQG6CAH",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Nhập kho vật tư",
+        "target": "#VT01",
+        "detail": "+5 Áo từ Dệt May Hòa Thọ.",
+        "time": "2026-12-20T15:47:49.492Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDTYC8U9",
+        "actor": "Phạm Hoàng Nam",
+        "action": "QC Đạt & Tạo vận đơn",
+        "target": "#DH0132",
+        "detail": "GHN - GHN4693756",
+        "time": "2026-12-20T15:47:43.367Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDS8GDVI",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0132",
+        "detail": "Hoàn tất in — Chuyển sang QC (100%)",
+        "time": "2026-12-20T15:47:35.358Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDL8GLF0",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0132",
+        "detail": "Sấy & Ép nhiệt (75%)",
+        "time": "2026-12-20T15:47:31.324Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD0MBMUV",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0132",
+        "detail": "Đang in ấn (50%)",
+        "time": "2026-12-20T15:47:30.859Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDV58M8F",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0132",
+        "detail": "Chuẩn bị phôi & File in (25%)",
+        "time": "2026-12-20T15:47:30.653Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDT6PZVQ",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Bắt đầu sản xuất",
+        "target": "#DH0132",
+        "detail": "Xuất kho phôi & mực, chuyển trạng thái Đang sản xuất.",
+        "time": "2026-12-20T15:47:30.342Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDPNMPVW",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Nhập kho vật tư",
+        "target": "#VT01",
+        "detail": "+10 Áo từ Dệt May Hòa Thọ.",
+        "time": "2026-12-20T15:46:29.642Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDZ0S4UY",
+        "actor": "ggggggggggg",
+        "action": "Chốt đơn & Thanh toán",
+        "target": "#DH0132",
+        "detail": "Tổng 1.270.000đ.",
+        "time": "2026-12-20T15:45:49.983Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDSM5UH2",
+        "actor": "ggggggggggg",
+        "action": "Duyệt mẫu thiết kế",
+        "target": "#DH0132",
+        "detail": "Khóa phiên bản Phiên bản 2.",
+        "time": "2026-12-20T15:45:40.833Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDTIH7YZ",
+        "actor": "Trần Thị B",
+        "action": "Gửi mẫu thiết kế",
+        "target": "#DH0132",
+        "detail": "Tải lên Phiên bản 2 (DH0132-v2.ai).",
+        "time": "2026-12-20T15:42:30.883Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDNQXO3W",
+        "actor": "ggggggggggg",
+        "action": "Yêu cầu chỉnh sửa mẫu",
+        "target": "#DH0132",
+        "detail": "ffffffffffffffffffff",
+        "time": "2026-12-20T15:42:12.832Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDJKTDR5",
+        "actor": "Trần Thị B",
+        "action": "Gửi mẫu thiết kế",
+        "target": "#DH0132",
+        "detail": "Tải lên Phiên bản 1 (DH0132-v1.ai).",
+        "time": "2026-12-20T15:41:30.824Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDCAH6CL",
+        "actor": "ggggggggggg",
+        "action": "Thanh toán cọc (Webhook)",
+        "target": "#DH0132",
+        "detail": "Thu 388.500đ qua Chuyển khoản ngân hàng.",
+        "time": "2026-12-20T15:41:10.608Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDXJROMJ",
+        "actor": "Lê Minh Tuấn",
+        "action": "Lập báo giá & cọc",
+        "target": "#DH0132",
+        "detail": "Tổng 1.295.000đ, cọc 30% (388.500đ).",
+        "time": "2026-12-20T15:40:50.357Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDRMS6KU",
+        "actor": "ggggggggggg",
+        "action": "Gửi yêu cầu thiết kế",
+        "target": "#DH0132",
+        "detail": "Sản phẩm Áo đồng phục polo \"FORGET\", SL: 5",
+        "time": "2026-12-20T15:40:15.306Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDNKHBW1",
+        "actor": "ggggggggggg",
+        "action": "Yêu cầu hủy đơn",
+        "target": "#DH0131",
+        "detail": "aaaaaaaaaaa",
+        "time": "2026-12-20T15:38:43.211Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD1Y1LHU",
+        "actor": "ggggggggggg",
+        "action": "Gửi yêu cầu thiết kế",
+        "target": "#DH0131",
+        "detail": "Sản phẩm Áo đồng phục polo \"FORGET\", SL: 5",
+        "time": "2026-12-20T15:38:34.141Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD6WU19U",
+        "actor": "ggggggggggg",
+        "action": "Đăng ký tài khoản mới",
+        "target": "#KH04",
+        "detail": "Xác thực OTP thành công (Khách hàng - 0900000000).",
+        "time": "2026-12-20T15:37:07.827Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDBPW2U9",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật công đoạn SX",
+        "target": "#DH0128",
+        "detail": "Chuẩn bị phôi & File in (25%)",
+        "time": "2026-12-20T15:13:53.034Z",
+        "isDemoData": true
+      },
+      {
+        "id": "AUD5EU4TI",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật tiến độ",
+        "target": "#DH0127",
+        "detail": "Tiến độ: 100%",
+        "time": "2026-12-20T15:03:23.710Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD2FQT3O",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Báo lỗi QC",
+        "target": "#DH0127",
+        "detail": "1 áo lỗi - Sai vị trí in",
+        "time": "2026-12-20T15:02:58.406Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD51L6D4",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật tiến độ",
+        "target": "#DH0127",
+        "detail": "Tiến độ: 100%",
+        "time": "2026-12-20T15:02:47.799Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDK4ODPM",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Hoàn tất giao hàng",
+        "target": "#DH0123",
+        "detail": "Đơn vị vận chuyển báo giao thành công.",
+        "time": "2026-12-20T15:01:24.866Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDZSZVKL",
+        "actor": "Phạm Hoàng Nam",
+        "action": "QC Đạt & Tạo vận đơn",
+        "target": "#DH0123",
+        "detail": "GHN - GHN6392349",
+        "time": "2026-12-20T15:01:22.904Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDOZYYXD",
+        "actor": "Quách Học Kỳ",
+        "action": "Phân loại đánh giá",
+        "target": "#DH0122",
+        "detail": "Đánh dấu: Tích cực",
+        "time": "2026-12-20T15:00:28.854Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDO69KYV",
+        "actor": "Quách Học Kỳ",
+        "action": "Phân loại đánh giá",
+        "target": "#DH0122",
+        "detail": "Đánh dấu: Tiêu cực",
+        "time": "2026-12-20T15:00:26.633Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDBQTI9Y",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Bắt đầu sản xuất",
+        "target": "#DH0128",
+        "detail": "Xuất kho phôi & mực, chuyển trạng thái Đang sản xuất.",
+        "time": "2026-12-20T14:56:05.113Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD6Z53XG",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Cập nhật tiến độ",
+        "target": "#DH0123",
+        "detail": "Tiến độ: 100%",
+        "time": "2026-12-20T14:55:06.660Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDX8PJ1G",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Bắt đầu sản xuất",
+        "target": "#DH0127",
+        "detail": "Xuất kho phôi & mực, chuyển trạng thái Đang sản xuất.",
+        "time": "2026-12-20T14:53:34.397Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDQ25N7Z",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Nhập kho vật tư",
+        "target": "#VT01",
+        "detail": "+480 Áo từ Dệt May Hòa Thọ.",
+        "time": "2026-12-20T14:53:14.712Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDV2OVM0",
+        "actor": "Trần Thị B",
+        "action": "Gửi mẫu thiết kế",
+        "target": "#DH0124",
+        "detail": "Tải lên Phiên bản 4 (DH0124-v4.ai).",
+        "time": "2026-12-20T14:52:24.903Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDYBO5KC",
+        "actor": "Trần Thị B",
+        "action": "Gửi mẫu thiết kế",
+        "target": "#DH0124",
+        "detail": "Tải lên Phiên bản 3 (DH0124-v3.ai).",
+        "time": "2026-12-20T14:51:02.703Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDOBXZUD",
+        "actor": "Nguyễn Văn A",
+        "action": "Chốt đơn & Thanh toán",
+        "target": "#DH0127",
+        "detail": "Tổng 2.465.000đ, Voucher: Không.",
+        "time": "2026-12-20T14:49:49.122Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD3KWYPF",
+        "actor": "Nguyễn Văn A",
+        "action": "Thanh toán cọc (Webhook)",
+        "target": "#DH0125",
+        "detail": "Thu 1.090.500đ qua Chuyển khoản ngân hàng.",
+        "time": "2026-12-20T14:48:06.275Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDCBFD1O",
+        "actor": "Lê Minh Tuấn",
+        "action": "Lập báo giá & cọc",
+        "target": "#DH0125",
+        "detail": "Tổng 3.635.000đ, cọc 30% (1.090.500đ).",
+        "time": "2026-12-20T14:40:22.497Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD97B1X5",
+        "actor": "Lê Netlify Sales",
+        "action": "Lập báo giá & cọc",
+        "target": "#DH0130",
+        "detail": "Tổng 1.295.000đ, cọc 30% (388.500đ).",
+        "time": "2026-12-20T14:35:51.328Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDM68CKW",
+        "actor": "Lê Netlify Sales",
+        "action": "Đăng ký tài khoản mới",
+        "target": "#NV05",
+        "detail": "Xác thực OTP thành công (Nhân viên Sales - nl.sales@test.vn).",
+        "time": "2026-12-20T14:35:43.238Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD1NY3SW",
+        "actor": "Lê Netlify KH",
+        "action": "Gửi yêu cầu thiết kế",
+        "target": "#DH0130",
+        "detail": "Sản phẩm Áo thun vải cotton đen (Phôi), SL: 5",
+        "time": "2026-12-20T14:35:21.667Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD81D2Z5",
+        "actor": "Lê Netlify KH",
+        "action": "Đăng ký tài khoản mới",
+        "target": "#KH03",
+        "detail": "Xác thực OTP thành công (Khách hàng - nl.kh@test.vn).",
+        "time": "2026-12-20T14:35:12.671Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD3JEJS0",
+        "actor": "Cronjob Worker",
+        "action": "Tự động hết hạn Voucher",
+        "target": "1 mã",
+        "detail": "[CRONJOB] Auto-Expired 1 Vouchers",
+        "time": "2026-12-20T14:35:00.830Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUD1",
+        "actor": "Hệ thống",
+        "action": "Khởi tạo dữ liệu",
+        "target": "DesInk DB",
+        "detail": "Nạp dữ liệu mẫu 5 vai trò & 7 đơn hàng.",
+        "time": "2026-09-27T07:00:00Z",
+        "isDemoData": true
+      },
+      {
+        "id": "AUD2",
+        "actor": "Phạm Hoàng Nam",
+        "action": "Xuất kho sản xuất",
+        "target": "#DH0123",
+        "detail": "Xuất 5 áo thun đen #VT02 & 0.08L mực #VT04.",
+        "time": "2026-09-27T08:30:00Z",
+        "isDemoData": true
+      }
+    ],
+    "contactMessages": [],
+    "pendingOtp": null
+  },
+  "updatedAt": "2026-12-21T07:31:47.194Z",
+  "eventLabel": "Cập nhật dữ liệu",
+  "clientId": "tab_7tl7ju42hy1h"
+}
