@@ -1,0 +1,526 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1480" width="2400" height="1480">
+
+  <defs>
+    <filter id="shadow" x="-6%" y="-6%" width="114%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      .mono { font-family: "Cascadia Mono", Consolas, "Courier New", monospace; }
+    </style>
+  </defs>
+
+<rect width="2400" height="1480" fill="#FFFFFF"/>
+<rect x="18" y="18" width="2364" height="1444" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="18" y="18" width="2364" height="88" rx="18" fill="#0F172A"/>
+<rect x="18" y="76" width="2364" height="30" fill="#0F172A"/>
+<text x="52" y="57" font-size="29" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">MÔ HÌNH THỰC THỂ - LIÊN KẾT (ERD) — HỆ THỐNG DESINK</text>
+<text x="52" y="88" font-size="15.5" fill="#CBD5E1">Hình 3.9 · 17 thực thể chuẩn hóa · 14 quan hệ khóa ngoại (FK) · 2 tham chiếu logic · Đồng bộ ANSI SQL (database/desink-schema.sql)</text>
+<rect x="2065" y="42" width="295" height="40" rx="20" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+<text x="2213" y="67" text-anchor="middle" font-size="14" font-weight="600" fill="#93C5FD">Không Voucher · Không Đánh giá</text>
+<rect x="44" y="122" width="2312" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<rect x="68" y="133" width="18" height="18" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+<text x="94" y="147" font-size="13.5" font-weight="600" fill="#1E293B">Khách hàng &amp; Hệ thống (5)</text>
+<rect x="319.0" y="133" width="18" height="18" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+<text x="345.0" y="147" font-size="13.5" font-weight="600" fill="#1E293B">Kho &amp; Vật tư (3)</text>
+<rect x="499.8" y="133" width="18" height="18" rx="4" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2"/>
+<text x="525.8" y="147" font-size="13.5" font-weight="600" fill="#1E293B">Sản phẩm &amp; Bảng giá (2)</text>
+<rect x="735.2" y="133" width="18" height="18" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+<text x="761.2" y="147" font-size="13.5" font-weight="600" fill="#1E293B">Đơn hàng &amp; Thiết kế (4)</text>
+<rect x="970.6" y="133" width="18" height="18" rx="4" fill="#FFF1F2" stroke="#BE123C" stroke-width="2"/>
+<text x="996.6" y="147" font-size="13.5" font-weight="600" fill="#1E293B">Thanh toán, Hủy &amp; QC (3)</text>
+<polygon points="1525,143 1541,132 1557,143 1541,154" fill="#FEF3C7" stroke="#92400E" stroke-width="1.6"/>
+<text x="1565" y="147" font-size="13.5" fill="#334155">Quan hệ (◇)</text>
+<line x1="1673" y1="143" x2="1719" y2="143" stroke="#334155" stroke-width="2.2"/>
+<text x="1727" y="147" font-size="13.5" fill="#334155">FK bắt buộc / 1:N / 1:0..1</text>
+<line x1="1928" y1="143" x2="1974" y2="143" stroke="#64748B" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1982" y="147" font-size="13.5" fill="#334155">Tham chiếu logic (không FK)</text>
+<text x="2173" y="147" font-size="13.5" fill="#0F172A" text-decoration="underline" font-weight="700">PK</text>
+<text x="2199" y="147" font-size="13.5" fill="#334155">Khóa chính</text>
+<path d="M 200 515 L 200 395" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="200,427 264,455 200,483 136,455" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="200" y="452" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">yêu cầu</text>
+<text x="200" y="467" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">nhập</text>
+<rect x="188.0" y="489" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="200" y="503.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">1</text>
+<rect x="188.0" y="401" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="200" y="415.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">N</text>
+<path d="M 200 710 L 200 845" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="200,749 264,777 200,805 136,777" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="200" y="774" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">ghi</text>
+<text x="200" y="789" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">xuất/nhập</text>
+<rect x="188.0" y="718" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="200" y="732.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">1</text>
+<rect x="188.0" y="818" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="200" y="832.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">N</text>
+<path d="M 353 565 L 430 565 L 430 305 L 505 305" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="430,417 494,445 430,473 366,445" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="430" y="442" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">cấu thành</text>
+<text x="430" y="457" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">phôi</text>
+<rect x="356.0" y="555" width="44" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="378" y="569.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">0..1</text>
+<rect x="470.0" y="295" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="482" y="309.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">N</text>
+<path d="M 830 305 L 930 305 L 930 535 L 1025 535" fill="none" stroke="#6D28D9" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="930,392 994,420 930,448 866,420" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="930" y="417" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">được</text>
+<text x="930" y="432" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">chọn</text>
+<rect x="834.0" y="295" width="44" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="856" y="309.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">0..1</text>
+<rect x="992.0" y="525" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="1004" y="539.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">N</text>
+<path d="M 1232 505 L 1232 374" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="1232,411 1296,439 1232,467 1168,439" fill="#F1F5F9" stroke="#64748B" stroke-width="2" filter="url(#shadow)"/>
+<text x="1232" y="436" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">tra cứu</text>
+<text x="1232" y="451" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">bậc giá in</text>
+<rect x="1220.0" y="478" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3"/>
+<text x="1232" y="492.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748B">N</text>
+<rect x="1220.0" y="381" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3"/>
+<text x="1232" y="395.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748B">1</text>
+<path d="M 830 650 L 1025 650" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="928,626 986,650 928,674 870,650" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="928" y="654.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350F">đặt hàng</text>
+<rect x="834.0" y="640" width="44" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="856" y="654.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">0..1</text>
+<rect x="992.0" y="640" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="1004" y="654.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">N</text>
+<path d="M 830 755 L 1025 755" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="928,727 992,755 928,783 864,755" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="928" y="752" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">phụ trách</text>
+<text x="928" y="767" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">thiết kế</text>
+<rect x="834.0" y="745" width="44" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="856" y="759.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">0..1</text>
+<rect x="992.0" y="745" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="1004" y="759.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">N</text>
+<path d="M 565 835 L 565 1150" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="565,1001 623,1025 565,1049 507,1025" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="565" y="1029.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350F">có</text>
+<rect x="553.0" y="848" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="565" y="862.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">1</text>
+<rect x="553.0" y="1120" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="565" y="1134.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">N</text>
+<path d="M 765 835 L 765 975 L 975 975 L 975 1150" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="975,1031 1033,1055 975,1079 917,1055" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="975" y="1059.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350F">nhận</text>
+<rect x="743.0" y="848" width="44" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="765" y="862.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">0..1</text>
+<rect x="963.0" y="1120" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="975" y="1134.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">N</text>
+<path d="M 685 835 L 685 1095 L 1402 1095 L 1402 1150" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="1195,1067 1259,1095 1195,1123 1131,1095" fill="#F1F5F9" stroke="#64748B" stroke-width="2" filter="url(#shadow)"/>
+<text x="1195" y="1092" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">ghi kiểm</text>
+<text x="1195" y="1107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">toán</text>
+<rect x="673.0" y="865" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3"/>
+<text x="685" y="879.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748B">1</text>
+<rect x="1390.0" y="1122" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3"/>
+<text x="1402" y="1136.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748B">N</text>
+<path d="M 1440 520 L 1470 520 L 1470 272 L 1665 272" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1568,244 1632,272 1568,300 1504,272" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="1568" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">phân bổ</text>
+<text x="1568" y="284" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">size</text>
+<rect x="1444.0" y="510" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="1456" y="524.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">1</text>
+<rect x="1632.0" y="262" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="1644" y="276.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">N</text>
+<path d="M 1440 552 L 1508 552 L 1508 408 L 2005 408 L 2005 360 L 2040 360" fill="none" stroke="#BE123C" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1825,380 1889,408 1825,436 1761,408" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="1825" y="405" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">yêu cầu</text>
+<text x="1825" y="420" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">hủy</text>
+<rect x="1496.0" y="470" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="1508" y="484.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">1</text>
+<rect x="1998.0" y="350" width="44" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="2020" y="364.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">0..1</text>
+<path d="M 1440 592 L 1665 592" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1558,564 1622,592 1558,620 1494,592" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="1558" y="589" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">có</text>
+<text x="1558" y="604" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">phiên bản</text>
+<rect x="1446.0" y="582" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="1458" y="596.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">1</text>
+<rect x="1632.0" y="582" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="1644" y="596.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">N</text>
+<path d="M 1440 722 L 2005 722 L 2005 675 L 2040 675" fill="none" stroke="#BE123C" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1825,694 1889,722 1825,750 1761,722" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="1825" y="719" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">có</text>
+<text x="1825" y="734" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">thanh toán</text>
+<rect x="1442.0" y="712" width="44" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="1464" y="726.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">0..1</text>
+<rect x="2008.0" y="665" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="2020" y="679.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">N</text>
+<path d="M 1440 845 L 1665 845" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1558,817 1622,845 1558,873 1494,845" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="1558" y="842" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">ghi</text>
+<text x="1558" y="857" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">lịch sử</text>
+<rect x="1446.0" y="835" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="1458" y="849.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">1</text>
+<rect x="1632.0" y="835" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="1644" y="849.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">N</text>
+<path d="M 1440 892 L 1508 892 L 1508 995 L 2040 995" fill="none" stroke="#BE123C" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1825,967 1889,995 1825,1023 1761,995" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
+<text x="1825" y="992" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">phát sinh</text>
+<text x="1825" y="1007" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">sự cố QC</text>
+<rect x="1486.0" y="940" width="44" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="1508" y="954.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">0..1</text>
+<rect x="2006.0" y="985" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+<text x="2018" y="999.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">N</text>
+<g filter="url(#shadow)">
+<rect x="48" y="200" width="305" height="195.0" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<rect x="48" y="200" width="305" height="48" rx="10" fill="#0F766E"/>
+<rect x="48" y="234" width="305" height="14" fill="#0F766E"/>
+<text x="200.5" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Yêu cầu nhập vật tư</text>
+<text x="200.5" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">restock_requests</text>
+<text x="62" y="268" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="316.6" y="256" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="329.8" y="268" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="50" y="275.5" width="301" height="21" fill="#F0FDFA" opacity="0.65"/>
+<text x="62" y="289.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">material_id</text>
+<rect x="316.6" y="277.5" width="26.4" height="16" rx="4" fill="#DBEAFE"/>
+<text x="329.8" y="289.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="62" y="311.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">material_name</text>
+<rect x="50" y="318.5" width="301" height="21" fill="#F0FDFA" opacity="0.65"/>
+<text x="62" y="332.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">needed_qty</text>
+<text x="62" y="354.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">order_codes_json</text>
+<rect x="50" y="361.5" width="301" height="21" fill="#F0FDFA" opacity="0.65"/>
+<text x="62" y="375.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">created_at</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="48" y="515" width="305" height="195.0" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<rect x="48" y="515" width="305" height="48" rx="10" fill="#0F766E"/>
+<rect x="48" y="549" width="305" height="14" fill="#0F766E"/>
+<text x="200.5" y="537" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Nguyên vật liệu</text>
+<text x="200.5" y="555" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">materials</text>
+<text x="62" y="583" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="316.6" y="571" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="329.8" y="583" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="50" y="590.5" width="301" height="21" fill="#F0FDFA" opacity="0.65"/>
+<text x="62" y="604.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">code</text>
+<text x="62" y="626.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">name</text>
+<rect x="50" y="633.5" width="301" height="21" fill="#F0FDFA" opacity="0.65"/>
+<text x="62" y="647.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">type / unit</text>
+<text x="62" y="669.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">stock</text>
+<rect x="50" y="676.5" width="301" height="21" fill="#F0FDFA" opacity="0.65"/>
+<text x="62" y="690.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">min_threshold</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="48" y="845" width="305" height="195.0" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<rect x="48" y="845" width="305" height="48" rx="10" fill="#0F766E"/>
+<rect x="48" y="879" width="305" height="14" fill="#0F766E"/>
+<text x="200.5" y="867" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Lịch sử xuất / nhập kho</text>
+<text x="200.5" y="885" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">inventory_logs</text>
+<text x="62" y="913" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="316.6" y="901" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="329.8" y="913" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="50" y="920.5" width="301" height="21" fill="#F0FDFA" opacity="0.65"/>
+<text x="62" y="934.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">material_id</text>
+<rect x="316.6" y="922.5" width="26.4" height="16" rx="4" fill="#DBEAFE"/>
+<text x="329.8" y="934.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="62" y="956.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">type</text>
+<rect x="50" y="963.5" width="301" height="21" fill="#F0FDFA" opacity="0.65"/>
+<text x="62" y="977.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">qty</text>
+<text x="62" y="999.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">supplier / staff_name</text>
+<rect x="50" y="1006.5" width="301" height="21" fill="#F0FDFA" opacity="0.65"/>
+<text x="62" y="1020.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">note / created_at</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="505" y="200" width="325" height="216.5" rx="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<rect x="505" y="200" width="325" height="48" rx="10" fill="#6D28D9"/>
+<rect x="505" y="234" width="325" height="14" fill="#6D28D9"/>
+<text x="667.5" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Sản phẩm / Phôi áo</text>
+<text x="667.5" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">products</text>
+<text x="519" y="268" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="793.6" y="256" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="806.8" y="268" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="507" y="275.5" width="321" height="21" fill="#F5F3FF" opacity="0.65"/>
+<text x="519" y="289.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">sku</text>
+<rect x="793.6" y="277.5" width="26.4" height="16" rx="4" fill="#EDE9FE"/>
+<text x="806.8" y="289.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#5B21B6">UQ</text>
+<text x="519" y="311.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">name</text>
+<rect x="507" y="318.5" width="321" height="21" fill="#F5F3FF" opacity="0.65"/>
+<text x="519" y="332.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">category / fabric / color</text>
+<text x="519" y="354.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">price / status</text>
+<rect x="507" y="361.5" width="321" height="21" fill="#F5F3FF" opacity="0.65"/>
+<text x="519" y="375.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">is_active / featured</text>
+<text x="519" y="397.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">material_id</text>
+<rect x="786.4" y="385.0" width="33.6" height="16" rx="4" fill="#DBEAFE"/>
+<text x="803.2" y="397.0" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK?</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="505" y="575" width="325" height="259.5" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<rect x="505" y="575" width="325" height="48" rx="10" fill="#1D4ED8"/>
+<rect x="505" y="609" width="325" height="14" fill="#1D4ED8"/>
+<text x="667.5" y="597" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Người dùng</text>
+<text x="667.5" y="615" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">users</text>
+<text x="519" y="643" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="793.6" y="631" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="806.8" y="643" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="507" y="650.5" width="321" height="21" fill="#EFF6FF" opacity="0.65"/>
+<text x="519" y="664.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">code</text>
+<text x="519" y="686.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">name</text>
+<rect x="507" y="693.5" width="321" height="21" fill="#EFF6FF" opacity="0.65"/>
+<text x="519" y="707.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">phone</text>
+<rect x="793.6" y="695.5" width="26.4" height="16" rx="4" fill="#EDE9FE"/>
+<text x="806.8" y="707.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#5B21B6">UQ</text>
+<text x="519" y="729.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">email (tùy chọn KH)</text>
+<rect x="507" y="736.5" width="321" height="21" fill="#EFF6FF" opacity="0.65"/>
+<text x="519" y="750.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">password_hash</text>
+<text x="519" y="772.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">role / position</text>
+<rect x="507" y="779.5" width="321" height="21" fill="#EFF6FF" opacity="0.65"/>
+<text x="519" y="793.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">status / locked_until</text>
+<text x="519" y="815.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">failed_login_count</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1085" y="200" width="295" height="173.5" rx="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+<rect x="1085" y="200" width="295" height="48" rx="10" fill="#6D28D9"/>
+<rect x="1085" y="234" width="295" height="14" fill="#6D28D9"/>
+<text x="1232.5" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Bảng giá in</text>
+<text x="1232.5" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">pricing_rules</text>
+<text x="1099" y="268" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="1343.6" y="256" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="1356.8" y="268" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="1087" y="275.5" width="291" height="21" fill="#F5F3FF" opacity="0.65"/>
+<text x="1099" y="289.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">print_type</text>
+<text x="1099" y="311.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">min_qty</text>
+<rect x="1087" y="318.5" width="291" height="21" fill="#F5F3FF" opacity="0.65"/>
+<text x="1099" y="332.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">max_qty</text>
+<text x="1099" y="354.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">unit_print_fee</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1025" y="505" width="415" height="410.0" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<rect x="1025" y="505" width="415" height="48" rx="10" fill="#B45309"/>
+<rect x="1025" y="539" width="415" height="14" fill="#B45309"/>
+<text x="1232.5" y="527" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Đơn hàng &amp; YC Thiết kế</text>
+<text x="1232.5" y="545" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">orders</text>
+<text x="1039" y="573" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="1403.6" y="561" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="1416.8" y="573" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="1027" y="580.5" width="411" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1039" y="594.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">code</text>
+<rect x="1403.6" y="582.5" width="26.4" height="16" rx="4" fill="#EDE9FE"/>
+<text x="1416.8" y="594.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#5B21B6">UQ</text>
+<text x="1039" y="616.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">customer_id</text>
+<rect x="1396.4" y="604.0" width="33.6" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1413.2" y="616.0" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK?</text>
+<rect x="1027" y="623.5" width="411" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1039" y="637.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">customer_name / phone</text>
+<text x="1039" y="659.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">product_id</text>
+<rect x="1396.4" y="647.0" width="33.6" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1413.2" y="659.0" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK?</text>
+<rect x="1027" y="666.5" width="411" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1039" y="680.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">product_name / fabric / color</text>
+<text x="1039" y="702.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">print_type / print_position</text>
+<rect x="1027" y="709.5" width="411" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1039" y="723.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">total_qty / due_date</text>
+<text x="1039" y="745.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">unit_price / print_fee_per_unit</text>
+<rect x="1027" y="752.5" width="411" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1039" y="766.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">design_fee / shipping_fee</text>
+<text x="1039" y="788.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">deposit_% / deposit_amt / total_amt</text>
+<rect x="1027" y="795.5" width="411" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1039" y="809.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">deposit_paid / remaining_paid</text>
+<text x="1039" y="831.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">status (14 trạng thái) / progress</text>
+<rect x="1027" y="838.5" width="411" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1039" y="852.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">qc_status / tracking_code / carrier</text>
+<text x="1039" y="874.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">material_reserved / thieu_vat_tu</text>
+<rect x="1027" y="881.5" width="411" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1039" y="895.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">assigned_designer_id</text>
+<rect x="1396.4" y="883.5" width="33.6" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1413.2" y="895.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK?</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1665" y="195" width="305" height="152.0" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<rect x="1665" y="195" width="305" height="48" rx="10" fill="#B45309"/>
+<rect x="1665" y="229" width="305" height="14" fill="#B45309"/>
+<text x="1817.5" y="217" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Phân bổ size đơn hàng</text>
+<text x="1817.5" y="235" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">order_sizes</text>
+<text x="1679" y="263" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="1933.6" y="251" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="1946.8" y="263" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="1667" y="270.5" width="301" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1679" y="284.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">order_id</text>
+<rect x="1933.6" y="272.5" width="26.4" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1946.8" y="284.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="1679" y="306.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">size_label (S..2XL)</text>
+<rect x="1667" y="313.5" width="301" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1679" y="327.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">quantity</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1665" y="455" width="305" height="216.5" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<rect x="1665" y="455" width="305" height="48" rx="10" fill="#B45309"/>
+<rect x="1665" y="489" width="305" height="14" fill="#B45309"/>
+<text x="1817.5" y="477" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Phiên bản thiết kế</text>
+<text x="1817.5" y="495" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">design_versions</text>
+<text x="1679" y="523" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="1933.6" y="511" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="1946.8" y="523" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="1667" y="530.5" width="301" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1679" y="544.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">order_id</text>
+<rect x="1933.6" y="532.5" width="26.4" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1946.8" y="544.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="1679" y="566.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">version_num / label</text>
+<rect x="1667" y="573.5" width="301" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1679" y="587.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">author / vector_file</text>
+<text x="1679" y="609.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">angles_json (4 góc)</text>
+<rect x="1667" y="616.5" width="301" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1679" y="630.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">customer_feedback</text>
+<text x="1679" y="652.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">is_final</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1665" y="770" width="305" height="173.5" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<rect x="1665" y="770" width="305" height="48" rx="10" fill="#B45309"/>
+<rect x="1665" y="804" width="305" height="14" fill="#B45309"/>
+<text x="1817.5" y="792" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Lịch sử trạng thái</text>
+<text x="1817.5" y="810" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">order_history</text>
+<text x="1679" y="838" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="1933.6" y="826" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="1946.8" y="838" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="1667" y="845.5" width="301" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1679" y="859.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">order_id</text>
+<rect x="1933.6" y="847.5" width="26.4" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1946.8" y="859.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="1679" y="881.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">status</text>
+<rect x="1667" y="888.5" width="301" height="21" fill="#FFFBEB" opacity="0.65"/>
+<text x="1679" y="902.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">label / note</text>
+<text x="1679" y="924.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">event_time</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="2040" y="200" width="312" height="195.0" rx="10" fill="#FFFFFF" stroke="#BE123C" stroke-width="2.2"/>
+<rect x="2040" y="200" width="312" height="48" rx="10" fill="#BE123C"/>
+<rect x="2040" y="234" width="312" height="14" fill="#BE123C"/>
+<text x="2196.0" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Yêu cầu hủy &amp; hoàn tiền</text>
+<text x="2196.0" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">cancel_requests</text>
+<text x="2054" y="268" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="2315.6" y="256" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="2328.8" y="268" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="2042" y="275.5" width="308" height="21" fill="#FFF1F2" opacity="0.65"/>
+<text x="2054" y="289.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">order_id</text>
+<rect x="2294.0" y="277.5" width="48.0" height="16" rx="4" fill="#DBEAFE"/>
+<text x="2318.0" y="289.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK,UQ</text>
+<text x="2054" y="311.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">reason / requested_by</text>
+<rect x="2042" y="318.5" width="308" height="21" fill="#FFF1F2" opacity="0.65"/>
+<text x="2054" y="332.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">refund_% / refund_amount</text>
+<text x="2054" y="354.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">sales_proposed / sales_note</text>
+<rect x="2042" y="361.5" width="308" height="21" fill="#FFF1F2" opacity="0.65"/>
+<text x="2054" y="375.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">admin_status</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="2040" y="520" width="312" height="195.0" rx="10" fill="#FFFFFF" stroke="#BE123C" stroke-width="2.2"/>
+<rect x="2040" y="520" width="312" height="48" rx="10" fill="#BE123C"/>
+<rect x="2040" y="554" width="312" height="14" fill="#BE123C"/>
+<text x="2196.0" y="542" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Thanh toán &amp; hóa đơn</text>
+<text x="2196.0" y="560" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">payments</text>
+<text x="2054" y="588" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="2315.6" y="576" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="2328.8" y="588" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="2042" y="595.5" width="308" height="21" fill="#FFF1F2" opacity="0.65"/>
+<text x="2054" y="609.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">invoice_code</text>
+<text x="2054" y="631.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">order_id</text>
+<rect x="2308.4" y="619.0" width="33.6" height="16" rx="4" fill="#DBEAFE"/>
+<text x="2325.2" y="631.0" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK?</text>
+<rect x="2042" y="638.5" width="308" height="21" fill="#FFF1F2" opacity="0.65"/>
+<text x="2054" y="652.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">amount</text>
+<text x="2054" y="674.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">type / method</text>
+<rect x="2042" y="681.5" width="308" height="21" fill="#FFF1F2" opacity="0.65"/>
+<text x="2054" y="695.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">status / created_at</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="2040" y="835" width="312" height="195.0" rx="10" fill="#FFFFFF" stroke="#BE123C" stroke-width="2.2"/>
+<rect x="2040" y="835" width="312" height="48" rx="10" fill="#BE123C"/>
+<rect x="2040" y="869" width="312" height="14" fill="#BE123C"/>
+<text x="2196.0" y="857" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Sự cố sản xuất &amp; lỗi QC</text>
+<text x="2196.0" y="875" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">incidents</text>
+<text x="2054" y="903" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="2315.6" y="891" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="2328.8" y="903" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="2042" y="910.5" width="308" height="21" fill="#FFF1F2" opacity="0.65"/>
+<text x="2054" y="924.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">order_id</text>
+<rect x="2308.4" y="912.5" width="33.6" height="16" rx="4" fill="#DBEAFE"/>
+<text x="2325.2" y="924.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK?</text>
+<text x="2054" y="946.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">reporter / error_type</text>
+<rect x="2042" y="953.5" width="308" height="21" fill="#FFF1F2" opacity="0.65"/>
+<text x="2054" y="967.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">defect_qty (≤ total_qty)</text>
+<rect x="2308.4" y="955.5" width="33.6" height="16" rx="4" fill="#FFE4E6"/>
+<text x="2325.2" y="967.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#9F1239">CHK</text>
+<text x="2054" y="989.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">description / resolution</text>
+<rect x="2042" y="996.5" width="308" height="21" fill="#FFF1F2" opacity="0.65"/>
+<text x="2054" y="1010.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">status / created_at</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="395" y="1150" width="315" height="173.5" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<rect x="395" y="1150" width="315" height="48" rx="10" fill="#1D4ED8"/>
+<rect x="395" y="1184" width="315" height="14" fill="#1D4ED8"/>
+<text x="552.5" y="1172" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Địa chỉ người dùng</text>
+<text x="552.5" y="1190" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">user_addresses</text>
+<text x="409" y="1218" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="673.6" y="1206" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="686.8" y="1218" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="397" y="1225.5" width="311" height="21" fill="#EFF6FF" opacity="0.65"/>
+<text x="409" y="1239.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">user_id</text>
+<rect x="673.6" y="1227.5" width="26.4" height="16" rx="4" fill="#DBEAFE"/>
+<text x="686.8" y="1239.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="409" y="1261.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">receiver / phone</text>
+<rect x="397" y="1268.5" width="311" height="21" fill="#EFF6FF" opacity="0.65"/>
+<text x="409" y="1282.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">detail</text>
+<text x="409" y="1304.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">is_default</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="815" y="1150" width="325" height="195.0" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<rect x="815" y="1150" width="325" height="48" rx="10" fill="#1D4ED8"/>
+<rect x="815" y="1184" width="325" height="14" fill="#1D4ED8"/>
+<text x="977.5" y="1172" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Thông báo hệ thống</text>
+<text x="977.5" y="1190" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">notifications</text>
+<text x="829" y="1218" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="1103.6" y="1206" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="1116.8" y="1218" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="817" y="1225.5" width="321" height="21" fill="#EFF6FF" opacity="0.65"/>
+<text x="829" y="1239.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">role</text>
+<text x="829" y="1261.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">user_id</text>
+<rect x="1096.4" y="1249.0" width="33.6" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1113.2" y="1261.0" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">FK?</text>
+<rect x="817" y="1268.5" width="321" height="21" fill="#EFF6FF" opacity="0.65"/>
+<text x="829" y="1282.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">category / title</text>
+<text x="829" y="1304.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">body / is_read</text>
+<rect x="817" y="1311.5" width="321" height="21" fill="#EFF6FF" opacity="0.65"/>
+<text x="829" y="1325.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">event_time</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1245" y="1150" width="315" height="173.5" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<rect x="1245" y="1150" width="315" height="48" rx="10" fill="#1D4ED8"/>
+<rect x="1245" y="1184" width="315" height="14" fill="#1D4ED8"/>
+<text x="1402.5" y="1172" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Nhật ký kiểm toán</text>
+<text x="1402.5" y="1190" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">audit_logs</text>
+<text x="1259" y="1218" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="1523.6" y="1206" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="1536.8" y="1218" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="1247" y="1225.5" width="311" height="21" fill="#EFF6FF" opacity="0.65"/>
+<text x="1259" y="1239.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">actor</text>
+<text x="1259" y="1261.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">action / target</text>
+<rect x="1247" y="1268.5" width="311" height="21" fill="#EFF6FF" opacity="0.65"/>
+<text x="1259" y="1282.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">detail</text>
+<text x="1259" y="1304.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">event_time</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1665" y="1150" width="315" height="173.5" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+<rect x="1665" y="1150" width="315" height="48" rx="10" fill="#1D4ED8"/>
+<rect x="1665" y="1184" width="315" height="14" fill="#1D4ED8"/>
+<text x="1822.5" y="1172" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Tin nhắn liên hệ</text>
+<text x="1822.5" y="1190" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">contact_messages</text>
+<text x="1679" y="1218" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
+<rect x="1943.6" y="1206" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
+<text x="1956.8" y="1218" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">PK</text>
+<rect x="1667" y="1225.5" width="311" height="21" fill="#EFF6FF" opacity="0.65"/>
+<text x="1679" y="1239.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">customer_name</text>
+<text x="1679" y="1261.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">customer_phone</text>
+<rect x="1667" y="1268.5" width="311" height="21" fill="#EFF6FF" opacity="0.65"/>
+<text x="1679" y="1282.5" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">subject / message</text>
+<text x="1679" y="1304.0" font-size="12.5" fill="#0F172A" class="mono" font-weight="500">created_at</text>
+</g>
+<rect x="2040" y="1150" width="312" height="164" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="2060" y="1178" font-size="13.5" font-weight="700" fill="#0F172A">Ghi chú chuẩn hóa ERD</text>
+<text x="2060" y="1202" font-size="12" fill="#334155">• FK? = khóa ngoại cho phép NULL</text>
+<text x="2060" y="1220" font-size="12" fill="#334155">• orders hợp nhất Yêu cầu thiết kế</text>
+<text x="2060" y="1238" font-size="12" fill="#334155">  và Đơn hàng (14 trạng thái).</text>
+<text x="2060" y="1256" font-size="12" fill="#334155">• incidents: 1 ≤ defect_qty ≤ total_qty</text>
+<text x="2060" y="1274" font-size="12" fill="#334155">• contact_messages là bảng độc lập</text>
+<text x="2060" y="1292" font-size="12" fill="#334155">  lưu form Liên hệ từ cổng khách.</text>
+<text x="2060" y="1310" font-size="12" fill="#334155">• Không còn bảng Voucher / Đánh giá.</text>
+<text x="48" y="1442" font-size="12.5" fill="#64748B">DesInk — Ứng dụng quản lý xưởng in ấn &amp; thiết kế đồng phục theo yêu cầu · Nguồn schema: database/desink-schema.sql (version 187)</text>
+<text x="2352" y="1442" text-anchor="end" font-size="12.5" fill="#64748B">Bản vector SVG tương tác: desink-uniform.netlify.app/diagrams.html#erd</text>
+</svg>

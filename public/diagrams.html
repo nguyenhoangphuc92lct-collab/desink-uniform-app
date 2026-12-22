@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sơ đồ CSDL DesInk — ERD &amp; Database Diagram (17 bảng)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bar: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --surface: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: #0b1220;
+      color: var(--text);
+      overflow: hidden;
+    }
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #2563eb, #0f766e);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .brand span.sub {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 12.5px;
+      display: block;
+    }
+    .tabs {
+      display: flex;
+      background: var(--bar);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(59,130,246,0.35);
+    }
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bar);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      background: #273549;
+      border-color: #475569;
+      color: #fff;
+    }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--primary-hover); }
+    .toolbar {
+      background: #131c31;
+      border-bottom: 1px solid #243247;
+      padding: 7px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      z-index: 15;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .zoom-readout {
+      min-width: 54px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      background-color: #e2e8f0;
+      background-image:
+        radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+      touch-action: none;
+    }
+    .stage.dragging { cursor: grabbing; }
+    .canvas-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.25);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .canvas-wrap img {
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    @media (max-width: 760px) {
+      header { padding: 8px 12px; }
+      .brand span.sub, .hint { display: none; }
+      .toolbar { padding: 6px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">D</div>
+        <div>
+          DesInk — Sơ đồ CSDL
+          <span class="sub">17 bảng quan hệ · 14 khóa ngoại (FK) · Đồng bộ ANSI SQL</span>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button id="tab-erd" class="tab-btn active" role="tab" data-view="erd">Mô hình ERD (Hình 3.9)</button>
+        <button id="tab-schema" class="tab-btn" role="tab" data-view="schema">Sơ đồ Diagram 17 bảng (Hình 3.10)</button>
+      </div>
+
+      <div class="links">
+        <a class="btn" href="index.html">Cổng Khách hàng</a>
+        <a class="btn" href="staff.html">Cổng Nội bộ</a>
+        <a class="btn" href="https://github.com/nguyenhoangphuc92lct-collab/desink-uniform-app" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="controls">
+        <button class="btn" id="btn-out" title="Thu nhỏ">−</button>
+        <span class="zoom-readout" id="zoom-pct">100%</span>
+        <button class="btn" id="btn-in" title="Phóng to">+</button>
+        <button class="btn" id="btn-fit">Vừa màn hình</button>
+        <button class="btn" id="btn-100">100%</button>
+      </div>
+      <div class="hint">Kéo chuột để di chuyển · Cuộn chuột / Ctrl+Cuộn để phóng to thu nhỏ</div>
+      <div class="controls">
+        <a class="btn" id="dl-svg" href="assets/diagrams/desink-erd.svg" download>Tải SVG</a>
+        <a class="btn primary" id="dl-png" href="assets/diagrams/desink-erd.png" download>Tải PNG HD</a>
+      </div>
+    </div>
+
+    <main class="stage" id="stage">
+      <div class="canvas-wrap" id="wrap">
+        <img id="diagram-img" src="assets/diagrams/desink-erd.svg" alt="Mô hình ERD DesInk" />
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const VIEWS = {
+        erd: {
+          title: 'Mô hình ERD (Hình 3.9) — DesInk',
+          svg: 'assets/diagrams/desink-erd.svg',
+          png: 'assets/diagrams/desink-erd.png',
+          w: 2400,
+          h: 1480
+        },
+        schema: {
+          title: 'Sơ đồ Lược đồ Quan hệ 17 bảng (Hình 3.10) — DesInk',
+          svg: 'assets/diagrams/desink-schema-diagram.svg',
+          png: 'assets/diagrams/desink-schema-diagram.png',
+          w: 2640,
+          h: 1885
+        }
+      };
+
+      const stage = document.getElementById('stage');
+      const wrap = document.getElementById('wrap');
+      const img = document.getElementById('diagram-img');
+      const zoomPct = document.getElementById('zoom-pct');
+      const dlSvg = document.getElementById('dl-svg');
+      const dlPng = document.getElementById('dl-png');
+      const tabErd = document.getElementById('tab-erd');
+      const tabSchema = document.getElementById('tab-schema');
+
+      let current = 'erd';
+      let scale = 1, tx = 0, ty = 0;
+      let dragging = false, startX = 0, startY = 0, startTx = 0, startTy = 0;
+
+      function apply() {
+        wrap.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+        zoomPct.textContent = Math.round(scale * 100) + '%';
+      }
+
+      function fitToStage() {
+        const v = VIEWS[current];
+        const sw = stage.clientWidth;
+        const sh = stage.clientHeight;
+        const pad = 28;
+        scale = Math.min((sw - pad * 2) / v.w, (sh - pad * 2) / v.h);
+        scale = Math.max(0.15, Math.min(scale, 2));
+        tx = (sw - v.w * scale) / 2;
+        ty = (sh - v.h * scale) / 2;
+        apply();
+      }
+
+      function zoomAt(factor, cx, cy) {
+        const prev = scale;
+        scale = Math.max(0.15, Math.min(4, scale * factor));
+        const k = scale / prev;
+        tx = cx - (cx - tx) * k;
+        ty = cy - (cy - ty) * k;
+        apply();
+      }
+
+      function setView(view, updateHash) {
+        if (!VIEWS[view]) view = 'erd';
+        current = view;
+        const v = VIEWS[view];
+        img.src = v.svg;
+        img.alt = v.title;
+        img.style.width = v.w + 'px';
+        img.style.height = v.h + 'px';
+        dlSvg.href = v.svg;
+        dlPng.href = v.png;
+        document.title = v.title;
+        tabErd.classList.toggle('active', view === 'erd');
+        tabSchema.classList.toggle('active', view === 'schema');
+        if (updateHash && location.hash !== '#' + view) {
+          history.replaceState(null, '', '#' + view);
+        }
+        fitToStage();
+      }
+
+      tabErd.addEventListener('click', () => setView('erd', true));
+      tabSchema.addEventListener('click', () => setView('schema', true));
+      window.addEventListener('hashchange', () => setView(location.hash.replace('#', ''), false));
+      window.addEventListener('resize', () => fitToStage());
+
+      document.getElementById('btn-in').addEventListener('click', () => {
+        zoomAt(1.25, stage.clientWidth / 2, stage.clientHeight / 2);
+      });
+      document.getElementById('btn-out').addEventListener('click', () => {
+        zoomAt(0.8, stage.clientWidth / 2, stage.clientHeight / 2);
+      });
+      document.getElementById('btn-fit').addEventListener('click', fitToStage);
+      document.getElementById('btn-100').addEventListener('click', () => {
+        const v = VIEWS[current];
+        scale = 1;
+        tx = Math.max(16, (stage.clientWidth - v.w) / 2);
+        ty = 16;
+        apply();
+      });
+
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const rect = stage.getBoundingClientRect();
+        const cx = e.clientX - rect.left;
+        const cy = e.clientY - rect.top;
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        zoomAt(factor, cx, cy);
+      }, { passive: false });
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        dragging = true;
+        stage.classList.add('dragging');
+        startX = e.clientX;
+        startY = e.clientY;
+        startTx = tx;
+        startTy = ty;
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        tx = startTx + (e.clientX - startX);
+        ty = startTy + (e.clientY - startY);
+        apply();
+      });
+      stage.addEventListener('pointerup', (e) => {
+        dragging = false;
+        stage.classList.remove('dragging');
+        stage.releasePointerCapture(e.pointerId);
+      });
+
+      const initial = location.hash.replace('#', '');
+      setView(initial === 'schema' ? 'schema' : 'erd', false);
+    })();
+  </script>
+</body>
+</html>

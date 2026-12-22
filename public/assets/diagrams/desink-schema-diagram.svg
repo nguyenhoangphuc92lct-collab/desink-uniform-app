@@ -1,0 +1,805 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2640 1885" width="2640" height="1885">
+
+  <defs>
+    <filter id="shadow" x="-6%" y="-6%" width="114%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      .mono { font-family: "Cascadia Mono", Consolas, "Courier New", monospace; }
+    </style>
+  </defs>
+
+<rect width="2640" height="1885" fill="#FFFFFF"/>
+<rect x="16" y="16" width="2608" height="1853" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="16" y="16" width="2608" height="90" rx="18" fill="#0F172A"/>
+<rect x="16" y="76" width="2608" height="30" fill="#0F172A"/>
+<text x="52" y="57" font-size="30" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">SƠ ĐỒ LƯỢC ĐỒ QUAN HỆ (DATABASE DIAGRAM) — DESINK</text>
+<text x="52" y="88" font-size="15.5" fill="#CBD5E1">Hình 3.10 · Đầy đủ 17 bảng · Tất cả cột, kiểu dữ liệu ANSI SQL, PK / FK / UQ / CHECK · Đồng bộ trực tiếp từ database/desink-schema.sql</text>
+<rect x="2290" y="42" width="308" height="40" rx="20" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+<text x="2444" y="67" text-anchor="middle" font-size="14" font-weight="600" fill="#6EE7B7">17 Bảng · 14 FK · 0 Vi phạm toàn vẹn</text>
+<rect x="44" y="122" width="2552" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<rect x="70" y="133" width="30" height="20" rx="4" fill="#FEF3C7"/>
+<text x="85.0" y="147" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">PK</text>
+<text x="108" y="147" font-size="13.5" fill="#1E293B">Khóa chính</text>
+<rect x="228.0" y="133" width="30" height="20" rx="4" fill="#DBEAFE"/>
+<text x="243.0" y="147" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E40AF">FK</text>
+<text x="266.0" y="147" font-size="13.5" fill="#1E293B">Khóa ngoại</text>
+<rect x="386.0" y="133" width="30" height="20" rx="4" fill="#EDE9FE"/>
+<text x="401.0" y="147" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B21B6">UQ</text>
+<text x="424.0" y="147" font-size="13.5" fill="#1E293B">Duy nhất (UNIQUE)</text>
+<rect x="597.2" y="133" width="38" height="20" rx="4" fill="#FFE4E6"/>
+<text x="616.2" y="147" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9F1239">CHK</text>
+<text x="643.2" y="147" font-size="13.5" fill="#1E293B">Ràng buộc CHECK</text>
+<text x="811.2" y="147" font-size="13.5" font-weight="600" fill="#334155">Đường nối:</text>
+<line x1="897.2" y1="143" x2="941.2" y2="143" stroke="#0F766E" stroke-width="2.4"/>
+<text x="949.2" y="147" font-size="13" fill="#334155">Kho</text>
+<line x1="989.2" y1="143" x2="1033.2" y2="143" stroke="#1D4ED8" stroke-width="2.4"/>
+<text x="1041.2" y="147" font-size="13" fill="#334155">Người dùng</text>
+<line x1="1125.2" y1="143" x2="1169.2" y2="143" stroke="#6D28D9" stroke-width="2.4"/>
+<text x="1177.2" y="147" font-size="13" fill="#334155">Sản phẩm</text>
+<line x1="1251.2" y1="143" x2="1295.2" y2="143" stroke="#B45309" stroke-width="2.4"/>
+<text x="1303.2" y="147" font-size="13" fill="#334155">Đơn hàng (1:N / 1:0..1)</text>
+<text x="1461.2" y="147" font-size="13" fill="#64748B">Dấu <tspan font-weight="700" fill="#0F172A">*</tspan> = NOT NULL · <tspan font-style="italic">?</tspan> = NULL</text>
+<path d="M 82 259 L 54 259 L 54 521 L 82 521" fill="none" stroke="#0F766E" stroke-width="2.1" stroke-linejoin="round"/>
+<line x1="74" y1="253" x2="74" y2="265" stroke="#0F766E" stroke-width="2"/>
+<line x1="69" y1="253" x2="69" y2="265" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M 72 515 L 82 521 L 72 527" fill="none" stroke="#0F766E" stroke-width="2"/>
+<line x1="70" y1="515" x2="70" y2="527" stroke="#0F766E" stroke-width="1.6"/>
+<rect x="39.2" y="376.5" width="29.5" height="17" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.1"/>
+<text x="54" y="389" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F766E">1:N</text>
+<path d="M 82 259 L 38 259 L 38 783 L 82 783" fill="none" stroke="#0F766E" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M 72 777 L 82 783 L 72 789" fill="none" stroke="#0F766E" stroke-width="2"/>
+<line x1="70" y1="777" x2="70" y2="789" stroke="#0F766E" stroke-width="1.6"/>
+<rect x="23.2" y="606.5" width="29.5" height="17" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.1"/>
+<text x="38" y="619" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F766E">1:N</text>
+<path d="M 574 259 L 602 259 L 602 1287 L 574 1287" fill="none" stroke="#0F766E" stroke-width="2.1" stroke-linejoin="round"/>
+<line x1="582" y1="253" x2="582" y2="265" stroke="#0F766E" stroke-width="2"/>
+<line x1="587" y1="253" x2="587" y2="265" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M 584 1281 L 574 1287 L 584 1293" fill="none" stroke="#0F766E" stroke-width="2"/>
+<line x1="586" y1="1281" x2="586" y2="1293" stroke="#0F766E" stroke-width="1.6"/>
+<rect x="577.5" y="751.5" width="49.0" height="17" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.1"/>
+<text x="602" y="764" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F766E">0..1:N</text>
+<path d="M 695 259 L 660 259 L 660 653 L 695 653" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linejoin="round"/>
+<line x1="687" y1="253" x2="687" y2="265" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="682" y1="253" x2="682" y2="265" stroke="#1D4ED8" stroke-width="1.6"/>
+<path d="M 685 647 L 695 653 L 685 659" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="683" y1="647" x2="683" y2="659" stroke="#1D4ED8" stroke-width="1.6"/>
+<rect x="645.2" y="481.5" width="29.5" height="17" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.1"/>
+<text x="660" y="494" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1D4ED8">1:N</text>
+<path d="M 695 259 L 644 259 L 644 893 L 695 893" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M 685 887 L 695 893 L 685 899" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="683" y1="887" x2="683" y2="899" stroke="#1D4ED8" stroke-width="1.6"/>
+<rect x="619.5" y="701.5" width="49.0" height="17" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.1"/>
+<text x="644" y="714" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1D4ED8">0..1:N</text>
+<path d="M 1200 259 L 1272 259 L 1272 345 L 1345 345" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linejoin="round"/>
+<line x1="1208" y1="253" x2="1208" y2="265" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="1213" y1="253" x2="1213" y2="265" stroke="#1D4ED8" stroke-width="1.6"/>
+<path d="M 1335 339 L 1345 345 L 1335 351" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="1333" y1="339" x2="1333" y2="351" stroke="#1D4ED8" stroke-width="1.6"/>
+<rect x="1241.0" y="281.5" width="62.0" height="17" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.1"/>
+<text x="1272" y="294" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1D4ED8">customer</text>
+<path d="M 1200 259 L 1232 259 L 1232 1131 L 1345 1131" fill="none" stroke="#2563EB" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M 1335 1125 L 1345 1131 L 1335 1137" fill="none" stroke="#2563EB" stroke-width="2"/>
+<line x1="1333" y1="1125" x2="1333" y2="1137" stroke="#2563EB" stroke-width="1.6"/>
+<rect x="1201.0" y="911.5" width="62.0" height="17" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1232" y="924" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2563EB">designer</text>
+<path d="M 574 1067 L 620 1067 L 620 1545 L 1306 1545 L 1306 431 L 1345 431" fill="none" stroke="#6D28D9" stroke-width="2.1" stroke-linejoin="round"/>
+<line x1="582" y1="1061" x2="582" y2="1073" stroke="#6D28D9" stroke-width="2"/>
+<line x1="587" y1="1061" x2="587" y2="1073" stroke="#6D28D9" stroke-width="1.6"/>
+<path d="M 1335 425 L 1345 431 L 1335 437" fill="none" stroke="#6D28D9" stroke-width="2"/>
+<line x1="1333" y1="425" x2="1333" y2="437" stroke="#6D28D9" stroke-width="1.6"/>
+<rect x="825.0" y="1536.5" width="270.0" height="17" rx="8" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.1"/>
+<text x="960" y="1549" text-anchor="middle" font-size="10.2" font-weight="700" fill="#6D28D9">products.id → orders.product_id (0..1:N)</text>
+<path d="M 1895 279 L 1938 279 L 1938 281 L 2035 281" fill="none" stroke="#B45309" stroke-width="2.1" stroke-linejoin="round"/>
+<line x1="1903" y1="273" x2="1903" y2="285" stroke="#B45309" stroke-width="2"/>
+<line x1="1908" y1="273" x2="1908" y2="285" stroke="#B45309" stroke-width="1.6"/>
+<path d="M 2025 275 L 2035 281 L 2025 287" fill="none" stroke="#B45309" stroke-width="2"/>
+<line x1="2023" y1="275" x2="2023" y2="287" stroke="#B45309" stroke-width="1.6"/>
+<rect x="1945.2" y="250.5" width="29.5" height="17" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/>
+<text x="1960" y="263" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B45309">1:N</text>
+<path d="M 1895 279 L 1954 279 L 1954 451 L 2035 451" fill="none" stroke="#B45309" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M 2025 445 L 2035 451 L 2025 457" fill="none" stroke="#B45309" stroke-width="2"/>
+<line x1="2023" y1="445" x2="2023" y2="457" stroke="#B45309" stroke-width="1.6"/>
+<rect x="1939.2" y="442.5" width="29.5" height="17" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/>
+<text x="1954" y="455" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B45309">1:N</text>
+<path d="M 1895 279 L 1970 279 L 1970 775 L 2035 775" fill="none" stroke="#B45309" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M 2025 769 L 2035 775 L 2025 781" fill="none" stroke="#B45309" stroke-width="2"/>
+<line x1="2023" y1="769" x2="2023" y2="781" stroke="#B45309" stroke-width="1.6"/>
+<rect x="1955.2" y="766.5" width="29.5" height="17" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/>
+<text x="1970" y="779" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B45309">1:N</text>
+<path d="M 1895 279 L 1986 279 L 1986 989 L 2035 989" fill="none" stroke="#BE123C" stroke-width="2.1" stroke-linejoin="round"/>
+<line x1="2029" y1="983" x2="2029" y2="995" stroke="#BE123C" stroke-width="2"/>
+<circle cx="2021" cy="989" r="4.5" fill="#FFFFFF" stroke="#BE123C" stroke-width="2"/>
+<rect x="1961.5" y="980.5" width="49.0" height="17" rx="8" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.1"/>
+<text x="1986" y="993" text-anchor="middle" font-size="10.2" font-weight="700" fill="#BE123C">1:0..1</text>
+<path d="M 1895 279 L 2002 279 L 2002 1313 L 2035 1313" fill="none" stroke="#BE123C" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M 2025 1307 L 2035 1313 L 2025 1319" fill="none" stroke="#BE123C" stroke-width="2"/>
+<line x1="2023" y1="1307" x2="2023" y2="1319" stroke="#BE123C" stroke-width="1.6"/>
+<rect x="1977.5" y="1304.5" width="49.0" height="17" rx="8" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.1"/>
+<text x="2002" y="1317" text-anchor="middle" font-size="10.2" font-weight="700" fill="#BE123C">0..1:N</text>
+<path d="M 1895 279 L 2018 279 L 2018 1593 L 2035 1593" fill="none" stroke="#BE123C" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M 2025 1587 L 2035 1593 L 2025 1599" fill="none" stroke="#BE123C" stroke-width="2"/>
+<line x1="2023" y1="1587" x2="2023" y2="1599" stroke="#BE123C" stroke-width="1.6"/>
+<rect x="1993.5" y="1584.5" width="49.0" height="17" rx="8" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.1"/>
+<text x="2018" y="1597" text-anchor="middle" font-size="10.2" font-weight="700" fill="#BE123C">0..1:N</text>
+<g filter="url(#shadow)">
+<rect x="82" y="205" width="492" height="206" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<rect x="82" y="205" width="492" height="44" rx="9" fill="#0F766E"/>
+<rect x="82" y="237" width="492" height="12" fill="#0F766E"/>
+<text x="96" y="224" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">materials</text>
+<text x="560" y="224" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">7 cột</text>
+<text x="96" y="241" font-size="11.5" fill="#F1F5F9">Nguyên vật liệu</text>
+<rect x="90" y="251.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="101.5" y="262.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="146" y="263" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="263" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="83" y="271" width="490" height="22" fill="#F0FDFA" opacity="0.55"/>
+<text x="146" y="285" font-size="12" fill="#0F172A" class="mono" font-weight="500">code<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="285" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="146" y="307" font-size="12" fill="#0F172A" class="mono" font-weight="500">name<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="307" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<rect x="83" y="315" width="490" height="22" fill="#F0FDFA" opacity="0.55"/>
+<text x="146" y="329" font-size="12" fill="#0F172A" class="mono" font-weight="500">type<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="329" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(80)</text>
+<text x="146" y="351" font-size="12" fill="#0F172A" class="mono" font-weight="500">unit<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="351" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="83" y="359" width="490" height="22" fill="#F0FDFA" opacity="0.55"/>
+<text x="146" y="373" font-size="12" fill="#0F172A" class="mono" font-weight="500">stock<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="373" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<text x="146" y="395" font-size="12" fill="#0F172A" class="mono" font-weight="500">min_threshold<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="395" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="82" y="445" width="492" height="228" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<rect x="82" y="445" width="492" height="44" rx="9" fill="#0F766E"/>
+<rect x="82" y="477" width="492" height="12" fill="#0F766E"/>
+<text x="96" y="464" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">restock_requests</text>
+<text x="560" y="464" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">8 cột</text>
+<text x="96" y="481" font-size="11.5" fill="#F1F5F9">Yêu cầu nhập vật tư</text>
+<rect x="90" y="491.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="101.5" y="502.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="146" y="503" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="503" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="83" y="511" width="490" height="22" fill="#F0FDFA" opacity="0.55"/>
+<rect x="90" y="513.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="101.5" y="524.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="146" y="525" font-size="12" fill="#0F172A" class="mono" font-weight="500">material_id<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="525" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="146" y="547" font-size="12" fill="#0F172A" class="mono" font-weight="500">material_code<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="547" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="83" y="555" width="490" height="22" fill="#F0FDFA" opacity="0.55"/>
+<text x="146" y="569" font-size="12" fill="#0F172A" class="mono" font-weight="500">material_name<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="569" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<text x="146" y="591" font-size="12" fill="#0F172A" class="mono" font-weight="500">needed_qty<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="591" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<rect x="83" y="599" width="490" height="22" fill="#F0FDFA" opacity="0.55"/>
+<text x="146" y="613" font-size="12" fill="#0F172A" class="mono" font-weight="500">order_codes_json<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="613" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<text x="146" y="635" font-size="12" fill="#0F172A" class="mono" font-weight="500">is_demo_data<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="635" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<rect x="83" y="643" width="490" height="22" fill="#F0FDFA" opacity="0.55"/>
+<text x="146" y="657" font-size="12" fill="#0F172A" class="mono" font-weight="500">created_at<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="657" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="82" y="707" width="492" height="272" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<rect x="82" y="707" width="492" height="44" rx="9" fill="#0F766E"/>
+<rect x="82" y="739" width="492" height="12" fill="#0F766E"/>
+<text x="96" y="726" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">inventory_logs</text>
+<text x="560" y="726" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">10 cột</text>
+<text x="96" y="743" font-size="11.5" fill="#F1F5F9">Lịch sử xuất / nhập kho</text>
+<rect x="90" y="753.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="101.5" y="764.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="146" y="765" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="765" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="83" y="773" width="490" height="22" fill="#F0FDFA" opacity="0.55"/>
+<rect x="90" y="775.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="101.5" y="786.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="146" y="787" font-size="12" fill="#0F172A" class="mono" font-weight="500">material_id<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="787" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="146" y="809" font-size="12" fill="#0F172A" class="mono" font-weight="500">material_name<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="809" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<rect x="83" y="817" width="490" height="22" fill="#F0FDFA" opacity="0.55"/>
+<text x="146" y="831" font-size="12" fill="#0F172A" class="mono" font-weight="500">type<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="831" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="146" y="853" font-size="12" fill="#0F172A" class="mono" font-weight="500">qty<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="853" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<rect x="83" y="861" width="490" height="22" fill="#F0FDFA" opacity="0.55"/>
+<text x="146" y="875" font-size="12" fill="#0F172A" class="mono" font-weight="500">supplier<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="875" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(200)</text>
+<text x="146" y="897" font-size="12" fill="#0F172A" class="mono" font-weight="500">staff_name<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="897" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<rect x="83" y="905" width="490" height="22" fill="#F0FDFA" opacity="0.55"/>
+<text x="146" y="919" font-size="12" fill="#0F172A" class="mono" font-weight="500">note<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="919" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<text x="146" y="941" font-size="12" fill="#0F172A" class="mono" font-weight="500">is_demo_data<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="941" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<rect x="83" y="949" width="490" height="22" fill="#F0FDFA" opacity="0.55"/>
+<text x="146" y="963" font-size="12" fill="#0F172A" class="mono" font-weight="500">created_at<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="963" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="82" y="1013" width="492" height="338" rx="9" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2"/>
+<rect x="82" y="1013" width="492" height="44" rx="9" fill="#6D28D9"/>
+<rect x="82" y="1045" width="492" height="12" fill="#6D28D9"/>
+<text x="96" y="1032" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">products</text>
+<text x="560" y="1032" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">13 cột</text>
+<text x="96" y="1049" font-size="11.5" fill="#F1F5F9">Sản phẩm / Phôi áo</text>
+<rect x="90" y="1059.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="101.5" y="1070.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="146" y="1071" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="1071" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="83" y="1079" width="490" height="22" fill="#F5F3FF" opacity="0.55"/>
+<rect x="90" y="1081.5" width="23" height="15" rx="3" fill="#EDE9FE"/>
+<text x="101.5" y="1092.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#5B21B6">UQ</text>
+<text x="146" y="1093" font-size="12" fill="#0F172A" class="mono" font-weight="500">sku<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="1093" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="146" y="1115" font-size="12" fill="#0F172A" class="mono" font-weight="500">name<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="1115" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(200)</text>
+<rect x="83" y="1123" width="490" height="22" fill="#F5F3FF" opacity="0.55"/>
+<text x="146" y="1137" font-size="12" fill="#0F172A" class="mono" font-weight="500">category<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="1137" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(80)</text>
+<text x="146" y="1159" font-size="12" fill="#0F172A" class="mono" font-weight="500">fabric<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="1159" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(80)</text>
+<rect x="83" y="1167" width="490" height="22" fill="#F5F3FF" opacity="0.55"/>
+<text x="146" y="1181" font-size="12" fill="#0F172A" class="mono" font-weight="500">color<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="1181" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(80)</text>
+<text x="146" y="1203" font-size="12" fill="#0F172A" class="mono" font-weight="500">price<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="1203" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<rect x="83" y="1211" width="490" height="22" fill="#F5F3FF" opacity="0.55"/>
+<text x="146" y="1225" font-size="12" fill="#0F172A" class="mono" font-weight="500">status<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="1225" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(50)</text>
+<text x="146" y="1247" font-size="12" fill="#0F172A" class="mono" font-weight="500">is_active<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="1247" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<rect x="83" y="1255" width="490" height="22" fill="#F5F3FF" opacity="0.55"/>
+<text x="146" y="1269" font-size="12" fill="#0F172A" class="mono" font-weight="500">featured<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="1269" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<rect x="90" y="1279.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="101.5" y="1290.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="146" y="1291" font-size="12" fill="#0F172A" class="mono" font-weight="500">material_id<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="1291" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="83" y="1299" width="490" height="22" fill="#F5F3FF" opacity="0.55"/>
+<text x="146" y="1313" font-size="12" fill="#0F172A" class="mono" font-weight="500">image<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="1313" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<text x="146" y="1335" font-size="12" fill="#0F172A" class="mono" font-weight="500">description<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="564" y="1335" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="82" y="1385" width="492" height="162" rx="9" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2"/>
+<rect x="82" y="1385" width="492" height="44" rx="9" fill="#6D28D9"/>
+<rect x="82" y="1417" width="492" height="12" fill="#6D28D9"/>
+<text x="96" y="1404" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">pricing_rules</text>
+<text x="560" y="1404" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">5 cột</text>
+<text x="96" y="1421" font-size="11.5" fill="#F1F5F9">Bảng giá in</text>
+<rect x="90" y="1431.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="101.5" y="1442.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="146" y="1443" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="1443" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="83" y="1451" width="490" height="22" fill="#F5F3FF" opacity="0.55"/>
+<text x="146" y="1465" font-size="12" fill="#0F172A" class="mono" font-weight="500">print_type<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="1465" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(100)</text>
+<text x="146" y="1487" font-size="12" fill="#0F172A" class="mono" font-weight="500">min_qty<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="1487" text-anchor="end" font-size="10.6" fill="#475569" class="mono">INT</text>
+<rect x="83" y="1495" width="490" height="22" fill="#F5F3FF" opacity="0.55"/>
+<text x="146" y="1509" font-size="12" fill="#0F172A" class="mono" font-weight="500">max_qty<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="1509" text-anchor="end" font-size="10.6" fill="#475569" class="mono">INT</text>
+<text x="146" y="1531" font-size="12" fill="#0F172A" class="mono" font-weight="500">unit_print_fee<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="564" y="1531" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="695" y="205" width="505" height="338" rx="9" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<rect x="695" y="205" width="505" height="44" rx="9" fill="#1D4ED8"/>
+<rect x="695" y="237" width="505" height="12" fill="#1D4ED8"/>
+<text x="709" y="224" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">users</text>
+<text x="1186" y="224" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">13 cột</text>
+<text x="709" y="241" font-size="11.5" fill="#F1F5F9">Người dùng</text>
+<rect x="703" y="251.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="714.5" y="262.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="759" y="263" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="263" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="696" y="271" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="285" font-size="12" fill="#0F172A" class="mono" font-weight="500">code<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="285" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="759" y="307" font-size="12" fill="#0F172A" class="mono" font-weight="500">name<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="307" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<rect x="696" y="315" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="329" font-size="12" fill="#0F172A" class="mono" font-weight="500">email<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="329" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<rect x="703" y="339.5" width="23" height="15" rx="3" fill="#EDE9FE"/>
+<text x="714.5" y="350.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#5B21B6">UQ</text>
+<text x="759" y="351" font-size="12" fill="#0F172A" class="mono" font-weight="500">phone<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="351" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(20)</text>
+<rect x="696" y="359" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="373" font-size="12" fill="#0F172A" class="mono" font-weight="500">password_hash<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="373" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(255)</text>
+<text x="759" y="395" font-size="12" fill="#0F172A" class="mono" font-weight="500">role<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="395" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(20)</text>
+<rect x="696" y="403" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="417" font-size="12" fill="#0F172A" class="mono" font-weight="500">is_demo<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="417" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<text x="759" y="439" font-size="12" fill="#0F172A" class="mono" font-weight="500">status<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="439" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(20)</text>
+<rect x="696" y="447" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="461" font-size="12" fill="#0F172A" class="mono" font-weight="500">position<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="461" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(100)</text>
+<text x="759" y="483" font-size="12" fill="#0F172A" class="mono" font-weight="500">failed_login_count<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="483" text-anchor="end" font-size="10.6" fill="#475569" class="mono">INT</text>
+<rect x="696" y="491" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="505" font-size="12" fill="#0F172A" class="mono" font-weight="500">locked_until<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="505" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="759" y="527" font-size="12" fill="#0F172A" class="mono" font-weight="500">created_at<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="527" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="695" y="577" width="505" height="184" rx="9" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<rect x="695" y="577" width="505" height="44" rx="9" fill="#1D4ED8"/>
+<rect x="695" y="609" width="505" height="12" fill="#1D4ED8"/>
+<text x="709" y="596" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">user_addresses</text>
+<text x="1186" y="596" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">6 cột</text>
+<text x="709" y="613" font-size="11.5" fill="#F1F5F9">Địa chỉ người dùng</text>
+<rect x="703" y="623.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="714.5" y="634.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="759" y="635" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="635" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="696" y="643" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<rect x="703" y="645.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="714.5" y="656.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="759" y="657" font-size="12" fill="#0F172A" class="mono" font-weight="500">user_id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="657" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="759" y="679" font-size="12" fill="#0F172A" class="mono" font-weight="500">receiver<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="679" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<rect x="696" y="687" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="701" font-size="12" fill="#0F172A" class="mono" font-weight="500">phone<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="701" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(20)</text>
+<text x="759" y="723" font-size="12" fill="#0F172A" class="mono" font-weight="500">detail<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="723" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<rect x="696" y="731" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="745" font-size="12" fill="#0F172A" class="mono" font-weight="500">is_default<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="745" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="695" y="795" width="505" height="250" rx="9" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<rect x="695" y="795" width="505" height="44" rx="9" fill="#1D4ED8"/>
+<rect x="695" y="827" width="505" height="12" fill="#1D4ED8"/>
+<text x="709" y="814" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">notifications</text>
+<text x="1186" y="814" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">9 cột</text>
+<text x="709" y="831" font-size="11.5" fill="#F1F5F9">Thông báo hệ thống</text>
+<rect x="703" y="841.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="714.5" y="852.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="759" y="853" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="853" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="696" y="861" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="875" font-size="12" fill="#0F172A" class="mono" font-weight="500">role<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="875" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(20)</text>
+<rect x="703" y="885.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="714.5" y="896.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="759" y="897" font-size="12" fill="#0F172A" class="mono" font-weight="500">user_id<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="897" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="696" y="905" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="919" font-size="12" fill="#0F172A" class="mono" font-weight="500">category<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="919" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="759" y="941" font-size="12" fill="#0F172A" class="mono" font-weight="500">title<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="941" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(255)</text>
+<rect x="696" y="949" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="963" font-size="12" fill="#0F172A" class="mono" font-weight="500">body<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="963" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<text x="759" y="985" font-size="12" fill="#0F172A" class="mono" font-weight="500">event_time<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="985" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="696" y="993" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="1007" font-size="12" fill="#0F172A" class="mono" font-weight="500">is_read<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="1007" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<text x="759" y="1029" font-size="12" fill="#0F172A" class="mono" font-weight="500">is_demo_data<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="1029" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="695" y="1079" width="505" height="206" rx="9" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<rect x="695" y="1079" width="505" height="44" rx="9" fill="#1D4ED8"/>
+<rect x="695" y="1111" width="505" height="12" fill="#1D4ED8"/>
+<text x="709" y="1098" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">audit_logs</text>
+<text x="1186" y="1098" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">7 cột</text>
+<text x="709" y="1115" font-size="11.5" fill="#F1F5F9">Nhật ký kiểm toán</text>
+<rect x="703" y="1125.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="714.5" y="1136.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="759" y="1137" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="1137" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="696" y="1145" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="1159" font-size="12" fill="#0F172A" class="mono" font-weight="500">actor<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="1159" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<text x="759" y="1181" font-size="12" fill="#0F172A" class="mono" font-weight="500">action<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="1181" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<rect x="696" y="1189" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="1203" font-size="12" fill="#0F172A" class="mono" font-weight="500">target<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="1203" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<text x="759" y="1225" font-size="12" fill="#0F172A" class="mono" font-weight="500">detail<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="1225" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<rect x="696" y="1233" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="1247" font-size="12" fill="#0F172A" class="mono" font-weight="500">event_time<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="1247" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="759" y="1269" font-size="12" fill="#0F172A" class="mono" font-weight="500">is_demo_data<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="1269" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="695" y="1319" width="505" height="184" rx="9" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<rect x="695" y="1319" width="505" height="44" rx="9" fill="#1D4ED8"/>
+<rect x="695" y="1351" width="505" height="12" fill="#1D4ED8"/>
+<text x="709" y="1338" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">contact_messages</text>
+<text x="1186" y="1338" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">6 cột</text>
+<text x="709" y="1355" font-size="11.5" fill="#F1F5F9">Tin nhắn liên hệ</text>
+<rect x="703" y="1365.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="714.5" y="1376.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="759" y="1377" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1190" y="1377" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="696" y="1385" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="1399" font-size="12" fill="#0F172A" class="mono" font-weight="500">customer_name<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="1399" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<text x="759" y="1421" font-size="12" fill="#0F172A" class="mono" font-weight="500">customer_phone<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="1421" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(20)</text>
+<rect x="696" y="1429" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="1443" font-size="12" fill="#0F172A" class="mono" font-weight="500">subject<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="1443" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(200)</text>
+<text x="759" y="1465" font-size="12" fill="#0F172A" class="mono" font-weight="500">message<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="1465" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<rect x="696" y="1473" width="503" height="22" fill="#EFF6FF" opacity="0.55"/>
+<text x="759" y="1487" font-size="12" fill="#0F172A" class="mono" font-weight="500">created_at<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1190" y="1487" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1345" y="205" width="550" height="990" rx="9" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+<rect x="1345" y="205" width="550" height="44" rx="9" fill="#B45309"/>
+<rect x="1345" y="237" width="550" height="12" fill="#B45309"/>
+<text x="1359" y="224" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">orders</text>
+<text x="1881" y="224" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">39 cột</text>
+<text x="1359" y="241" font-size="11.5" fill="#F1F5F9">Đơn hàng &amp; YC Thiết kế</text>
+<rect x="1346" y="249" width="548" height="19" fill="#FEF3C7" stroke="#FCD34D" stroke-width="0.6"/>
+<text x="1357" y="262" font-size="10.2" font-weight="700" fill="#92400E" letter-spacing="0.5">ĐỊNH DANH &amp; KHÁCH HÀNG</text>
+<rect x="1353" y="271.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="1364.5" y="282.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="1409" y="283" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="283" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="1346" y="291" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<rect x="1353" y="293.5" width="23" height="15" rx="3" fill="#EDE9FE"/>
+<text x="1364.5" y="304.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#5B21B6">UQ</text>
+<text x="1409" y="305" font-size="12" fill="#0F172A" class="mono" font-weight="500">code<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="305" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="1409" y="327" font-size="12" fill="#0F172A" class="mono" font-weight="500">is_demo_data<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="327" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<rect x="1346" y="335" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<rect x="1353" y="337.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="1364.5" y="348.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="1409" y="349" font-size="12" fill="#0F172A" class="mono" font-weight="500">customer_id<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="349" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="1409" y="371" font-size="12" fill="#0F172A" class="mono" font-weight="500">customer_name<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="371" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<rect x="1346" y="379" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="393" font-size="12" fill="#0F172A" class="mono" font-weight="500">customer_phone<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="393" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(20)</text>
+<rect x="1346" y="401" width="548" height="19" fill="#FEF3C7" stroke="#FCD34D" stroke-width="0.6"/>
+<text x="1357" y="414" font-size="10.2" font-weight="700" fill="#92400E" letter-spacing="0.5">SẢN PHẨM &amp; IN ẤN</text>
+<rect x="1353" y="423.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="1364.5" y="434.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="1409" y="435" font-size="12" fill="#0F172A" class="mono" font-weight="500">product_id<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="435" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="1346" y="443" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="457" font-size="12" fill="#0F172A" class="mono" font-weight="500">product_name<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="457" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(200)</text>
+<text x="1409" y="479" font-size="12" fill="#0F172A" class="mono" font-weight="500">product_category<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="479" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(80)</text>
+<rect x="1346" y="487" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="501" font-size="12" fill="#0F172A" class="mono" font-weight="500">fabric<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="501" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(80)</text>
+<text x="1409" y="523" font-size="12" fill="#0F172A" class="mono" font-weight="500">color<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="523" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(100)</text>
+<rect x="1346" y="531" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="545" font-size="12" fill="#0F172A" class="mono" font-weight="500">print_type<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="545" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(100)</text>
+<text x="1409" y="567" font-size="12" fill="#0F172A" class="mono" font-weight="500">print_position<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="567" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(255)</text>
+<rect x="1346" y="575" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="589" font-size="12" fill="#0F172A" class="mono" font-weight="500">total_qty<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="589" text-anchor="end" font-size="10.6" fill="#475569" class="mono">INT</text>
+<rect x="1346" y="597" width="548" height="19" fill="#FEF3C7" stroke="#FCD34D" stroke-width="0.6"/>
+<text x="1357" y="610" font-size="10.2" font-weight="700" fill="#92400E" letter-spacing="0.5">BÁO GIÁ &amp; THANH TOÁN</text>
+<text x="1409" y="631" font-size="12" fill="#0F172A" class="mono" font-weight="500">unit_price<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="631" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<rect x="1346" y="639" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="653" font-size="12" fill="#0F172A" class="mono" font-weight="500">print_fee_per_unit<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="653" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<text x="1409" y="675" font-size="12" fill="#0F172A" class="mono" font-weight="500">design_fee<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="675" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<rect x="1346" y="683" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="697" font-size="12" fill="#0F172A" class="mono" font-weight="500">shipping_fee<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="697" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<text x="1409" y="719" font-size="12" fill="#0F172A" class="mono" font-weight="500">shipping_method<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="719" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(100)</text>
+<rect x="1346" y="727" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="741" font-size="12" fill="#0F172A" class="mono" font-weight="500">payment_method<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="741" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(100)</text>
+<text x="1409" y="763" font-size="12" fill="#0F172A" class="mono" font-weight="500">deposit_percent<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="763" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<rect x="1346" y="771" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="785" font-size="12" fill="#0F172A" class="mono" font-weight="500">deposit_amount<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="785" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<text x="1409" y="807" font-size="12" fill="#0F172A" class="mono" font-weight="500">deposit_paid<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="807" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<rect x="1346" y="815" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="829" font-size="12" fill="#0F172A" class="mono" font-weight="500">remaining_paid<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="829" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<text x="1409" y="851" font-size="12" fill="#0F172A" class="mono" font-weight="500">total_amount<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="851" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<rect x="1346" y="859" width="548" height="19" fill="#FEF3C7" stroke="#FCD34D" stroke-width="0.6"/>
+<text x="1357" y="872" font-size="10.2" font-weight="700" fill="#92400E" letter-spacing="0.5">VẬN HÀNH, KHO &amp; QC</text>
+<rect x="1346" y="879" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="893" font-size="12" fill="#0F172A" class="mono" font-weight="500">due_date<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="893" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="1409" y="915" font-size="12" fill="#0F172A" class="mono" font-weight="500">address<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="915" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<rect x="1346" y="923" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="937" font-size="12" fill="#0F172A" class="mono" font-weight="500">note<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="937" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<text x="1409" y="959" font-size="12" fill="#0F172A" class="mono" font-weight="500">reference_images_json<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="959" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<rect x="1346" y="967" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="981" font-size="12" fill="#0F172A" class="mono" font-weight="500">status<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="981" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="1409" y="1003" font-size="12" fill="#0F172A" class="mono" font-weight="500">progress<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="1003" text-anchor="end" font-size="10.6" fill="#475569" class="mono">INT</text>
+<rect x="1346" y="1011" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="1025" font-size="12" fill="#0F172A" class="mono" font-weight="500">qc_status<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="1025" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(20)</text>
+<text x="1409" y="1047" font-size="12" fill="#0F172A" class="mono" font-weight="500">tracking_code<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="1047" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(80)</text>
+<rect x="1346" y="1055" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="1069" font-size="12" fill="#0F172A" class="mono" font-weight="500">carrier<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="1069" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(60)</text>
+<text x="1409" y="1091" font-size="12" fill="#0F172A" class="mono" font-weight="500">material_reserved<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="1091" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<rect x="1346" y="1099" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="1113" font-size="12" fill="#0F172A" class="mono" font-weight="500">thieu_vat_tu<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="1885" y="1113" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<rect x="1353" y="1123.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="1364.5" y="1134.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="1409" y="1135" font-size="12" fill="#0F172A" class="mono" font-weight="500">assigned_designer_id<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="1135" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="1346" y="1143" width="548" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="1409" y="1157" font-size="12" fill="#0F172A" class="mono" font-weight="500">assigned_designer_name<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="1157" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<text x="1409" y="1179" font-size="12" fill="#0F172A" class="mono" font-weight="500">created_at<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="1885" y="1179" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="2035" y="205" width="540" height="140" rx="9" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+<rect x="2035" y="205" width="540" height="44" rx="9" fill="#B45309"/>
+<rect x="2035" y="237" width="540" height="12" fill="#B45309"/>
+<text x="2049" y="224" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">order_sizes</text>
+<text x="2561" y="224" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">4 cột</text>
+<text x="2049" y="241" font-size="11.5" fill="#F1F5F9">Phân bổ size đơn hàng</text>
+<rect x="2043" y="251.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="2054.5" y="262.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="2099" y="263" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="263" text-anchor="end" font-size="10.6" fill="#475569" class="mono">INT</text>
+<rect x="2036" y="271" width="538" height="22" fill="#FFFBEB" opacity="0.55"/>
+<rect x="2043" y="273.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="2054.5" y="284.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="2099" y="285" font-size="12" fill="#0F172A" class="mono" font-weight="500">order_id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="285" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="2099" y="307" font-size="12" fill="#0F172A" class="mono" font-weight="500">size_label<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="307" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(10)</text>
+<rect x="2036" y="315" width="538" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="2099" y="329" font-size="12" fill="#0F172A" class="mono" font-weight="500">quantity<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="329" text-anchor="end" font-size="10.6" fill="#475569" class="mono">INT</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="2035" y="375" width="540" height="294" rx="9" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+<rect x="2035" y="375" width="540" height="44" rx="9" fill="#B45309"/>
+<rect x="2035" y="407" width="540" height="12" fill="#B45309"/>
+<text x="2049" y="394" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">design_versions</text>
+<text x="2561" y="394" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">11 cột</text>
+<text x="2049" y="411" font-size="11.5" fill="#F1F5F9">Phiên bản thiết kế</text>
+<rect x="2043" y="421.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="2054.5" y="432.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="2099" y="433" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="433" text-anchor="end" font-size="10.6" fill="#475569" class="mono">INT</text>
+<rect x="2036" y="441" width="538" height="22" fill="#FFFBEB" opacity="0.55"/>
+<rect x="2043" y="443.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="2054.5" y="454.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="2099" y="455" font-size="12" fill="#0F172A" class="mono" font-weight="500">order_id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="455" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="2099" y="477" font-size="12" fill="#0F172A" class="mono" font-weight="500">version_num<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="477" text-anchor="end" font-size="10.6" fill="#475569" class="mono">INT</text>
+<rect x="2036" y="485" width="538" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="2099" y="499" font-size="12" fill="#0F172A" class="mono" font-weight="500">label<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="499" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(100)</text>
+<text x="2099" y="521" font-size="12" fill="#0F172A" class="mono" font-weight="500">author<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="521" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<rect x="2036" y="529" width="538" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="2099" y="543" font-size="12" fill="#0F172A" class="mono" font-weight="500">note<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="543" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<text x="2099" y="565" font-size="12" fill="#0F172A" class="mono" font-weight="500">vector_file<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="565" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(255)</text>
+<rect x="2036" y="573" width="538" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="2099" y="587" font-size="12" fill="#0F172A" class="mono" font-weight="500">angles_json<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="587" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<text x="2099" y="609" font-size="12" fill="#0F172A" class="mono" font-weight="500">customer_feedback<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="609" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<rect x="2036" y="617" width="538" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="2099" y="631" font-size="12" fill="#0F172A" class="mono" font-weight="500">is_final<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="631" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<text x="2099" y="653" font-size="12" fill="#0F172A" class="mono" font-weight="500">created_at<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="653" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="2035" y="699" width="540" height="184" rx="9" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+<rect x="2035" y="699" width="540" height="44" rx="9" fill="#B45309"/>
+<rect x="2035" y="731" width="540" height="12" fill="#B45309"/>
+<text x="2049" y="718" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">order_history</text>
+<text x="2561" y="718" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">6 cột</text>
+<text x="2049" y="735" font-size="11.5" fill="#F1F5F9">Lịch sử trạng thái</text>
+<rect x="2043" y="745.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="2054.5" y="756.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="2099" y="757" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="757" text-anchor="end" font-size="10.6" fill="#475569" class="mono">INT</text>
+<rect x="2036" y="765" width="538" height="22" fill="#FFFBEB" opacity="0.55"/>
+<rect x="2043" y="767.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="2054.5" y="778.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="2099" y="779" font-size="12" fill="#0F172A" class="mono" font-weight="500">order_id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="779" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="2099" y="801" font-size="12" fill="#0F172A" class="mono" font-weight="500">status<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="801" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="2036" y="809" width="538" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="2099" y="823" font-size="12" fill="#0F172A" class="mono" font-weight="500">label<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="823" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(255)</text>
+<text x="2099" y="845" font-size="12" fill="#0F172A" class="mono" font-weight="500">note<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="845" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<rect x="2036" y="853" width="538" height="22" fill="#FFFBEB" opacity="0.55"/>
+<text x="2099" y="867" font-size="12" fill="#0F172A" class="mono" font-weight="500">event_time<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="867" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="2035" y="913" width="540" height="272" rx="9" fill="#FFFFFF" stroke="#BE123C" stroke-width="2"/>
+<rect x="2035" y="913" width="540" height="44" rx="9" fill="#BE123C"/>
+<rect x="2035" y="945" width="540" height="12" fill="#BE123C"/>
+<text x="2049" y="932" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">cancel_requests</text>
+<text x="2561" y="932" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">10 cột</text>
+<text x="2049" y="949" font-size="11.5" fill="#F1F5F9">Yêu cầu hủy &amp; hoàn tiền</text>
+<rect x="2043" y="959.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="2054.5" y="970.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="2099" y="971" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="971" text-anchor="end" font-size="10.6" fill="#475569" class="mono">INT</text>
+<rect x="2036" y="979" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<rect x="2043" y="981.5" width="23" height="15" rx="3" fill="#EDE9FE"/>
+<text x="2054.5" y="992.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#5B21B6">UQ</text>
+<rect x="2069" y="981.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="2080.5" y="992.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="2099" y="993" font-size="12" fill="#0F172A" class="mono" font-weight="500">order_id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="993" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="2099" y="1015" font-size="12" fill="#0F172A" class="mono" font-weight="500">reason<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="1015" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<rect x="2036" y="1023" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<text x="2099" y="1037" font-size="12" fill="#0F172A" class="mono" font-weight="500">requested_by<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1037" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<text x="2099" y="1059" font-size="12" fill="#0F172A" class="mono" font-weight="500">requested_at<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1059" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="2036" y="1067" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<text x="2099" y="1081" font-size="12" fill="#0F172A" class="mono" font-weight="500">refund_percent<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="1081" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<text x="2099" y="1103" font-size="12" fill="#0F172A" class="mono" font-weight="500">refund_amount<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="1103" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<rect x="2036" y="1111" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<text x="2099" y="1125" font-size="12" fill="#0F172A" class="mono" font-weight="500">sales_proposed<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="1125" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<text x="2099" y="1147" font-size="12" fill="#0F172A" class="mono" font-weight="500">sales_note<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1147" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<rect x="2036" y="1155" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<text x="2099" y="1169" font-size="12" fill="#0F172A" class="mono" font-weight="500">admin_status<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1169" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(30)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="2035" y="1215" width="540" height="272" rx="9" fill="#FFFFFF" stroke="#BE123C" stroke-width="2"/>
+<rect x="2035" y="1215" width="540" height="44" rx="9" fill="#BE123C"/>
+<rect x="2035" y="1247" width="540" height="12" fill="#BE123C"/>
+<text x="2049" y="1234" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">payments</text>
+<text x="2561" y="1234" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">10 cột</text>
+<text x="2049" y="1251" font-size="11.5" fill="#F1F5F9">Thanh toán &amp; hóa đơn</text>
+<rect x="2043" y="1261.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="2054.5" y="1272.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="2099" y="1273" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="1273" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="2036" y="1281" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<text x="2099" y="1295" font-size="12" fill="#0F172A" class="mono" font-weight="500">invoice_code<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="1295" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(60)</text>
+<rect x="2043" y="1305.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="2054.5" y="1316.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="2099" y="1317" font-size="12" fill="#0F172A" class="mono" font-weight="500">order_id<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1317" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="2036" y="1325" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<text x="2099" y="1339" font-size="12" fill="#0F172A" class="mono" font-weight="500">order_code<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1339" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="2099" y="1361" font-size="12" fill="#0F172A" class="mono" font-weight="500">amount<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="1361" text-anchor="end" font-size="10.6" fill="#475569" class="mono">DOUBLE PRECISION</text>
+<rect x="2036" y="1369" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<text x="2099" y="1383" font-size="12" fill="#0F172A" class="mono" font-weight="500">type<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1383" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(80)</text>
+<text x="2099" y="1405" font-size="12" fill="#0F172A" class="mono" font-weight="500">method<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1405" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(100)</text>
+<rect x="2036" y="1413" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<text x="2099" y="1427" font-size="12" fill="#0F172A" class="mono" font-weight="500">status<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1427" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(30)</text>
+<text x="2099" y="1449" font-size="12" fill="#0F172A" class="mono" font-weight="500">is_demo_data<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="1449" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<rect x="2036" y="1457" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<text x="2099" y="1471" font-size="12" fill="#0F172A" class="mono" font-weight="500">created_at<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1471" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="2035" y="1517" width="540" height="294" rx="9" fill="#FFFFFF" stroke="#BE123C" stroke-width="2"/>
+<rect x="2035" y="1517" width="540" height="44" rx="9" fill="#BE123C"/>
+<rect x="2035" y="1549" width="540" height="12" fill="#BE123C"/>
+<text x="2049" y="1536" font-size="14" font-weight="700" fill="#FFFFFF" class="mono">incidents</text>
+<text x="2561" y="1536" text-anchor="end" font-size="11.5" font-weight="600" fill="#E2E8F0">11 cột</text>
+<text x="2049" y="1553" font-size="11.5" fill="#F1F5F9">Sự cố sản xuất &amp; lỗi QC</text>
+<rect x="2043" y="1563.5" width="23" height="15" rx="3" fill="#FEF3C7"/>
+<text x="2054.5" y="1574.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">PK</text>
+<text x="2099" y="1575" font-size="12" fill="#0F172A" class="mono" font-weight="700">id<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="1575" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="2036" y="1583" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<rect x="2043" y="1585.5" width="23" height="15" rx="3" fill="#DBEAFE"/>
+<text x="2054.5" y="1596.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF">FK</text>
+<text x="2099" y="1597" font-size="12" fill="#0F172A" class="mono" font-weight="500">order_id<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1597" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<text x="2099" y="1619" font-size="12" fill="#0F172A" class="mono" font-weight="500">order_code<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1619" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+<rect x="2036" y="1627" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<text x="2099" y="1641" font-size="12" fill="#0F172A" class="mono" font-weight="500">reporter<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1641" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(150)</text>
+<text x="2099" y="1663" font-size="12" fill="#0F172A" class="mono" font-weight="500">error_type<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1663" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(120)</text>
+<rect x="2036" y="1671" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<text x="2099" y="1685" font-size="12" fill="#0F172A" class="mono" font-weight="500">defect_qty<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="1685" text-anchor="end" font-size="10.6" fill="#475569" class="mono">INT</text>
+<text x="2099" y="1707" font-size="12" fill="#0F172A" class="mono" font-weight="500">description<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1707" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<rect x="2036" y="1715" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<text x="2099" y="1729" font-size="12" fill="#0F172A" class="mono" font-weight="500">status<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1729" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(30)</text>
+<text x="2099" y="1751" font-size="12" fill="#0F172A" class="mono" font-weight="500">resolution<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1751" text-anchor="end" font-size="10.6" fill="#475569" class="mono">TEXT</text>
+<rect x="2036" y="1759" width="538" height="22" fill="#FFF1F2" opacity="0.55"/>
+<text x="2099" y="1773" font-size="12" fill="#0F172A" class="mono" font-weight="500">is_demo_data<tspan fill="#94A3B8" font-weight="400"> *</tspan></text>
+<text x="2565" y="1773" text-anchor="end" font-size="10.6" fill="#475569" class="mono">SMALLINT</text>
+<text x="2099" y="1795" font-size="12" fill="#0F172A" class="mono" font-weight="500">created_at<tspan fill="#94A3B8" font-weight="400"> ?</tspan></text>
+<text x="2565" y="1795" text-anchor="end" font-size="10.6" fill="#475569" class="mono">VARCHAR(40)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1345" y="1231" width="550" height="295" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
+<rect x="1345" y="1231" width="550" height="34" rx="10" fill="#1E293B"/>
+<rect x="1345" y="1253" width="550" height="12" fill="#1E293B"/>
+<text x="1359" y="1253" font-size="13" font-weight="700" fill="#FFFFFF">Ràng buộc nghiệp vụ &amp; Toàn vẹn dữ liệu (SQL)</text>
+<text x="1359" y="1285" font-size="11.4" fill="#B45309" font-weight="700">1. Vòng đời orders (14 trạng thái):</text>
+<text x="1359" y="1300.6" font-size="11.4" fill="#334155">   CHO_XAC_NHAN → CHO_THANH_TOAN_COC → CHO_THIET_KE</text>
+<text x="1359" y="1316.1999999999998" font-size="11.4" fill="#334155">   → CHO_DUYET_MAU / YEU_CAU_CHINH_SUA → DA_DUYET_MAU</text>
+<text x="1359" y="1331.7999999999997" font-size="11.4" fill="#334155">   → CHO_SAN_XUAT → DANG_SAN_XUAT → DANG_QC</text>
+<text x="1359" y="1347.3999999999996" font-size="11.4" fill="#334155">   → DANG_GIAO_HANG → HOAN_TAT (+ CHO_DUYET_HUY,</text>
+<text x="1359" y="1362.9999999999995" font-size="11.4" fill="#334155">   DA_HUY, LOI_SAN_XUAT_IN_LAI).</text>
+<text x="1359" y="1378.5999999999995" font-size="11.4" fill="#BE123C" font-weight="700">2. Ràng buộc QC (incidents):</text>
+<text x="1359" y="1394.1999999999994" font-size="11.4" fill="#334155">   CHECK (1 ≤ defect_qty ≤ orders.total_qty)</text>
+<text x="1359" y="1409.7999999999993" font-size="11.4" fill="#1D4ED8" font-weight="700">3. Khóa duy nhất &amp; Quan hệ 1:0..1:</text>
+<text x="1359" y="1425.3999999999992" font-size="11.4" fill="#334155">   UQ(users.phone) · UQ(products.sku) · UQ(orders.code)</text>
+<text x="1359" y="1440.999999999999" font-size="11.4" fill="#334155">   UQ(cancel_requests.order_id) → tối đa 1 YC hủy/đơn.</text>
+<text x="1359" y="1456.599999999999" font-size="11.4" fill="#0F766E" font-weight="700">4. Đã loại bỏ khỏi lược đồ:</text>
+<text x="1359" y="1472.199999999999" font-size="11.4" fill="#334155">   Không còn bảng/cột Voucher, Đánh giá sản phẩm.</text>
+<text x="1359" y="1487.7999999999988" font-size="11.4" fill="#475569" font-weight="700">5. Kiểu dữ liệu chuẩn ANSI SQL:</text>
+<text x="1359" y="1503.3999999999987" font-size="11.4" fill="#334155">   Chạy đồng nhất trên SQLite 3, PostgreSQL, MySQL 8+.</text>
+</g>
+<rect x="82" y="1581" width="492" height="145" rx="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="96" y="1605" font-size="12.5" font-weight="700" fill="#6D28D9">Quy ước &amp; Tham chiếu logic</text>
+<text x="96" y="1627.0" font-size="11.2" fill="#334155">• pricing_rules không dùng FK cứng; orders tra</text>
+<text x="96" y="1642.2" font-size="11.2" fill="#334155">  cứu theo (print_type, total_qty ∈ [min, max]).</text>
+<text x="96" y="1657.4" font-size="11.2" fill="#334155">• audit_logs lưu vết mọi thao tác nhạy cảm</text>
+<text x="96" y="1672.6" font-size="11.2" fill="#334155">  (khóa TK, duyệt hủy, đổi giá, nhập/xuất kho).</text>
+<text x="96" y="1687.8" font-size="11.2" fill="#334155">• contact_messages nhận form liên hệ độc lập.</text>
+<text x="96" y="1703.0" font-size="11.2" fill="#334155">• Kiểm tra SQLite PRAGMA foreign_keys=ON:</text>
+<text x="96" y="1718.2" font-size="11.2" fill="#334155">  0 vi phạm khóa ngoại (version 187).</text>
+<text x="48" y="1849" font-size="12.5" fill="#64748B">DesInk — Ứng dụng quản lý xưởng in ấn &amp; thiết kế đồng phục theo yêu cầu · Xuất tự động từ database/desink-schema.sql (version 187)</text>
+<text x="2592" y="1849" text-anchor="end" font-size="12.5" fill="#64748B">Bản vector SVG tương tác: desink-uniform.netlify.app/diagrams.html#schema</text>
+</svg>
