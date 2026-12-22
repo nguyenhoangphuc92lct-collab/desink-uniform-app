@@ -325,10 +325,10 @@
                 const remain = Math.max(0, o.totalAmount - (o.depositPaid ? o.depositAmount : 0) - (o.remainingPaid ? Math.max(0, o.totalAmount - o.depositAmount) : 0));
                 return `
                   <tr>
-                    <td><strong>${escapeHtml(o.code)}</strong></td>
+                    <td><strong>${escapeHtml(o.code)}</strong>${o.quoteCode ? `<div class="text-muted" style="font-size:11.5px">${escapeHtml(o.quoteCode)}</div>` : ''}</td>
                     <td><strong>${escapeHtml(o.customerName)}</strong><div class="text-muted" style="font-size:12.5px">${escapeHtml(o.productName)}</div></td>
                     <td>${o.totalQty}</td>
-                    <td>${o.dueDate || '--'}</td>
+                    <td>${o.dueDate || '--'}${Store.isOrderOverdue(o) ? `<div><span class="badge badge-red" style="font-size:10.5px">Chậm tiến độ</span></div>` : ''}</td>
                     <td>${statusBadge(o.status)}</td>
                     <td>${o.totalAmount ? formatCurrency(o.totalAmount) : 'Chưa báo giá'}</td>
                     <td>${o.depositPaid ? formatCurrency(o.depositAmount) : '0đ'}</td>
@@ -467,6 +467,7 @@
           <div><strong>${escapeHtml(order.productName)}</strong> · Khách hàng: ${escapeHtml(order.customerName)}</div>
           <div class="text-muted mt-1" style="font-size:13px">Số lượng: ${order.totalQty} · Màu: ${escapeHtml(order.color)} · Kiểu in: ${escapeHtml(order.printType)} (${escapeHtml(order.printPosition)})</div>
           ${lastVer && lastVer.customerFeedback ? `<div class="mt-1 text-danger" style="font-size:13px"><strong>Phản hồi chỉnh sửa từ khách:</strong> ${escapeHtml(lastVer.customerFeedback)}</div>` : ''}
+          ${lastVer && lastVer.feedbackImage ? `<div class="mt-1"><div class="text-muted" style="font-size:12px;margin-bottom:4px"><strong>Ảnh tham khảo khách gửi bổ sung:</strong></div><img src="${escapeHtml(lastVer.feedbackImage)}" alt="Ảnh phản hồi khách hàng" style="max-height:110px;border-radius:8px;border:1px solid #cbd5e1;object-fit:contain;background:#fff" /></div>` : ''}
         </div>
 
         <div class="auth-field">
@@ -686,10 +687,10 @@
                 const last = o.versions[o.versions.length - 1];
                 return `
                   <tr>
-                    <td><strong>${escapeHtml(o.code)}</strong></td>
+                    <td><strong>${escapeHtml(o.code)}</strong>${o.quoteCode ? `<div class="text-muted" style="font-size:11.5px">${escapeHtml(o.quoteCode)}</div>` : ''}</td>
                     <td><strong>${escapeHtml(o.customerName)}</strong><div class="text-muted" style="font-size:12.5px">${escapeHtml(o.productName)}</div></td>
                     <td>${o.totalQty}</td>
-                    <td>${o.dueDate || '--'}</td>
+                    <td>${o.dueDate || '--'}${Store.isOrderOverdue(o) ? `<div><span class="badge badge-red" style="font-size:10.5px">Chậm tiến độ</span></div>` : ''}</td>
                     <td><code>${last ? escapeHtml(last.vectorFile) : 'Chưa có'}</code></td>
                     <td>${statusBadge(o.status)}</td>
                     <td>${o.status === 'CHO_DUYET_MAU'

@@ -1024,6 +1024,70 @@
     return data;
   }
 
+  function sweepExpiredQuotes(targetDb) {
+    if (!targetDb || !Array.isArray(targetDb.orders)) return false;
+    const nowMs = Date.now();
+    const limitMs = 48 * 3600 * 1000;
+    let changed = false;
+    targetDb.orders.forEach((o) => {
+      if (!o || o.isDemoData) return;
+      if (o.status !== 'CHO_THANH_TOAN_COC' || o.depositPaid || !o.quotedAt) return;
+      const quotedMs = Date.parse(o.quotedAt);
+      if (Number.isNaN(quotedMs) || (nowMs - quotedMs) <= limitMs) return;
+      o.status = 'DA_HUY';
+      o.history = Array.isArray(o.history) ? o.history : [];
+      o.history.push({
+        status: 'DA_HUY',
+        label: 'Tự động hủy do quá hạn 48 giờ thanh toán cọc',
+        time: nowISO(),
+        note: `Báo giá ${o.quoteCode || o.code} đã quá thời hạn 48 giờ nhưng chưa nhận được tiền đặt cọc.`
+      });
+      if (Array.isArray(targetDb.notifications)) {
+        targetDb.notifications.unshift({
+          id: uid('NT'),
+          role: 'CUSTOMER',
+          userId: o.customerId || null,
+          category: 'order',
+          title: `Đơn ${o.code} tự động hủy (quá hạn 48h)`,
+          body: 'Đã quá 48 giờ kể từ khi lập báo giá mà chưa thanh toán tiền cọc.',
+          time: nowISO(),
+          read: false,
+          isDemoData: false
+        });
+        targetDb.notifications.unshift({
+          id: uid('NT'),
+          role: 'SALES',
+          userId: null,
+          category: 'order',
+          title: `Đơn ${o.code} quá hạn cọc 48h`,
+          body: 'Hệ thống đã tự động hủy đơn chờ cọc quá hạn 48 giờ.',
+          time: nowISO(),
+          read: false,
+          isDemoData: false
+        });
+      }
+      if (Array.isArray(targetDb.auditLogs)) {
+        targetDb.auditLogs.unshift({
+          id: uid('AUD'),
+          actor: 'Hệ thống',
+          action: 'Tự động hủy quá hạn 48h',
+          target: o.code,
+          detail: `Quá hạn thanh toán cọc 48 giờ kể từ ${o.quotedAt}.`,
+          time: nowISO(),
+          isDemoData: false
+        });
+      }
+      changed = true;
+    });
+    return changed;
+  }
+
+  function isOrderOverdue(order) {
+    if (!order || !order.dueDate) return false;
+    if (['HOAN_TAT', 'DA_HUY'].includes(order.status)) return false;
+    return String(order.dueDate).slice(0, 10) < nowISO().slice(0, 10);
+  }
+
   let db = loadDb();
 
   function loadDb() {
@@ -1032,7 +1096,11 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.users) && Array.isArray(parsed.orders)) {
-          return markDemoFlags(parsed);
+          const normalized = markDemoFlags(parsed);
+          if (sweepExpiredQuotes(normalized)) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized)); } catch (e) {}
+          }
+          return normalized;
         }
       }
     } catch (e) {
@@ -1949,17 +2017,19 @@
     o.designFee = designFee;
     o.depositPercent = depositPercent;
     const subtotal = o.totalQty * (unitPrice + printFeePerUnit) + designFee;
-    o.totalAmount = subtotal + o.shippingFee - o.discountAmount;
+    o.totalAmount = subtotal + (o.shippingFee || 0);
     o.depositAmount = Math.round((o.totalAmount * depositPercent) / 100);
+    o.quoteCode = o.quoteCode || ('BG-' + String(o.code || o.id).replace(/[^0-9A-Z]/gi, ''));
+    o.quotedAt = nowISO();
     o.status = 'CHO_THANH_TOAN_COC';
     o.history.push({
       status: 'CHO_THANH_TOAN_COC',
-      label: 'Sales đã lập báo giá & hóa đơn cọc',
-      time: nowISO(),
-      note: `Tổng ước tính ${formatCurrency(o.totalAmount)}. Cọc ${depositPercent}%: ${formatCurrency(o.depositAmount)}.`
+      label: `Sales đã lập báo giá ${o.quoteCode} & hóa đơn cọc`,
+      time: o.quotedAt,
+      note: `Tổng ước tính ${formatCurrency(o.totalAmount)}. Cọc ${depositPercent}%: ${formatCurrency(o.depositAmount)}. Hạn thanh toán cọc: 48 giờ.`
     });
-    pushNotification('CUSTOMER', `Có báo giá mới cho đơn ${o.code}`, `Vui lòng thanh toán cọc ${formatCurrency(o.depositAmount)} để bắt đầu thiết kế.`, 'order', o.customerId);
-    logAudit(actor.name, 'Lập báo giá & cọc', o.code, `Tổng ${formatCurrency(o.totalAmount)}, cọc ${depositPercent}% (${formatCurrency(o.depositAmount)}).`);
+    pushNotification('CUSTOMER', `Có báo giá ${o.quoteCode} cho đơn ${o.code}`, `Vui lòng thanh toán cọc ${formatCurrency(o.depositAmount)} trong vòng 48 giờ để bắt đầu thiết kế (quá hạn đơn tự động hủy).`, 'order', o.customerId);
+    logAudit(actor.name, 'Lập báo giá & cọc', o.code, `Mã BG: ${o.quoteCode}, tổng ${formatCurrency(o.totalAmount)}, cọc ${depositPercent}% (${formatCurrency(o.depositAmount)}).`);
     saveDb(`Sales đã báo giá & cọc ${o.code}`);
     return { ok: true, order: o };
   }
@@ -2325,16 +2395,21 @@
   function confirmDelivered(orderId, actor) {
     const o = db.orders.find((x) => x.id === orderId);
     if (!o) return { ok: false, error: 'Không tìm thấy đơn hàng.' };
+    if (o.status !== 'DANG_GIAO_HANG') {
+      return { ok: false, error: 'Chỉ có thể xác nhận nhận hàng khi đơn đang được giao.' };
+    }
+    const isCustomer = actor && actor.role === 'CUSTOMER';
     o.status = 'HOAN_TAT';
     o.progress = 100;
+    o.deliveredAt = nowISO();
     o.history.push({
       status: 'HOAN_TAT',
-      label: 'Giao hàng thành công — Hoàn tất đơn',
-      time: nowISO(),
-      note: 'Khách hàng đã nhận hàng, đơn hàng hoàn tất.'
+      label: isCustomer ? 'Khách hàng xác nhận đã nhận hàng — Hoàn tất' : 'Giao hàng thành công — Hoàn tất đơn',
+      time: o.deliveredAt,
+      note: isCustomer ? `Khách hàng (${actor.name}) đã xác nhận nhận đủ sản phẩm.` : 'Đơn vị vận chuyển / Bộ phận SX xác nhận giao thành công.'
     });
     pushNotification('CUSTOMER', `Đơn ${o.code} đã hoàn tất!`, 'Cảm ơn bạn đã tin tưởng và đặt đồng phục tại DesInk!', 'order', o.customerId);
-    logAudit(actor.name, 'Hoàn tất giao hàng', o.code, 'Đơn vị vận chuyển báo giao thành công.');
+    logAudit(actor ? actor.name : 'Hệ thống', isCustomer ? 'Khách xác nhận nhận hàng' : 'Hoàn tất giao hàng', o.code, `Hoàn tất lúc ${formatDateTime(o.deliveredAt)}.`);
     saveDb(`Hoàn tất giao hàng ${o.code}`);
     return { ok: true, order: o };
   }
@@ -2511,6 +2586,16 @@
     const price = Number(form.price) || 0;
     if (!name) return { ok: false, error: 'Vui lòng nhập tên sản phẩm.' };
     if (price <= 0) return { ok: false, error: 'Đơn giá sản phẩm phải lớn hơn 0.' };
+    const existingProd = existingId ? db.products.find((x) => x.id === existingId) : null;
+    const targetCat = form.category || (existingProd ? existingProd.category : 'Áo polo');
+    const dupName = db.products.some((x) =>
+      x.id !== existingId &&
+      String(x.category || '').trim().toLowerCase() === String(targetCat || '').trim().toLowerCase() &&
+      String(x.name || '').trim().toLowerCase() === name.toLowerCase()
+    );
+    if (dupName) {
+      return { ok: false, error: `Tên sản phẩm "${name}" đã tồn tại trong danh mục ${targetCat}.` };
+    }
 
     if (existingId) {
       const p = db.products.find((x) => x.id === existingId);
@@ -2578,9 +2663,11 @@
   function updatePricingRule(actor, ruleId, newFee) {
     const r = db.pricingRules.find((x) => x.id === ruleId);
     if (!r) return { ok: false, error: 'Không tìm thấy quy tắc giá.' };
-    const fee = Math.max(0, Number(newFee) || 0);
+    const fee = Number(newFee);
+    if (!(fee > 0)) return { ok: false, error: 'Đơn giá in phải lớn hơn 0.' };
     r.unitPrintFee = fee;
-    logAudit(actor.name, 'Cập nhật bảng giá in', `${r.printType} (${r.minQty}-${r.maxQty})`, `Đơn giá mới: ${formatCurrency(fee)}/áo`);
+    r.effectiveFrom = nowISO();
+    logAudit(actor.name, 'Cập nhật bảng giá in', `${r.printType} (${r.minQty}-${r.maxQty})`, `Đơn giá mới: ${formatCurrency(fee)}/áo (hiệu lực từ ${formatDateTime(r.effectiveFrom)})`);
     saveDb();
     return { ok: true, rule: r };
   }
@@ -2764,6 +2851,7 @@
     addContactMessage,
     getUserNotifications,
     markNotificationsRead,
-    findMaterialForOrder
+    findMaterialForOrder,
+    isOrderOverdue
   };
 })();

@@ -1,5 +1,5 @@
 {
-  "version": 187,
+  "version": 189,
   "db": {
     "users": [
       {
@@ -687,60 +687,6 @@
         "minQty": 1,
         "maxQty": 9999,
         "unitPrintFee": 45000
-      }
-    ],
-    "vouchers": [
-      {
-        "id": "VC1",
-        "code": "DESINK10",
-        "type": "PERCENT",
-        "value": 10,
-        "maxDiscount": 200000,
-        "minOrder": 500000,
-        "startDate": "2026-01-01",
-        "endDate": "2027-12-31",
-        "maxUses": 100,
-        "usedCount": 12,
-        "status": "ACTIVE"
-      },
-      {
-        "id": "VC2",
-        "code": "GIAM50K",
-        "type": "FIXED",
-        "value": 50000,
-        "maxDiscount": 50000,
-        "minOrder": 300000,
-        "startDate": "2026-01-01",
-        "endDate": "2027-12-31",
-        "maxUses": 50,
-        "usedCount": 8,
-        "status": "ACTIVE"
-      },
-      {
-        "id": "VC3",
-        "code": "FREESHIP",
-        "type": "FIXED",
-        "value": 25000,
-        "maxDiscount": 25000,
-        "minOrder": 200000,
-        "startDate": "2026-01-01",
-        "endDate": "2027-12-31",
-        "maxUses": 200,
-        "usedCount": 34,
-        "status": "ACTIVE"
-      },
-      {
-        "id": "VC4",
-        "code": "OLD2025",
-        "type": "PERCENT",
-        "value": 15,
-        "maxDiscount": 150000,
-        "minOrder": 400000,
-        "startDate": "2025-01-01",
-        "endDate": "2025-12-31",
-        "maxUses": 50,
-        "usedCount": 50,
-        "status": "EXPIRED"
       }
     ],
     "orders": [
@@ -2441,36 +2387,6 @@
         "isDemoData": true
       }
     ],
-    "reviews": [
-      {
-        "id": "REV01",
-        "orderId": "DH0122",
-        "orderCode": "#DH0122",
-        "productName": "Áo đồng phục polo \"FORGET\"",
-        "customerName": "Hoàng Việt Anh",
-        "qualityStars": 5,
-        "serviceStars": 5,
-        "comment": "Áo dày dặn, màu in cực kỳ sắc nét và giao đúng hẹn trước ngày sự kiện.",
-        "sentiment": "Tích cực",
-        "verifiedPurchase": true,
-        "createdAt": "2026-09-18T11:20:00Z",
-        "isDemoData": true
-      },
-      {
-        "id": "REV02",
-        "orderId": "DH0119",
-        "orderCode": "#DH0119",
-        "productName": "Áo thun sự kiện Cotton PE",
-        "customerName": "Trần Minh Khôi",
-        "qualityStars": 2,
-        "serviceStars": 3,
-        "comment": "Giao hàng hơi trễ 1 ngày so với dự kiến, mong xưởng cải thiện tốc độ đóng gói.",
-        "sentiment": "Tiêu cực",
-        "verifiedPurchase": true,
-        "createdAt": "2026-09-15T16:45:00Z",
-        "isDemoData": true
-      }
-    ],
     "notifications": [
       {
         "id": "NTHNSUYK",
@@ -4140,7 +4056,7 @@
     "contactMessages": [],
     "pendingOtp": null
   },
-  "updatedAt": "2026-12-21T16:00:14.785Z",
-  "eventLabel": "Sales đã báo giá & cọc #DH0135",
-  "clientId": "tab_8tiyw4x4qz3g"
+  "updatedAt": "2026-12-22T04:30:17.191Z",
+  "eventLabel": "Cập nhật dữ liệu",
+  "clientId": "tab_js587f10g9l8"
 }

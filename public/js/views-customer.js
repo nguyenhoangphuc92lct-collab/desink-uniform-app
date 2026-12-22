@@ -156,6 +156,9 @@
             ${statusBadge(order.status)}
           </div>
           <div class="text-muted mt-1" style="font-size:13px">
+            Mã báo giá: <strong>${escapeHtml(order.quoteCode || ('BG-' + String(order.code || order.id).replace(/[^0-9A-Z]/gi, '')))}</strong> · Lập lúc: <strong>${order.quotedAt ? formatDateTime(order.quotedAt) : formatDateTime(order.createdAt)}</strong>
+          </div>
+          <div class="text-muted mt-1" style="font-size:13px">
             Màu: <strong>${escapeHtml(order.color)}</strong> · Kiểu in: <strong>${escapeHtml(order.printType)}</strong> (${escapeHtml(order.printPosition)})
           </div>
           <div class="text-muted mt-1" style="font-size:13px">Số lượng: <strong>${qty}</strong> (${escapeHtml(sizesText(order.sizes))})</div>
@@ -172,7 +175,7 @@
         <div style="background:#fff5f5;border:1.5px solid #fecaca;border-radius:12px;padding:12px 16px;margin-top:12px" class="flex-between">
           <div>
             <div class="fw-700" style="color:#991b1b">Số tiền cần cọc (${order.depositPercent || 30}%)</div>
-            <div class="text-muted" style="font-size:12.5px">Thanh toán cọc để Designer bắt đầu vẽ mẫu</div>
+            <div class="text-muted" style="font-size:12.5px">Hạn thanh toán cọc: <strong>48 giờ</strong> kể từ khi lập báo giá (quá hạn đơn tự động hủy)</div>
           </div>
           <strong class="price-red" style="font-size:20px">${formatCurrency(depositAmount)}</strong>
         </div>
@@ -813,6 +816,7 @@
           <div><strong>Ghi chú từ Designer (${escapeHtml(ver.author)}):</strong> ${escapeHtml(ver.note)}</div>
           <div class="text-muted mt-1" style="font-size:13px">File in gốc: <code>${escapeHtml(ver.vectorFile)}</code> · Cập nhật: ${formatDateTime(ver.createdAt)}</div>
           ${ver.customerFeedback ? `<div class="mt-1 text-danger" style="font-size:13.5px"><strong>Phản hồi chỉnh sửa trước đó:</strong> ${escapeHtml(ver.customerFeedback)}</div>` : ''}
+          ${ver.feedbackImage ? `<div class="mt-1"><div class="text-muted" style="font-size:12px;margin-bottom:4px"><strong>Ảnh tham khảo bạn đã gửi kèm:</strong></div><img src="${escapeHtml(ver.feedbackImage)}" alt="Ảnh phản hồi chỉnh sửa" style="max-height:110px;border-radius:8px;border:1px solid #cbd5e1;background:#fff" /></div>` : ''}
         </div>
 
         <h4 style="margin:0 0 10px">Lịch sử các phiên bản</h4>
@@ -853,6 +857,7 @@
     const revBtn = root.querySelector('#btn-req-rev');
     if (revBtn && canRevise) {
       revBtn.onclick = () => {
+        let revImgData = '';
         window.DesInk.App.openModal(
           `Yêu cầu chỉnh sửa — ${o.code} (${ver.label})`,
           `
@@ -862,6 +867,11 @@
               <label>Mô tả chi tiết điểm cần chỉnh sửa <span class="req">*</span></label>
               <textarea id="rev-text" class="form-control" placeholder="Vd: Đổi màu viền cổ áo đậm hơn, tăng kích thước logo mặt trước..."></textarea>
             </div>
+            <div class="auth-field">
+              <label>Hình ảnh tham khảo đính kèm (tùy chọn)</label>
+              <input type="file" id="rev-img" class="form-control" accept="image/png,image/jpeg,image/webp" style="padding-top:8px" />
+              <div id="rev-img-preview" class="mt-1"></div>
+            </div>
           `,
           `
             <button type="button" class="btn btn-ghost" onclick="window.DesInk.App.closeModal()">Hủy</button>
@@ -869,8 +879,33 @@
           `,
           'modal-sm'
         );
+        const revImgInput = document.getElementById('rev-img');
+        if (revImgInput) {
+          revImgInput.onchange = (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) { revImgData = ''; document.getElementById('rev-img-preview').innerHTML = ''; return; }
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const rawUrl = ev.target.result;
+              const img = new Image();
+              img.onload = () => {
+                const maxDim = 720;
+                const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(img.width * ratio));
+                canvas.height = Math.max(1, Math.round(img.height * ratio));
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                revImgData = canvas.toDataURL('image/jpeg', 0.78);
+                document.getElementById('rev-img-preview').innerHTML = `<img src="${revImgData}" alt="Xem trước ảnh phản hồi" style="max-height:90px;border-radius:8px;border:1px solid #cbd5e1" />`;
+              };
+              img.onerror = () => { revImgData = rawUrl; };
+              img.src = rawUrl;
+            };
+            reader.readAsDataURL(file);
+          };
+        }
         document.getElementById('btn-send-rev').onclick = () => {
-          const r = Store.customerRequestRevision(o.id, user, document.getElementById('rev-text').value);
+          const r = Store.customerRequestRevision(o.id, user, document.getElementById('rev-text').value, revImgData || undefined);
           if (!r.ok) return window.DesInk.App.toast(r.error, 'error');
           window.DesInk.App.closeModal();
           window.DesInk.App.toast('Đã gửi phản hồi chỉnh sửa tới Designer!', 'success');
@@ -1084,8 +1119,10 @@
               ${statusBadge(o.status)}
             </div>
             <div class="text-muted mt-1" style="font-size:13.5px">📅 Đặt lúc: ${formatDateTime(o.createdAt)}</div>
+            ${o.deliveredAt ? `<div class="mt-1 text-success" style="font-size:13.5px"><strong>✓ Đã nhận hàng lúc:</strong> ${formatDateTime(o.deliveredAt)}</div>` : ''}
             ${o.trackingCode ? `<div class="mt-1" style="font-size:13.5px">🚚 Vận đơn <strong>${escapeHtml(o.carrier)}</strong>: <code style="color:#1d6cef;font-weight:700">${escapeHtml(o.trackingCode)}</code></div>` : ''}
             <div class="flex gap-2 mt-2 flex-wrap">
+              ${o.status === 'DANG_GIAO_HANG' ? `<button type="button" class="btn btn-success btn-sm" id="tr-confirm-received">✓ Xác nhận đã nhận hàng</button>` : ''}
               <button type="button" class="btn btn-ghost btn-sm" id="tr-cancel" ${canCancel ? '' : 'disabled title="Không thể hủy khi đang sản xuất/giao hàng"'}>Hủy đơn</button>
               <button type="button" class="btn btn-outline btn-sm" id="tr-contact">Liên hệ shop</button>
             </div>
@@ -1143,6 +1180,16 @@
 
     root.querySelector('#tr-back').onclick = () => window.DesInk.App.navigate('customer-home');
     root.querySelector('#tr-order-select').onchange = (e) => { selectedTrackingId = e.target.value; renderTracking(root, user); window.DesInk.App.refreshReveal(); };
+    const confirmRecBtn = root.querySelector('#tr-confirm-received');
+    if (confirmRecBtn) {
+      confirmRecBtn.onclick = () => {
+        const r = Store.confirmDelivered(o.id, user);
+        if (!r.ok) return window.DesInk.App.toast(r.error, 'error');
+        window.DesInk.App.toast('Cảm ơn bạn đã xác nhận nhận hàng! Đơn hàng đã hoàn tất.', 'success');
+        renderTracking(root, user);
+        window.DesInk.App.refreshReveal();
+      };
+    }
     const cancelBtn = root.querySelector('#tr-cancel');
     if (cancelBtn && canCancel) cancelBtn.onclick = () => openCancelModal(o, user);
     root.querySelector('#tr-contact').onclick = () => window.DesInk.App.navigate('customer-contact');

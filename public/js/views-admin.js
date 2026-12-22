@@ -8,6 +8,36 @@
   const { statusBadge } = SharedViews;
 
   let opsTab = 'cancels'; // cancels | incidents | audit
+  let statsPeriod = 'month'; // day | week | month | year | custom
+  let statsStart = '';
+  let statsEnd = '';
+  let monSearch = '';
+  let monStatus = 'ALL';
+  let monDate = '';
+  let monOverdueOnly = false;
+
+  function getPeriodRange(period, customStart, customEnd) {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    if (period === 'day') {
+      const t = ymd(now);
+      return { start: t, end: t, label: 'Hôm nay' };
+    }
+    if (period === 'week') {
+      const start = new Date(now);
+      start.setDate(now.getDate() - 6);
+      return { start: ymd(start), end: ymd(now), label: '7 ngày gần nhất' };
+    }
+    if (period === 'month') {
+      const start = new Date(now.getFullYear(), now.getMonth(), 1);
+      return { start: ymd(start), end: ymd(now), label: `Tháng ${now.getMonth() + 1}/${now.getFullYear()}` };
+    }
+    if (period === 'year') {
+      return { start: `${now.getFullYear()}-01-01`, end: `${now.getFullYear()}-12-31`, label: `Năm ${now.getFullYear()}` };
+    }
+    return { start: customStart || '', end: customEnd || '', label: 'Tùy chọn' };
+  }
 
   function renderAdminHome(root, user) {
     const db = Store.getDb();
@@ -16,7 +46,24 @@
     const incidents = Store.getVisibleIncidents(user);
     const designing = orders.filter((o) => ['CHO_THIET_KE', 'CHO_DUYET_MAU', 'YEU_CAU_CHINH_SUA'].includes(o.status)).length;
     const producing = orders.filter((o) => ['CHO_SAN_XUAT', 'DANG_SAN_XUAT', 'DANG_QC', 'LOI_SAN_XUAT_IN_LAI'].includes(o.status)).length;
-    const revenue = payments.reduce((s, p) => s + (p.amount || 0), 0);
+    const overdueCount = orders.filter((o) => Store.isOrderOverdue(o)).length;
+
+    const range = getPeriodRange(statsPeriod, statsStart, statsEnd);
+    const verifiedPayments = payments.filter((p) => (p.status || 'PAID') === 'PAID');
+    const inRange = (iso) => {
+      if (!iso) return false;
+      const d = String(iso).slice(0, 10);
+      if (range.start && d < range.start) return false;
+      if (range.end && d > range.end) return false;
+      return true;
+    };
+    const periodPayments = (statsPeriod === 'custom' && (!statsStart && !statsEnd))
+      ? verifiedPayments
+      : verifiedPayments.filter((p) => inRange(p.createdAt));
+    const periodCompleted = (statsPeriod === 'custom' && (!statsStart && !statsEnd))
+      ? orders.filter((o) => o.status === 'HOAN_TAT')
+      : orders.filter((o) => o.status === 'HOAN_TAT' && inRange(o.deliveredAt || o.createdAt));
+    const revenue = periodPayments.reduce((s, p) => s + (p.amount || 0), 0);
     const pendingCancels = orders.filter((o) => o.status === 'CHO_DUYET_HUY');
     const lowStock = db.materials.filter((m) => m.stock <= m.minThreshold);
 
@@ -52,12 +99,36 @@
         <button type="button" class="btn btn-outline btn-sm" id="adm-reset-demo">↻ Khôi phục dữ liệu mẫu</button>
       </div>
 
+      <section class="card mb-2" data-reveal style="padding:12px 16px">
+        <div class="flex-between flex-wrap gap-2">
+          <div class="flex gap-2 flex-wrap" style="align-items:center">
+            <strong style="font-size:13.5px;color:#173368">Kỳ thống kê:</strong>
+            <select id="adm-period" class="filter-select" style="height:36px">
+              <option value="day" ${statsPeriod === 'day' ? 'selected' : ''}>Theo ngày (Hôm nay)</option>
+              <option value="week" ${statsPeriod === 'week' ? 'selected' : ''}>Theo tuần (7 ngày)</option>
+              <option value="month" ${statsPeriod === 'month' ? 'selected' : ''}>Theo tháng</option>
+              <option value="year" ${statsPeriod === 'year' ? 'selected' : ''}>Theo năm</option>
+              <option value="custom" ${statsPeriod === 'custom' ? 'selected' : ''}>Khoảng thời gian tùy chọn</option>
+            </select>
+            ${statsPeriod === 'custom' ? `
+              <input type="date" id="adm-start-date" class="form-control" style="height:36px;width:155px" value="${escapeHtml(statsStart)}" aria-label="Từ ngày" />
+              <span class="text-muted">→</span>
+              <input type="date" id="adm-end-date" class="form-control" style="height:36px;width:155px" value="${escapeHtml(statsEnd)}" aria-label="Đến ngày" />
+              <button type="button" class="btn btn-primary btn-sm" id="adm-apply-dates">Áp dụng</button>
+            ` : ''}
+          </div>
+          <span class="badge badge-blue">${escapeHtml(range.label)}${range.start || range.end ? ` (${range.start || '...'} → ${range.end || '...'})` : ''}</span>
+        </div>
+        ${periodPayments.length === 0 && periodCompleted.length === 0 ? `<div class="text-muted mt-1" style="font-size:12.5px">Chưa có giao dịch thanh toán hoặc đơn hoàn tất trong khoảng thời gian đã chọn.</div>` : ''}
+      </section>
+
       <div class="kpi-grid" data-reveal>
         <div class="kpi-card" data-go="admin-monitor"><div class="kpi-icon">${kpiIcon('edit')}</div><div><div class="kpi-value">${designing}</div><div class="kpi-label">Đơn đang thiết kế</div></div></div>
         <div class="kpi-card" data-go="admin-monitor"><div class="kpi-icon">${kpiIcon('gear')}</div><div><div class="kpi-value">${producing}</div><div class="kpi-label">Đơn đang sản xuất</div></div></div>
-        <div class="kpi-card" data-go="admin-monitor"><div class="kpi-icon">${kpiIcon('check')}</div><div><div class="kpi-value">${orders.length}</div><div class="kpi-label">Tổng đơn tháng này</div></div></div>
-        <div class="kpi-card" data-go="admin-ops"><div class="kpi-icon">${kpiIcon('coin')}</div><div><div class="kpi-value" style="font-size:23px">${formatCurrency(revenue)}</div><div class="kpi-label">Doanh thu đã thu</div></div></div>
+        <div class="kpi-card" data-go="admin-monitor"><div class="kpi-icon">${kpiIcon('check')}</div><div><div class="kpi-value">${periodCompleted.length}</div><div class="kpi-label">Đơn hoàn tất (${escapeHtml(range.label)})</div></div></div>
+        <div class="kpi-card" data-go="admin-ops"><div class="kpi-icon">${kpiIcon('coin')}</div><div><div class="kpi-value" style="font-size:23px">${formatCurrency(revenue)}</div><div class="kpi-label">Doanh thu đã xác minh</div></div></div>
       </div>
+      ${overdueCount > 0 ? `<div class="card mb-2" style="background:#fef2f2;border:1px solid #fecaca;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px" data-reveal><span style="color:#991b1b;font-weight:600">⚠ Phát hiện ${overdueCount} đơn hàng đang chậm tiến độ so với hạn giao!</span><button type="button" class="btn btn-outline btn-sm" id="adm-view-overdue">Xem ngay →</button></div>` : ''}
 
       <div class="dashboard-split mb-2" data-reveal>
         <section class="card">
@@ -123,6 +194,35 @@
     `;
 
     root.querySelectorAll('[data-go]').forEach((el) => { el.onclick = () => window.DesInk.App.navigate(el.dataset.go); });
+    const periodSel = root.querySelector('#adm-period');
+    if (periodSel) {
+      periodSel.onchange = (e) => {
+        statsPeriod = e.target.value;
+        renderAdminHome(root, user);
+        window.DesInk.App.refreshReveal();
+      };
+    }
+    const applyDatesBtn = root.querySelector('#adm-apply-dates');
+    if (applyDatesBtn) {
+      applyDatesBtn.onclick = () => {
+        const sVal = root.querySelector('#adm-start-date').value;
+        const eVal = root.querySelector('#adm-end-date').value;
+        if (sVal && eVal && sVal > eVal) {
+          return window.DesInk.App.toast('Ngày bắt đầu không được lớn hơn ngày kết thúc.', 'error');
+        }
+        statsStart = sVal;
+        statsEnd = eVal;
+        renderAdminHome(root, user);
+        window.DesInk.App.refreshReveal();
+      };
+    }
+    const viewOverdueBtn = root.querySelector('#adm-view-overdue');
+    if (viewOverdueBtn) {
+      viewOverdueBtn.onclick = () => {
+        monOverdueOnly = true;
+        window.DesInk.App.navigate('admin-monitor');
+      };
+    }
     root.querySelector('#adm-reset-demo').onclick = () => {
       Store.resetDemoData();
       window.DesInk.App.toast('Đã khôi phục toàn bộ dữ liệu mẫu ban đầu!', 'success');
@@ -326,14 +426,15 @@
         <h3 class="card-title mb-2">Bảng giá in ấn theo bậc số lượng</h3>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>Kỹ thuật in</th><th>SL tối thiểu</th><th>SL tối đa</th><th>Đơn giá / áo</th><th>Thao tác</th></tr></thead>
+            <thead><tr><th>Kỹ thuật in</th><th>SL tối thiểu</th><th>SL tối đa</th><th>Đơn giá / áo</th><th>Hiệu lực từ</th><th>Thao tác</th></tr></thead>
             <tbody>
               ${db.pricingRules.map((r) => `
                 <tr>
                   <td><strong>${escapeHtml(r.printType)}</strong></td>
                   <td>${r.minQty}</td>
                   <td>${r.maxQty}</td>
-                  <td><input type="number" class="form-control" style="width:110px;height:34px;padding:0 10px" id="pr-inp-${r.id}" value="${r.unitPrintFee}" /></td>
+                  <td><input type="number" min="1" class="form-control" style="width:110px;height:34px;padding:0 10px" id="pr-inp-${r.id}" value="${r.unitPrintFee}" /></td>
+                  <td class="text-muted" style="font-size:12.5px">${r.effectiveFrom ? formatDateTime(r.effectiveFrom) : 'Mặc định'}</td>
                   <td><button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap" data-save-rule="${r.id}">Lưu giá</button></td>
                 </tr>
               `).join('')}
@@ -348,7 +449,10 @@
         const id = b.dataset.saveRule;
         const val = root.querySelector('#pr-inp-' + id).value;
         const r = Store.updatePricingRule(actor, id, val);
-        if (r.ok) window.DesInk.App.toast('Đã cập nhật bảng giá in!', 'success');
+        if (!r.ok) return window.DesInk.App.toast(r.error, 'error');
+        window.DesInk.App.toast('Đã cập nhật bảng giá in!', 'success');
+        renderAdminPricing(root, actor);
+        window.DesInk.App.refreshReveal();
       };
     });
   }
@@ -458,7 +562,19 @@
 
   function renderAdminMonitor(root, user) {
     const db = Store.getDb();
-    const orders = Store.getVisibleOrders(user);
+    const allOrders = Store.getVisibleOrders(user);
+    const overdueOrders = allOrders.filter((o) => Store.isOrderOverdue(o));
+    const statusMap = (window.DesInk.Constants && window.DesInk.Constants.ORDER_STATUS) || {};
+    const orders = allOrders.filter((o) => {
+      if (monStatus !== 'ALL' && o.status !== monStatus) return false;
+      if (monOverdueOnly && !Store.isOrderOverdue(o)) return false;
+      if (monDate && String(o.createdAt || '').slice(0, 10) !== monDate) return false;
+      if (monSearch) {
+        const q = monSearch.toLowerCase();
+        if (!String(o.code || '').toLowerCase().includes(q) && !String(o.customerName || '').toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
     const materials = db.materials;
     root.innerHTML = `
       <div class="page-header" data-reveal>
@@ -468,29 +584,50 @@
         </div>
       </div>
 
+      ${overdueOrders.length ? `<div class="card mb-2" style="background:#fef2f2;border:1px solid #fecaca;padding:12px 16px;color:#991b1b;font-weight:600" data-reveal>⚠ Cảnh báo: Có ${overdueOrders.length} đơn hàng chậm tiến độ so với hạn giao (${overdueOrders.map((x) => escapeHtml(x.code)).join(', ')}).</div>` : ''}
+
       <section class="card mb-2" data-reveal>
-        <div class="card-header">
-          <h3 class="card-title">Toàn bộ đơn hàng trong xưởng (${orders.length})</h3>
+        <div class="card-header flex-wrap gap-2">
+          <h3 class="card-title">Toàn bộ đơn hàng trong xưởng (${orders.length}/${allOrders.length})</h3>
           <span class="badge badge-blue">Chỉ giám sát</span>
+        </div>
+        <div class="flex gap-2 flex-wrap mb-2" style="align-items:center">
+          <input type="text" id="mon-search" class="form-control" style="height:36px;max-width:240px" placeholder="Tìm mã đơn / tên khách..." value="${escapeHtml(monSearch)}" />
+          <select id="mon-status" class="filter-select" style="height:36px">
+            <option value="ALL">Mọi trạng thái</option>
+            ${Object.entries(statusMap).map(([k, v]) => `<option value="${k}" ${monStatus === k ? 'selected' : ''}>${escapeHtml(v.label || k)}</option>`).join('')}
+          </select>
+          <input type="date" id="mon-date" class="form-control" style="height:36px;max-width:165px" value="${escapeHtml(monDate)}" title="Lọc theo ngày đặt" />
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
+            <input type="checkbox" id="mon-overdue" ${monOverdueOnly ? 'checked' : ''} /> Chỉ đơn chậm tiến độ
+          </label>
+          ${(monSearch || monStatus !== 'ALL' || monDate || monOverdueOnly) ? `<button type="button" class="btn btn-ghost btn-sm" id="mon-clear">Xóa lọc</button>` : ''}
         </div>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>SL</th><th>Tiến độ</th><th>Trạng thái</th><th>Giá trị</th></tr></thead>
+            <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>SL</th><th>Tiến độ</th><th>Trạng thái</th><th>Giá trị</th><th>Đã cọc</th><th>Còn lại</th></tr></thead>
             <tbody>
-              ${orders.map((o) => `
-                <tr>
-                  <td><strong>${escapeHtml(o.code)}</strong></td>
-                  <td>${escapeHtml(o.customerName)}</td>
-                  <td>${escapeHtml(o.productName)}</td>
-                  <td>${o.totalQty}</td>
-                  <td style="min-width:120px">
-                    <div class="flex-between" style="font-size:12px"><span>${o.progress}%</span></div>
-                    <div class="progress-track"><div class="progress-fill ${o.status === 'HOAN_TAT' ? 'green' : (o.thieuVatTu ? 'red' : '')}" style="width:${o.progress}%"></div></div>
-                  </td>
-                  <td>${statusBadge(o.status)} ${o.thieuVatTu ? `<span class="badge badge-red">Thiếu VT</span>` : ''}</td>
-                  <td class="text-primary fw-700">${o.totalAmount ? formatCurrency(o.totalAmount) : 'Chờ báo giá'}</td>
-                </tr>
-              `).join('')}
+              ${orders.length ? orders.map((o) => {
+                const overdue = Store.isOrderOverdue(o);
+                const paidDeposit = o.depositPaid ? (o.depositAmount || 0) : 0;
+                const remain = o.remainingPaid ? 0 : Math.max(0, (o.totalAmount || 0) - paidDeposit);
+                return `
+                  <tr>
+                    <td><strong>${escapeHtml(o.code)}</strong><div class="text-muted" style="font-size:11.5px">${o.dueDate ? 'Hạn: ' + escapeHtml(o.dueDate) : ''}</div></td>
+                    <td>${escapeHtml(o.customerName)}</td>
+                    <td>${escapeHtml(o.productName)}</td>
+                    <td>${o.totalQty}</td>
+                    <td style="min-width:110px">
+                      <div class="flex-between" style="font-size:12px"><span>${o.progress}%</span></div>
+                      <div class="progress-track"><div class="progress-fill ${o.status === 'HOAN_TAT' ? 'green' : (o.thieuVatTu || overdue ? 'red' : '')}" style="width:${o.progress}%"></div></div>
+                    </td>
+                    <td>${statusBadge(o.status)} ${o.thieuVatTu ? `<span class="badge badge-red">Thiếu VT</span>` : ''} ${overdue ? `<span class="badge badge-red">⚠ Chậm tiến độ</span>` : ''}</td>
+                    <td class="text-primary fw-700">${o.totalAmount ? formatCurrency(o.totalAmount) : 'Chờ báo giá'}</td>
+                    <td class="text-success">${o.depositPaid ? formatCurrency(paidDeposit) : 'Chưa cọc'}</td>
+                    <td>${o.totalAmount ? (o.remainingPaid ? `<span class="badge badge-green">Đã đủ</span>` : formatCurrency(remain)) : '--'}</td>
+                  </tr>
+                `;
+              }).join('') : `<tr><td colspan="9" style="text-align:center;color:#64748b">Không tìm thấy đơn hàng phù hợp bộ lọc.</td></tr>`}
             </tbody>
           </table>
         </div>
@@ -520,6 +657,14 @@
         </div>
       </section>
     `;
+
+    root.querySelector('#mon-search').oninput = (e) => { monSearch = e.target.value; };
+    root.querySelector('#mon-search').onkeydown = (e) => { if (e.key === 'Enter') { renderAdminMonitor(root, user); window.DesInk.App.refreshReveal(); } };
+    root.querySelector('#mon-status').onchange = (e) => { monStatus = e.target.value; renderAdminMonitor(root, user); window.DesInk.App.refreshReveal(); };
+    root.querySelector('#mon-date').onchange = (e) => { monDate = e.target.value; renderAdminMonitor(root, user); window.DesInk.App.refreshReveal(); };
+    root.querySelector('#mon-overdue').onchange = (e) => { monOverdueOnly = e.target.checked; renderAdminMonitor(root, user); window.DesInk.App.refreshReveal(); };
+    const clr = root.querySelector('#mon-clear');
+    if (clr) clr.onclick = () => { monSearch = ''; monStatus = 'ALL'; monDate = ''; monOverdueOnly = false; renderAdminMonitor(root, user); window.DesInk.App.refreshReveal(); };
   }
 
   window.DesInk.AdminViews = {
