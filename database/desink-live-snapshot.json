@@ -1,5 +1,5 @@
 {
-  "version": 183,
+  "version": 187,
   "db": {
     "users": [
       {
@@ -744,6 +744,75 @@
       }
     ],
     "orders": [
+      {
+        "id": "DH0135",
+        "code": "#DH0135",
+        "isDemoData": true,
+        "customerId": "EXT-DH0135",
+        "customerName": "yyyyyyyyyyyyy",
+        "customerPhone": "0123456789",
+        "productId": "TS01",
+        "productName": "Áo đồng phục polo \"FORGET\"",
+        "productCategory": "Áo polo",
+        "fabric": "Cotton 100%",
+        "color": "Xanh nhạt phối xanh navy",
+        "printType": "In nhiệt",
+        "printPosition": "Mặt trước",
+        "sizes": {
+          "S": 0,
+          "M": 20,
+          "L": 0,
+          "XL": 0,
+          "2XL": 0
+        },
+        "totalQty": 20,
+        "unitPrice": 199000,
+        "printFeePerUnit": 25000,
+        "designFee": 100000,
+        "shippingFee": 25000,
+        "shippingMethod": "Giao hàng tiêu chuẩn",
+        "paymentMethod": "Chuyển khoản ngân hàng",
+        "discountAmount": 0,
+        "voucherCode": "",
+        "depositPercent": 30,
+        "depositAmount": 1381500,
+        "depositPaid": false,
+        "remainingPaid": false,
+        "totalAmount": 4605000,
+        "dueDate": "2026-12-31",
+        "address": "TP.HCM",
+        "note": "bbbbbbbbbbbbbbbbbb",
+        "referenceImages": [
+          "assets/images/polo-forget.png"
+        ],
+        "status": "CHO_THANH_TOAN_COC",
+        "progress": 0,
+        "qcStatus": "PENDING",
+        "trackingCode": "",
+        "carrier": "",
+        "materialReserved": false,
+        "thieuVatTu": false,
+        "assignedDesignerId": "NV01",
+        "assignedDesignerName": "Trần Thị B",
+        "versions": [],
+        "history": [
+          {
+            "status": "CHO_XAC_NHAN",
+            "label": "Khởi tạo bởi Lê Minh Tuấn (Nhân viên Sales)",
+            "time": "2026-12-21T14:19:49.886Z",
+            "note": "SL: 20 · Áo đồng phục polo \"FORGET\""
+          },
+          {
+            "status": "CHO_THANH_TOAN_COC",
+            "label": "Sales đã lập báo giá & hóa đơn cọc",
+            "time": "2026-12-21T14:19:54.602Z",
+            "note": "Tổng ước tính 4.605.000đ. Cọc 30%: 1.381.500đ."
+          }
+        ],
+        "cancelRequest": null,
+        "reviewed": false,
+        "createdAt": "2026-12-21T14:19:49.886Z"
+      },
       {
         "id": "DH0134",
         "code": "#DH0134",
@@ -2404,6 +2473,17 @@
     ],
     "notifications": [
       {
+        "id": "NTHNSUYK",
+        "role": "CUSTOMER",
+        "userId": "EXT-DH0135",
+        "category": "order",
+        "title": "Có báo giá mới cho đơn #DH0135",
+        "body": "Vui lòng thanh toán cọc 1.381.500đ để bắt đầu thiết kế.",
+        "time": "2026-12-21T14:19:54.602Z",
+        "read": false,
+        "isDemoData": false
+      },
+      {
         "id": "NTUVIQZ2",
         "role": "CUSTOMER",
         "userId": "KHBREXO3",
@@ -3319,6 +3399,24 @@
     ],
     "auditLogs": [
       {
+        "id": "AUDPG2QAR",
+        "actor": "Lê Minh Tuấn",
+        "action": "Lập báo giá & cọc",
+        "target": "#DH0135",
+        "detail": "Tổng 4.605.000đ, cọc 30% (1.381.500đ).",
+        "time": "2026-12-21T14:19:54.602Z",
+        "isDemoData": false
+      },
+      {
+        "id": "AUDGP0KLV",
+        "actor": "Lê Minh Tuấn",
+        "action": "Tạo công việc/đơn mới",
+        "target": "#DH0135",
+        "detail": "yyyyyyyyyyyyy · 20 × Áo đồng phục polo \"FORGET\"",
+        "time": "2026-12-21T14:19:49.886Z",
+        "isDemoData": true
+      },
+      {
         "id": "AUDCLVG20",
         "actor": "Phạm Hoàng Nam",
         "action": "Cập nhật công đoạn SX",
@@ -4042,7 +4140,7 @@
     "contactMessages": [],
     "pendingOtp": null
   },
-  "updatedAt": "2026-12-21T07:31:47.194Z",
-  "eventLabel": "Cập nhật dữ liệu",
-  "clientId": "tab_7tl7ju42hy1h"
+  "updatedAt": "2026-12-21T16:00:14.785Z",
+  "eventLabel": "Sales đã báo giá & cọc #DH0135",
+  "clientId": "tab_8tiyw4x4qz3g"
 }

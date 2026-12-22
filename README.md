@@ -31,7 +31,7 @@ desink-uniform-app/
 │   ├── api-state.mts               # Serverless Function lưu/đọc JSON trên Netlify Blobs (strong consistency)
 │   └── api-version.mts             # Serverless Function kiểm tra phiên bản phục vụ polling realtime
 ├── database/
-│   ├── desink-live-snapshot.json   # Bản sao JSON đầy đủ lấy từ database đang chạy (version 183)
+│   ├── desink-live-snapshot.json   # Bản sao JSON đầy đủ lấy từ database đang chạy (version 187)
 │   └── desink-schema.sql           # Schema SQL chuẩn hóa (17 bảng) kèm INSERT dữ liệu thật
 ├── server.py                       # Backend Python chạy cục bộ (SSE realtime + lưu server-db.json)
 ├── server-db.json                  # Dữ liệu JSON dùng trực tiếp khi chạy server.py
@@ -44,7 +44,7 @@ desink-uniform-app/
 
 Hệ thống chạy trên production sử dụng **Netlify Blobs** (lưu toàn bộ state dưới dạng JSON với strong consistency). Để tiện nộp bài, kiểm tra hoặc chuyển sang hệ quản trị CSDL quan hệ, thư mục `database/` đã kèm sẵn 2 định dạng:
 
-1. **`database/desink-live-snapshot.json`**: Bản sao dữ liệu sống mới nhất (`version = 183`) tải trực tiếp từ `/api/state`.
+1. **`database/desink-live-snapshot.json`**: Bản sao dữ liệu sống mới nhất (`version = 187`) tải trực tiếp từ `/api/state`.
 2. **`database/desink-schema.sql`**: Lược đồ quan hệ chuẩn ANSI SQL gồm **17 bảng** kèm đầy đủ câu lệnh `INSERT INTO` (đã loại bỏ hoàn toàn các phần đã xóa như Voucher và Đánh giá sản phẩm):
    - `users`, `user_addresses`
    - `materials`, `products`, `pricing_rules`

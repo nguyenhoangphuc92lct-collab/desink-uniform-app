@@ -114,7 +114,7 @@
         ` : accountTab === 'password' ? `
           <form id="form-chg-pw" style="max-width:480px">
             <div class="auth-field"><label>Mật khẩu hiện tại</label><input id="cp-old" type="password" class="form-control" required /></div>
-            <div class="auth-field"><label>Mật khẩu mới</label><input id="cp-new" type="password" class="form-control" placeholder=">= 8 ký tự gồm chữ, số, ký tự đặc biệt" required /></div>
+            <div class="auth-field"><label>Mật khẩu mới</label><input id="cp-new" type="password" class="form-control" placeholder="Ít nhất 8 ký tự" required /></div>
             <div class="auth-field"><label>Xác nhận mật khẩu mới</label><input id="cp-new2" type="password" class="form-control" required /></div>
             <button type="submit" class="btn btn-primary">Đổi mật khẩu</button>
           </form>

@@ -488,61 +488,6 @@
         { id: 'PR10', printType: 'In decal phản quang', minQty: 1, maxQty: 9999, unitPrintFee: 45000 }
       ],
 
-      vouchers: [
-        {
-          id: 'VC1',
-          code: 'DESINK10',
-          type: 'PERCENT',
-          value: 10,
-          maxDiscount: 200000,
-          minOrder: 500000,
-          startDate: '2026-01-01',
-          endDate: '2027-12-31',
-          maxUses: 100,
-          usedCount: 12,
-          status: 'ACTIVE'
-        },
-        {
-          id: 'VC2',
-          code: 'GIAM50K',
-          type: 'FIXED',
-          value: 50000,
-          maxDiscount: 50000,
-          minOrder: 300000,
-          startDate: '2026-01-01',
-          endDate: '2027-12-31',
-          maxUses: 50,
-          usedCount: 8,
-          status: 'ACTIVE'
-        },
-        {
-          id: 'VC3',
-          code: 'FREESHIP',
-          type: 'FIXED',
-          value: 25000,
-          maxDiscount: 25000,
-          minOrder: 200000,
-          startDate: '2026-01-01',
-          endDate: '2027-12-31',
-          maxUses: 200,
-          usedCount: 34,
-          status: 'ACTIVE'
-        },
-        {
-          id: 'VC4',
-          code: 'OLD2025',
-          type: 'PERCENT',
-          value: 15,
-          maxDiscount: 150000,
-          minOrder: 400000,
-          startDate: '2025-01-01',
-          endDate: '2025-12-31',
-          maxUses: 50,
-          usedCount: 50,
-          status: 'ACTIVE' // Sẽ được cronjob tự động quét sang EXPIRED
-        }
-      ],
-
       orders: [
         {
           id: 'DH0123',
@@ -1007,8 +952,6 @@
         }
       ],
 
-      reviews: [],
-
       notifications: [
         { id: 'NT1', role: 'CUSTOMER', userId: 'KH01', category: 'order', title: 'Đơn hàng #DH0123 đang sản xuất', body: 'Xưởng đã xuất kho vật tư và đạt 70% tiến độ in ấn.', time: '2026-09-27T08:30:00Z', read: false },
         { id: 'NT2', role: 'CUSTOMER', userId: 'KH01', category: 'order', title: 'Mẫu thiết kế #DH0124 đã sẵn sàng', body: 'Nhân viên thiết kế Trần Thị B đã gửi Phiên bản 2. Vui lòng xem và xác nhận duyệt.', time: '2026-09-26T16:40:00Z', read: false },
@@ -1064,9 +1007,8 @@
     (data.incidents || []).forEach((i) => {
       if (typeof i.isDemoData !== 'boolean') i.isDemoData = DEMO_INCIDENT_IDS.has(i.id);
     });
-    (data.reviews || []).forEach((r) => {
-      if (typeof r.isDemoData !== 'boolean') r.isDemoData = DEMO_REVIEW_IDS.has(r.id);
-    });
+    delete data.vouchers;
+    delete data.reviews;
     (data.notifications || []).forEach((n) => {
       if (typeof n.isDemoData !== 'boolean') n.isDemoData = DEMO_NOTIF_IDS.has(n.id);
     });
@@ -1539,23 +1481,6 @@
     return unlockedCodes;
   }
 
-  // --- Tiến trình quét hết hạn Voucher tự động (Phân hệ 8.2) ---
-  function runVoucherExpirySweep() {
-    const today = new Date().toISOString().slice(0, 10);
-    let count = 0;
-    db.vouchers.forEach((v) => {
-      if (v.status === 'ACTIVE' && (today > v.endDate || v.usedCount >= v.maxUses)) {
-        v.status = 'EXPIRED';
-        count++;
-      }
-    });
-    if (count > 0) {
-      logAudit('Cronjob Worker', 'Tự động hết hạn Voucher', `${count} mã`, `[CRONJOB] Auto-Expired ${count} Vouchers`);
-      saveDb();
-    }
-    return count;
-  }
-
   // --- Auth & OTP Actions (Phân hệ 1) ---
   function login(identifier, password) {
     reloadFromStorage();
@@ -1812,7 +1737,7 @@
     const u = db.users.find((x) => x.id === userId);
     if (!u) return { ok: false, error: 'Không tìm thấy tài khoản.' };
     if (u.passwordHash !== hashPw(oldPw)) return { ok: false, error: 'Mật khẩu hiện tại không đúng.' };
-    if (!validatePassword(newPw)) return { ok: false, error: 'Mật khẩu mới tối thiểu 8 ký tự gồm chữ, số và ký tự đặc biệt.' };
+    if (!validatePassword(newPw)) return { ok: false, error: 'Mật khẩu mới phải có ít nhất 8 ký tự.' };
     if (newPw !== confirmPw) return { ok: false, error: 'Mật khẩu xác nhận không khớp.' };
     u.passwordHash = hashPw(newPw);
     saveDb();
@@ -1873,8 +1798,6 @@
       shippingFee: 25000,
       shippingMethod: 'Giao hàng tiêu chuẩn',
       paymentMethod: 'Chuyển khoản ngân hàng',
-      discountAmount: 0,
-      voucherCode: '',
       depositPercent: 30,
       depositAmount: 0,
       depositPaid: false,
@@ -1899,11 +1822,10 @@
           status: 'CHO_XAC_NHAN',
           label: 'Đã gửi yêu cầu thiết kế mới',
           time: nowISO(),
-          note: `SL: ${totalQty} áo (${sizesText(sizes)}) · ${form.printType} · ${form.printPosition}.`
+          note: `SL: ${totalQty} áo (${sizesText(sizes)}) · ${printType} · ${printPosition}.`
         }
       ],
       cancelRequest: null,
-      reviewed: false,
       createdAt: nowISO()
     };
 
@@ -2236,7 +2158,7 @@
     const res = checkAndReserveMaterialsForOrder(o, actor.name, true);
     if (!res.ok) return res;
     o.status = 'DANG_SAN_XUAT';
-    o.progress = o.progress > 0 && o.progress < 100 ? o.progress : 20;
+    o.progress = o.progress > 0 && o.progress < 100 ? o.progress : 0;
     o.history.push({
       status: 'DANG_SAN_XUAT',
       label: 'Bắt đầu sản xuất & xuất kho vật tư',
@@ -2499,33 +2421,6 @@
     return { ok: true, order: o };
   }
 
-  function submitReview(orderId, actor, payload) {
-    const o = db.orders.find((x) => x.id === orderId);
-    if (!o) return { ok: false, error: 'Không tìm thấy đơn hàng.' };
-    if (o.status !== 'HOAN_TAT') return { ok: false, error: 'Chỉ được đánh giá đơn hàng đã hoàn tất.' };
-    const qStars = Math.min(5, Math.max(1, parseInt(payload.qualityStars, 10) || 5));
-    const sStars = Math.min(5, Math.max(1, parseInt(payload.serviceStars, 10) || 5));
-    const rev = {
-      id: uid('REV'),
-      orderId: o.id,
-      orderCode: o.code,
-      productName: o.productName,
-      customerName: actor.name,
-      qualityStars: qStars,
-      serviceStars: sStars,
-      comment: String(payload.comment || '').trim() || 'Sản phẩm chất lượng tốt!',
-      sentiment: (qStars + sStars) / 2 >= 3.5 ? 'Tích cực' : 'Tiêu cực',
-      verifiedPurchase: true,
-      isDemoData: !!o.isDemoData,
-      createdAt: nowISO()
-    };
-    db.reviews.unshift(rev);
-    o.reviewed = true;
-    logAudit(actor.name, 'Gửi đánh giá đơn hàng', o.code, `Chất lượng ${qStars}★ · Dịch vụ ${sStars}★`);
-    saveDb();
-    return { ok: true, review: rev };
-  }
-
   // --- Inventory ---
   function importMaterial(materialId, actor, qty, supplier, note) {
     const mat = db.materials.find((m) => m.id === materialId);
@@ -2551,7 +2446,7 @@
     return { ok: true, material: mat, unlocked };
   }
 
-  // --- Admin: Staff, Products, Vouchers, Pricing, Incidents ---
+  // --- Admin: Staff, Products, Pricing, Incidents ---
   function saveStaff(actor, form, existingId) {
     const name = String(form.name || '').trim();
     const email = normalizeEmail(form.email);
@@ -2680,34 +2575,6 @@
     }
   }
 
-  function addVoucher(actor, form) {
-    const code = String(form.code || '').trim().toUpperCase().replace(/\s+/g, '');
-    const value = Number(form.value) || 0;
-    if (!code) return { ok: false, error: 'Vui lòng nhập mã Voucher.' };
-    if (db.vouchers.some((v) => v.code === code)) return { ok: false, error: `Mã Voucher "${code}" đã tồn tại.` };
-    if (form.type === 'PERCENT' && (value <= 0 || value > 100)) return { ok: false, error: 'Giá trị giảm % phải từ 1 đến 100.' };
-    if (form.type === 'FIXED' && value <= 0) return { ok: false, error: 'Số tiền giảm phải lớn hơn 0.' };
-    if (!form.startDate || !form.endDate || form.startDate >= form.endDate) return { ok: false, error: 'Ngày bắt đầu phải trước ngày kết thúc.' };
-
-    const v = {
-      id: uid('VC'),
-      code,
-      type: form.type || 'PERCENT',
-      value,
-      maxDiscount: form.type === 'PERCENT' ? Math.max(0, Number(form.maxDiscount) || 200000) : value,
-      minOrder: Math.max(0, Number(form.minOrder) || 0),
-      startDate: form.startDate,
-      endDate: form.endDate,
-      maxUses: Math.max(1, parseInt(form.maxUses, 10) || 50),
-      usedCount: 0,
-      status: 'ACTIVE'
-    };
-    db.vouchers.unshift(v);
-    logAudit(actor.name, 'Phát hành Voucher', v.code, `${v.type === 'PERCENT' ? v.value + '%' : formatCurrency(v.value)} · Tối đa ${v.maxUses} lượt.`);
-    saveDb();
-    return { ok: true, voucher: v };
-  }
-
   function updatePricingRule(actor, ruleId, newFee) {
     const r = db.pricingRules.find((x) => x.id === ruleId);
     if (!r) return { ok: false, error: 'Không tìm thấy quy tắc giá.' };
@@ -2726,15 +2593,6 @@
     logAudit(actor.name, 'Duyệt xử lý sự cố', inc.orderCode, inc.resolution);
     saveDb();
     return { ok: true, incident: inc };
-  }
-
-  function setReviewSentiment(actor, revId, sentiment) {
-    const rev = db.reviews.find((x) => x.id === revId);
-    if (!rev) return { ok: false, error: 'Không tìm thấy đánh giá.' };
-    rev.sentiment = sentiment;
-    logAudit(actor.name, 'Phân loại đánh giá', rev.orderCode, `Đánh dấu: ${sentiment}`);
-    saveDb();
-    return { ok: true, review: rev };
   }
 
   function addContactMessage(user, subject, message) {
@@ -2777,12 +2635,6 @@
     if (!user) return [];
     if (user.isDemo) return db.incidents;
     return db.incidents.filter((i) => !i.isDemoData);
-  }
-
-  function getVisibleReviews(user) {
-    if (!user) return [];
-    if (user.isDemo) return db.reviews;
-    return db.reviews.filter((r) => !r.isDemoData);
   }
 
   function getVisibleRestockRequests(user) {
@@ -2884,7 +2736,6 @@
     getVisibleOrders,
     getVisiblePayments,
     getVisibleIncidents,
-    getVisibleReviews,
     getVisibleRestockRequests,
     getVisibleInventoryLogs,
     getVisibleAuditLogs,
@@ -2903,20 +2754,16 @@
     requestCancelOrder,
     salesProposeRefund,
     adminDecideCancel,
-    submitReview,
     importMaterial,
     saveStaff,
     toggleStaffLock,
     saveProduct,
     deleteOrDiscontinueProduct,
-    addVoucher,
     updatePricingRule,
     resolveIncident,
-    setReviewSentiment,
     addContactMessage,
     getUserNotifications,
     markNotificationsRead,
-    runVoucherExpirySweep,
     findMaterialForOrder
   };
 })();
