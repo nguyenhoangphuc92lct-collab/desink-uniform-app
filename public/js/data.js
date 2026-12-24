@@ -97,7 +97,7 @@
 
   const SIZES = ['S', 'M', 'L', 'XL', '2XL'];
   const PRINT_TYPES = ['In nhiệt', 'In lụa', 'In kỹ thuật số (DTG)', 'In decal phản quang'];
-  const PRINT_POSITIONS = ['Mặt trước', 'Mặt sau', 'Cả hai mặt', 'Tay trái & Ngực trái', 'Đầy đủ 4 vị trí'];
+  const PRINT_POSITIONS = ['Mặt trước', 'Mặt sau', 'Cả hai mặt', 'Tay trái và Ngực trái', 'Đầy đủ 4 vị trí'];
 
   function uid(prefix) {
     return prefix + Math.random().toString(36).slice(2, 8).toUpperCase();
@@ -332,7 +332,7 @@
         {
           id: 'TS06',
           sku: '#TS06',
-          name: 'Áo thun vải cotton đen (Phôi)',
+          name: 'Áo thun vải cotton đen',
           category: 'Áo thun',
           fabric: 'Cotton 100%',
           color: 'Đen',
@@ -342,7 +342,7 @@
           featured: false,
           materialId: 'VT02',
           image: 'assets/images/blank-tee-black.png',
-          description: 'Phôi áo thun cotton 2 chiều dày dặn 250gsm, tối ưu cho in DTG, in lụa và in chuyển nhiệt.'
+          description: 'Sản phẩm áo thun cotton 2 chiều dày dặn 250gsm, tối ưu cho in DTG, in lụa và in chuyển nhiệt.'
         },
         {
           id: 'TS07',
@@ -372,7 +372,7 @@
           featured: false,
           materialId: 'VT03',
           image: 'assets/images/hero-banner.png',
-          description: 'Phôi áo tiết kiệm chi phí cho đơn số lượng lớn, chạy sự kiện hoặc hội trại.'
+          description: 'Sản phẩm tiết kiệm chi phí cho đơn số lượng lớn, chạy sự kiện hoặc hội trại.'
         },
         {
           id: 'TS09',
@@ -407,9 +407,9 @@
       ],
 
       materials: [
-        { id: 'VT01', code: '#VT01', name: 'Áo polo vải cotton', type: 'Phôi áo', unit: 'Áo', stock: 120, minThreshold: 200 },
-        { id: 'VT02', code: '#VT02', name: 'Áo thun vải cotton đen', type: 'Phôi áo', unit: 'Áo', stock: 450, minThreshold: 100 },
-        { id: 'VT03', code: '#VT03', name: 'Áo thun phôi PE trắng', type: 'Phôi áo', unit: 'Áo', stock: 320, minThreshold: 80 },
+        { id: 'VT01', code: '#VT01', name: 'Áo polo vải cotton', type: 'Sản phẩm', unit: 'Áo', stock: 120, minThreshold: 200 },
+        { id: 'VT02', code: '#VT02', name: 'Áo thun vải cotton đen', type: 'Sản phẩm', unit: 'Áo', stock: 450, minThreshold: 100 },
+        { id: 'VT03', code: '#VT03', name: 'Áo thun PE trắng', type: 'Sản phẩm', unit: 'Áo', stock: 320, minThreshold: 80 },
         { id: 'VT04', code: '#VT04', name: 'Mực in nhiệt CMYK', type: 'Mực in', unit: 'Lít', stock: 18, minThreshold: 10 },
         { id: 'VT05', code: '#VT05', name: 'Decal ép nhiệt PU', type: 'Decal', unit: 'Cuộn', stock: 6, minThreshold: 8 },
         { id: 'VT06', code: '#VT06', name: 'Túi zip đóng gói DesInk', type: 'Đóng gói', unit: 'Cái', stock: 800, minThreshold: 150 }
@@ -437,8 +437,8 @@
       ],
 
       inventoryLogs: [
-        { id: 'LOG1', materialId: 'VT02', materialName: 'Áo thun vải cotton đen', type: 'Xuất kho', qty: 5, supplier: 'Đơn #DH0123', staffName: 'Phạm Hoàng Nam', note: 'Xuất phôi cho sản xuất #DH0123', createdAt: '2026-09-27T08:30:00Z' },
-        { id: 'LOG2', materialId: 'VT01', materialName: 'Áo polo vải cotton', type: 'Nhập kho', qty: 150, supplier: 'Dệt May Hòa Thọ', staffName: 'Phạm Hoàng Nam', note: 'Nhập bổ sung đầu tháng', createdAt: '2026-09-18T14:20:00Z' }
+        { id: 'LOG1', materialId: 'VT02', materialName: 'Áo thun vải cotton đen', type: 'Xuất kho', qty: 5, supplier: 'Đơn #DH0123', staffName: 'Lê Minh Tuấn', note: 'Xuất vật liệu cho sản xuất #DH0123', createdAt: '2026-09-27T08:30:00Z' },
+        { id: 'LOG2', materialId: 'VT01', materialName: 'Áo polo vải cotton', type: 'Nhập kho', qty: 150, supplier: 'Dệt May Hòa Thọ', staffName: 'Lê Minh Tuấn', note: 'Nhập bổ sung đầu tháng', createdAt: '2026-09-18T14:20:00Z' }
       ],
 
       pricingRules: [
@@ -495,13 +495,13 @@
           materialReserved: true,
           thieuVatTu: false,
           assignedDesignerId: 'NV01',
-          assignedDesignerName: 'Trần Thị B',
+          assignedDesignerName: 'Lê Minh Tuấn',
           versions: [
             {
               version: 1,
               label: 'Phiên bản 1',
               createdAt: '2026-09-23T10:00:00Z',
-              author: 'Trần Thị B',
+              author: 'Lê Minh Tuấn',
               note: 'Bản vẽ nháp mặt trước kích thước A3.',
               vectorFile: 'DH0123-v1.ai',
               angles: { front: 'assets/images/mockup-hanoi.png', back: 'assets/images/blank-tee-black.png', right: 'assets/images/blank-tee-black.png', left: 'assets/images/blank-tee-black.png' },
@@ -512,7 +512,7 @@
               version: 2,
               label: 'Phiên bản 2',
               createdAt: '2026-09-24T12:00:00Z',
-              author: 'Trần Thị B',
+              author: 'Lê Minh Tuấn',
               note: 'Đã chỉnh theo phản hồi, chuẩn CMYK 300 DPI.',
               vectorFile: 'DH0123-final-v2.ai',
               angles: { front: 'assets/images/mockup-hanoi.png', back: 'assets/images/blank-tee-black.png', right: 'assets/images/blank-tee-black.png', left: 'assets/images/blank-tee-black.png' },
@@ -521,11 +521,11 @@
             }
           ],
           history: [
-            { status: 'CHO_XAC_NHAN', label: 'Yêu cầu thiết kế đã được xác nhận', time: '2026-09-20T09:00:00Z', note: 'Sales đã tiếp nhận và báo giá cọc 30%.' },
+            { status: 'CHO_XAC_NHAN', label: 'Yêu cầu thiết kế đã được xác nhận', time: '2026-09-20T09:00:00Z', note: 'Nhân viên đã tiếp nhận và báo giá cọc 30%.' },
             { status: 'CHO_THANH_TOAN_COC', label: 'Đã thanh toán tiền cọc', time: '2026-09-20T12:00:00Z', note: 'Nhận 300.000đ qua chuyển khoản QR.' },
             { status: 'DA_DUYET_MAU', label: 'Đã duyệt mẫu thiết kế (v2)', time: '2026-09-24T12:00:00Z', note: 'Khách hàng xác nhận khóa file in Is_Final.' },
-            { status: 'CHO_SAN_XUAT', label: 'Đặt hàng & Thanh toán đủ', time: '2026-09-26T12:00:00Z', note: 'Cảm ơn bạn đã đặt hàng tại DesInk!' },
-            { status: 'DANG_SAN_XUAT', label: 'Đang sản xuất in ấn (70%)', time: '2026-09-27T08:30:00Z', note: 'Đã xuất 5 áo phôi & 0.08L mực in.' }
+            { status: 'CHO_SAN_XUAT', label: 'Đặt hàng và Thanh toán đủ', time: '2026-09-26T12:00:00Z', note: 'Cảm ơn bạn đã đặt hàng tại DesInk!' },
+            { status: 'DANG_SAN_XUAT', label: 'Đang sản xuất in ấn (70%)', time: '2026-09-27T08:30:00Z', note: 'Đã xuất 5 sản phẩm và 0.08L mực in.' }
           ],
           cancelRequest: null,
           reviewed: false,
@@ -571,13 +571,13 @@
           materialReserved: false,
           thieuVatTu: false,
           assignedDesignerId: 'NV01',
-          assignedDesignerName: 'Trần Thị B',
+          assignedDesignerName: 'Lê Minh Tuấn',
           versions: [
             {
               version: 1,
               label: 'Phiên bản 1',
               createdAt: '2026-09-25T10:15:00Z',
-              author: 'Trần Thị B',
+              author: 'Lê Minh Tuấn',
               note: 'Bản vẽ bố cục chữ FORGET ở ngực.',
               vectorFile: 'DH0124-v1.ai',
               angles: { front: 'assets/images/polo-forget.png', back: 'assets/images/polo-green.png', right: 'assets/images/polo-forget.png', left: 'assets/images/polo-forget.png' },
@@ -588,7 +588,7 @@
               version: 2,
               label: 'Phiên bản 2',
               createdAt: '2026-09-26T16:40:00Z',
-              author: 'Trần Thị B',
+              author: 'Lê Minh Tuấn',
               note: 'Đã chỉnh viền cổ navy đậm hơn theo yêu cầu.',
               vectorFile: 'DH0124-v2.ai',
               angles: { front: 'assets/images/polo-forget.png', back: 'assets/images/polo-burgundy.png', right: 'assets/images/polo-forget.png', left: 'assets/images/polo-forget.png' },
@@ -598,8 +598,8 @@
           ],
           history: [
             { status: 'CHO_XAC_NHAN', label: 'Khách gửi yêu cầu thiết kế', time: '2026-09-24T09:00:00Z', note: 'SL: 20 áo polo.' },
-            { status: 'CHO_THANH_TOAN_COC', label: 'Đã lập báo giá & đặt cọc', time: '2026-09-24T14:00:00Z', note: 'Đã thanh toán cọc 1.366.500đ.' },
-            { status: 'CHO_DUYET_MAU', label: 'Designer đã gửi mẫu v2', time: '2026-09-26T16:40:00Z', note: 'Chờ khách hàng xem và xác nhận duyệt.' }
+            { status: 'CHO_THANH_TOAN_COC', label: 'Đã lập báo giá và đặt cọc', time: '2026-09-24T14:00:00Z', note: 'Đã thanh toán cọc 1.366.500đ.' },
+            { status: 'CHO_DUYET_MAU', label: 'Nhân viên đã gửi mẫu v2', time: '2026-09-26T16:40:00Z', note: 'Chờ khách hàng xem và xác nhận duyệt.' }
           ],
           cancelRequest: null,
           reviewed: false,
@@ -645,10 +645,10 @@
           materialReserved: false,
           thieuVatTu: false,
           assignedDesignerId: 'NV01',
-          assignedDesignerName: 'Trần Thị B',
+          assignedDesignerName: 'Lê Minh Tuấn',
           versions: [],
           history: [
-            { status: 'CHO_XAC_NHAN', label: 'Yêu cầu thiết kế mới gửi lên', time: '2026-09-27T07:45:00Z', note: 'Chờ Sales lập báo giá và hóa đơn cọc.' }
+            { status: 'CHO_XAC_NHAN', label: 'Yêu cầu thiết kế mới gửi lên', time: '2026-09-27T07:45:00Z', note: 'Chờ Nhân viên lập báo giá và hóa đơn cọc.' }
           ],
           cancelRequest: null,
           reviewed: false,
@@ -694,11 +694,11 @@
           materialReserved: false,
           thieuVatTu: false,
           assignedDesignerId: 'NV01',
-          assignedDesignerName: 'Trần Thị B',
+          assignedDesignerName: 'Lê Minh Tuấn',
           versions: [],
           history: [
             { status: 'CHO_XAC_NHAN', label: 'Khách gửi yêu cầu thiết kế', time: '2026-09-26T09:00:00Z', note: '' },
-            { status: 'CHO_THANH_TOAN_COC', label: 'Sales đã gửi báo giá & hóa đơn cọc 30%', time: '2026-09-26T15:30:00Z', note: 'Chờ khách thanh toán cọc 2.182.500đ để bắt đầu vẽ mẫu.' }
+            { status: 'CHO_THANH_TOAN_COC', label: 'Nhân viên đã gửi báo giá và hóa đơn cọc 30%', time: '2026-09-26T15:30:00Z', note: 'Chờ khách thanh toán cọc 2.182.500đ để bắt đầu vẽ mẫu.' }
           ],
           cancelRequest: null,
           reviewed: false,
@@ -744,13 +744,13 @@
           materialReserved: true,
           thieuVatTu: false,
           assignedDesignerId: 'NV01',
-          assignedDesignerName: 'Trần Thị B',
+          assignedDesignerName: 'Lê Minh Tuấn',
           versions: [
             {
               version: 1,
               label: 'Phiên bản 1',
               createdAt: '2026-09-12T10:00:00Z',
-              author: 'Trần Thị B',
+              author: 'Lê Minh Tuấn',
               note: 'Thiết kế hoàn chỉnh A1 Sweet.',
               vectorFile: 'DH0127-final.ai',
               angles: { front: 'assets/images/polo-pink.png', back: 'assets/images/polo-pink.png', right: 'assets/images/polo-pink.png', left: 'assets/images/polo-pink.png' },
@@ -761,7 +761,7 @@
           history: [
             { status: 'CHO_XAC_NHAN', label: 'Tiếp nhận yêu cầu thiết kế', time: '2026-09-10T08:00:00Z', note: '' },
             { status: 'DA_DUYET_MAU', label: 'Đã duyệt mẫu v1', time: '2026-09-13T11:00:00Z', note: '' },
-            { status: 'DANG_SAN_XUAT', label: 'Hoàn tất sản xuất & QC đạt', time: '2026-09-18T17:00:00Z', note: '' },
+            { status: 'DANG_SAN_XUAT', label: 'Hoàn tất sản xuất và QC đạt', time: '2026-09-18T17:00:00Z', note: '' },
             { status: 'DANG_GIAO_HANG', label: 'Đã tạo vận đơn GHN8829103', time: '2026-09-19T09:00:00Z', note: '' },
             { status: 'HOAN_TAT', label: 'Giao hàng thành công', time: '2026-09-21T15:30:00Z', note: 'Đơn hàng hoàn tất.' }
           ],
@@ -799,7 +799,7 @@
           totalAmount: 106200000,
           dueDate: '2026-10-30',
           address: '45 Nguyễn Đình Chiểu, Quận 1, TP.HCM',
-          note: 'Đơn hàng số lượng lớn cho trường học (cần nhập thêm phôi polo).',
+          note: 'Đơn hàng số lượng lớn cho trường học (cần nhập thêm vật liệu polo).',
           referenceImages: ['assets/images/polo-green.png'],
           status: 'CHO_SAN_XUAT',
           progress: 0,
@@ -809,13 +809,13 @@
           materialReserved: false,
           thieuVatTu: true,
           assignedDesignerId: 'NV01',
-          assignedDesignerName: 'Trần Thị B',
+          assignedDesignerName: 'Lê Minh Tuấn',
           versions: [
             {
               version: 1,
               label: 'Phiên bản 1',
               createdAt: '2026-09-22T14:00:00Z',
-              author: 'Trần Thị B',
+              author: 'Lê Minh Tuấn',
               note: 'Bản vẽ chuẩn logo A3.',
               vectorFile: 'DH0128-final.ai',
               angles: { front: 'assets/images/polo-green.png', back: 'assets/images/polo-green.png', right: 'assets/images/polo-green.png', left: 'assets/images/polo-green.png' },
@@ -826,7 +826,7 @@
           history: [
             { status: 'CHO_XAC_NHAN', label: 'Tiếp nhận đơn hàng lớn', time: '2026-09-20T09:00:00Z', note: '' },
             { status: 'DA_DUYET_MAU', label: 'Đã duyệt mẫu v1', time: '2026-09-23T10:00:00Z', note: '' },
-            { status: 'CHO_SAN_XUAT', label: 'Tạm giữ chờ nhập kho vật tư', time: '2026-09-27T08:00:00Z', note: 'Thiếu 480 áo phôi #VT01. Đã tạo yêu cầu nhập vật tư tự động.' }
+            { status: 'CHO_SAN_XUAT', label: 'Tạm giữ chờ nhập kho vật liệu', time: '2026-09-27T08:00:00Z', note: 'Thiếu 480 sản phẩm #VT01. Đã tạo yêu cầu nhập vật liệu tự động.' }
           ],
           cancelRequest: null,
           reviewed: false,
@@ -872,7 +872,7 @@
           materialReserved: false,
           thieuVatTu: false,
           assignedDesignerId: 'NV01',
-          assignedDesignerName: 'Trần Thị B',
+          assignedDesignerName: 'Lê Minh Tuấn',
           versions: [],
           history: [
             { status: 'CHO_XAC_NHAN', label: 'Khách gửi yêu cầu', time: '2026-09-23T11:00:00Z', note: '' },
@@ -908,12 +908,12 @@
           id: 'INC01',
           orderId: 'DH0127',
           orderCode: '#DH0127',
-          reporter: 'Phạm Hoàng Nam',
+          reporter: 'Lê Minh Tuấn',
           errorType: 'Lệch màu nhẹ',
           defectQty: 1,
           description: 'Phát hiện 1 áo size M bị lệch tông màu hồng nhạt khi ép nhiệt lần 1.',
           status: 'RESOLVED',
-          resolution: 'Đã tự động xuất bù 1 phôi áo và in lại đạt chuẩn QC.',
+          resolution: 'Đã tự động xuất bù 1 sản phẩm và in lại đạt chuẩn QC.',
           createdAt: '2026-09-17T14:00:00Z'
         }
       ],
@@ -957,6 +957,49 @@
         const isPolo = p.id === 'TS09' || String(p.name || '').toLowerCase().includes('polo');
         p.category = isPolo ? 'Áo polo' : 'Áo thun';
       }
+      if (p.name) p.name = String(p.name).replace(/\s*\(Phôi\)/gi, '');
+      if (p.description) p.description = String(p.description).replace(/Phôi áo/g, 'Sản phẩm').replace(/phôi áo/g, 'sản phẩm');
+    });
+    (data.materials || []).forEach((m) => {
+      if (m.type === 'Phôi áo') m.type = 'Sản phẩm';
+      if (m.name === 'Áo thun phôi PE trắng') m.name = 'Áo thun PE trắng';
+    });
+    (data.inventoryLogs || []).forEach((l) => {
+      if (l.staffName === 'Phạm Hoàng Nam') l.staffName = 'Lê Minh Tuấn';
+      if (l.note) l.note = String(l.note).replace(/Xuất phôi/g, 'Xuất vật liệu').replace(/vật tư/g, 'vật liệu');
+    });
+    (data.incidents || []).forEach((inc) => {
+      if (inc.reporter === 'Phạm Hoàng Nam') inc.reporter = 'Lê Minh Tuấn';
+      if (inc.resolution) inc.resolution = String(inc.resolution).replace(/phôi áo/g, 'sản phẩm').replace(/phôi/g, 'vật liệu');
+    });
+    (data.orders || []).forEach((o) => {
+      if (o.assignedDesignerName === 'Trần Thị B') o.assignedDesignerName = 'Lê Minh Tuấn';
+      if (o.note) o.note = String(o.note).replace(/phôi polo/g, 'vật liệu polo').replace(/phôi áo/g, 'sản phẩm');
+      (o.versions || []).forEach((v) => {
+        if (v.author === 'Trần Thị B') v.author = 'Lê Minh Tuấn';
+      });
+      (o.history || []).forEach((h) => {
+        if (h.label) {
+          h.label = String(h.label)
+            .replace(/Sales/g, 'Nhân viên')
+            .replace(/Designer/g, 'Nhân viên')
+            .replace(/Admin/g, 'Quản lý')
+            .replace(/vật tư/g, 'vật liệu')
+            .replace(/phôi áo/g, 'sản phẩm')
+            .replace(/ & /g, ' và ');
+        }
+        if (h.note) {
+          h.note = String(h.note)
+            .replace(/Sales/g, 'Nhân viên')
+            .replace(/Designer/g, 'Nhân viên')
+            .replace(/Admin/g, 'Quản lý')
+            .replace(/vật tư/g, 'vật liệu')
+            .replace(/áo phôi/g, 'sản phẩm')
+            .replace(/phôi áo/g, 'sản phẩm')
+            .replace(/phôi/g, 'vật liệu')
+            .replace(/ & /g, ' và ');
+        }
+      });
     });
     if (Array.isArray(data.notifications)) {
       data.notifications = data.notifications.filter(
@@ -1534,7 +1577,7 @@
           o.thieuVatTu = false;
           o.history.push({
             status: 'CHO_SAN_XUAT',
-            label: 'Đã đủ vật tư sản xuất',
+            label: 'Đã đủ vật liệu sản xuất',
             time: nowISO(),
             note: `Sau khi nhập ${mat.name}, đơn đã sẵn sàng bấm Bắt đầu sản xuất.`
           });
@@ -1571,11 +1614,19 @@
     const id = String(identifier || '').trim();
     const idLower = id.toLowerCase();
     const idPhone = normalizePhone(id);
+    const idCode = id.replace(/^#/, '').toUpperCase();
+    const portal = getPortal();
     const user =
       (idPhone && db.users.find((u) => normalizePhone(u.phone) === idPhone)) ||
-      (idLower && db.users.find((u) => u.email && normalizeEmail(u.email) === idLower));
+      (idLower && db.users.find((u) => u.email && normalizeEmail(u.email) === idLower)) ||
+      (idCode && db.users.find((u) => u.role !== 'CUSTOMER' && u.code && String(u.code).replace(/^#/, '').toUpperCase() === idCode));
     if (!user) {
-      return { ok: false, error: 'Thông tin đăng nhập không chính xác. Vui lòng kiểm tra lại số điện thoại đã đăng ký.' };
+      return {
+        ok: false,
+        error: portal === 'STAFF'
+          ? 'Thông tin đăng nhập không chính xác. Vui lòng kiểm tra lại số điện thoại hoặc mã nhân viên/quản lý.'
+          : 'Thông tin đăng nhập không chính xác. Vui lòng kiểm tra lại số điện thoại đã đăng ký.'
+      };
     }
     if (user.status === 'LOCKED') {
       if (user.lockedUntil && Date.now() > new Date(user.lockedUntil).getTime()) {
@@ -1584,7 +1635,7 @@
         user.lockedUntil = null;
         saveDb();
       } else {
-        return { ok: false, error: user.lockedUntil ? 'Tài khoản tạm bị khóa 3 phút do nhập sai mật khẩu quá 5 lần.' : 'Tài khoản của bạn đã bị Quản trị viên khóa.' };
+        return { ok: false, error: user.lockedUntil ? 'Tài khoản tạm bị khóa 3 phút do nhập sai mật khẩu quá 5 lần.' : 'Tài khoản của bạn đã bị Quản lý khóa.' };
       }
     }
     if (user.passwordHash !== hashPw(password)) {
@@ -1601,7 +1652,6 @@
     user.failedLoginCount = 0;
     user.lockedUntil = null;
     saveDb();
-    const portal = getPortal();
     if (!isRoleAllowedInPortal(user.role, portal)) {
       return {
         ok: false,
@@ -1671,7 +1721,7 @@
     if (!validatePhone(phone)) return { ok: false, error: 'Số điện thoại phải gồm đúng 10 chữ số bắt đầu bằng 0.' };
     if (!validatePassword(password)) return { ok: false, error: 'Mật khẩu phải có ít nhất 8 ký tự.' };
     if (password !== confirmPassword) return { ok: false, error: 'Mật khẩu xác nhận không khớp.' };
-    if (!form.agreeTerms) return { ok: false, error: 'Vui lòng đồng ý với Điều khoản dịch vụ & Chính sách bảo mật.' };
+    if (!form.agreeTerms) return { ok: false, error: 'Vui lòng đồng ý với Điều khoản dịch vụ và Chính sách bảo mật.' };
 
     if (db.users.some((u) => normalizePhone(u.phone) === phone)) {
       return { ok: false, error: 'Số điện thoại này đã được đăng ký tài khoản. Vui lòng chuyển sang Đăng nhập hoặc dùng SĐT khác.' };
@@ -1688,10 +1738,20 @@
     const id = String(identifier || '').trim();
     const idPhone = normalizePhone(id);
     const idEmail = normalizeEmail(id);
+    const idCode = id.replace(/^#/, '').toUpperCase();
+    const portal = getPortal();
     const user =
       (idPhone && db.users.find((u) => normalizePhone(u.phone) === idPhone)) ||
-      (idEmail && db.users.find((u) => u.email && normalizeEmail(u.email) === idEmail));
-    if (!user) return { ok: false, error: 'Không tìm thấy tài khoản tương ứng với số điện thoại này.' };
+      (idEmail && db.users.find((u) => u.email && normalizeEmail(u.email) === idEmail)) ||
+      (idCode && db.users.find((u) => u.role !== 'CUSTOMER' && u.code && String(u.code).replace(/^#/, '').toUpperCase() === idCode));
+    if (!user) {
+      return {
+        ok: false,
+        error: portal === 'STAFF'
+          ? 'Không tìm thấy tài khoản tương ứng với số điện thoại hoặc mã nhân viên/quản lý này.'
+          : 'Không tìm thấy tài khoản tương ứng với số điện thoại này.'
+      };
+    }
     const otp = issueOtp('RESET', user.phone, { userId: user.id });
     return { ok: true, otp, user };
   }
@@ -1836,7 +1896,7 @@
 
   function createDesignRequest(user, form) {
     const product = db.products.find((p) => p.id === form.productId && p.isActive !== false);
-    if (!product) return { ok: false, error: 'Vui lòng chọn mẫu sản phẩm phôi.' };
+    if (!product) return { ok: false, error: 'Vui lòng chọn mẫu sản phẩm.' };
     const color = String(form.color || '').trim();
     if (!color) return { ok: false, error: 'Vui lòng chọn màu sắc yêu cầu.' };
     const sizes = form.sizes || { S: 0, M: 0, L: 0, XL: 0, '2XL': 0 };
@@ -1894,7 +1954,7 @@
       materialReserved: false,
       thieuVatTu: false,
       assignedDesignerId: 'NV01',
-      assignedDesignerName: 'Trần Thị B',
+      assignedDesignerName: 'Lê Minh Tuấn',
       versions: [],
       history: [
         {
@@ -1996,20 +2056,20 @@
     const name = String(form.name || '').trim();
     const stock = Math.max(0, Number(form.stock) || 0);
     const minThreshold = Math.max(1, Number(form.minThreshold) || 50);
-    if (!name) return { ok: false, error: 'Vui lòng nhập tên vật tư.' };
+    if (!name) return { ok: false, error: 'Vui lòng nhập tên vật liệu.' };
     const codeNum = db.materials.length + 1;
     const id = 'VT' + String(codeNum).padStart(2, '0');
     const mat = {
       id: uid('VT'),
       code: '#' + id,
       name,
-      type: form.type || 'Phôi áo',
+      type: form.type || 'Sản phẩm',
       unit: String(form.unit || 'Cái').trim(),
       stock,
       minThreshold
     };
     db.materials.unshift(mat);
-    logAudit(actor.name, 'Thêm vật tư mới', mat.code, `${name} (Tồn: ${stock} ${mat.unit})`, !!actor.isDemo);
+    logAudit(actor.name, 'Thêm vật liệu mới', mat.code, `${name} (Tồn: ${stock} ${mat.unit})`, !!actor.isDemo);
     saveDb();
     return { ok: true, material: mat };
   }
@@ -2035,13 +2095,13 @@
     o.status = 'CHO_THANH_TOAN_COC';
     o.history.push({
       status: 'CHO_THANH_TOAN_COC',
-      label: `Sales đã lập báo giá ${o.quoteCode} & hóa đơn cọc`,
+      label: `Nhân viên đã lập báo giá ${o.quoteCode} và hóa đơn cọc`,
       time: o.quotedAt,
       note: `Tổng ước tính ${formatCurrency(o.totalAmount)}. Cọc ${depositPercent}%: ${formatCurrency(o.depositAmount)}. Hạn thanh toán cọc: 48 giờ.`
     });
     pushNotification('CUSTOMER', `Có báo giá ${o.quoteCode} cho đơn ${o.code}`, `Vui lòng thanh toán cọc ${formatCurrency(o.depositAmount)} trong vòng 48 giờ để bắt đầu thiết kế (quá hạn đơn tự động hủy).`, 'order', o.customerId);
-    logAudit(actor.name, 'Lập báo giá & cọc', o.code, `Mã BG: ${o.quoteCode}, tổng ${formatCurrency(o.totalAmount)}, cọc ${depositPercent}% (${formatCurrency(o.depositAmount)}).`);
-    saveDb(`Sales đã báo giá & cọc ${o.code}`);
+    logAudit(actor.name, 'Lập báo giá và cọc', o.code, `Mã BG: ${o.quoteCode}, tổng ${formatCurrency(o.totalAmount)}, cọc ${depositPercent}% (${formatCurrency(o.depositAmount)}).`);
+    saveDb(`Nhân viên đã báo giá và cọc ${o.code}`);
     return { ok: true, order: o };
   }
 
@@ -2105,13 +2165,13 @@
     o.status = 'CHO_DUYET_MAU';
     o.history.push({
       status: 'CHO_DUYET_MAU',
-      label: `Designer đã gửi ${ver.label}`,
+      label: `Nhân viên đã gửi ${ver.label}`,
       time: nowISO(),
       note: `File in gốc: ${ver.vectorFile}. Chờ khách hàng kiểm duyệt.`
     });
     pushNotification('CUSTOMER', `Có mẫu thiết kế mới (${ver.label}) cho ${o.code}`, 'Nhấn "Xem mẫu" để kiểm tra 4 góc và xác nhận hoặc yêu cầu sửa.', 'order', o.customerId);
     logAudit(actor.name, 'Gửi mẫu thiết kế', o.code, `Tải lên ${ver.label} (${ver.vectorFile}).`);
-    saveDb(`Designer đã gửi ${ver.label} cho ${o.code}`);
+    saveDb(`Nhân viên đã gửi ${ver.label} cho ${o.code}`);
     return { ok: true, order: o, version: ver };
   }
 
@@ -2215,7 +2275,7 @@
 
     o.history.push({
       status: 'CHO_SAN_XUAT',
-      label: 'Đặt hàng & thanh toán hoàn tất',
+      label: 'Đặt hàng và thanh toán hoàn tất',
       time: nowISO(),
       note: `SL: ${totalQty} (${sizesText(sizes)}). Đã thanh toán ${formatCurrency(calc.remainingAmount)}.`
     });
@@ -2224,9 +2284,9 @@
     if (!invCheck.missing) {
       pushNotification('STAFF', `Lệnh sản xuất mới ${o.code}`, `Kho đủ vật liệu cho ${totalQty} × ${o.productName}. Sẵn sàng in ấn!`, 'order');
     }
-    pushNotification('CUSTOMER', `Đặt hàng thành công ${o.code}`, invCheck.missing ? 'Đơn đang chờ xưởng bổ sung phôi áo và sẽ sớm sản xuất.' : 'Đơn hàng đã chuyển xuống xưởng chờ sản xuất.', 'order', o.customerId);
-    logAudit(actor.name, 'Chốt đơn & Thanh toán', o.code, `Tổng ${formatCurrency(o.totalAmount)}.`);
-    saveDb(`Đã đặt hàng & thanh toán ${o.code}`);
+    pushNotification('CUSTOMER', `Đặt hàng thành công ${o.code}`, invCheck.missing ? 'Đơn đang chờ xưởng bổ sung vật liệu và sẽ sớm sản xuất.' : 'Đơn hàng đã chuyển xuống xưởng chờ sản xuất.', 'order', o.customerId);
+    logAudit(actor.name, 'Chốt đơn và Thanh toán', o.code, `Tổng ${formatCurrency(o.totalAmount)}.`);
+    saveDb(`Đã đặt hàng và thanh toán ${o.code}`);
     return { ok: true, order: o, invCheck };
   }
 
@@ -2242,20 +2302,20 @@
     o.progress = o.progress > 0 && o.progress < 100 ? o.progress : 0;
     o.history.push({
       status: 'DANG_SAN_XUAT',
-      label: 'Bắt đầu sản xuất & xuất kho vật tư',
+      label: 'Bắt đầu sản xuất và xuất kho vật liệu',
       time: nowISO(),
       note: `${actor.name} đã tiếp nhận file chuẩn in và bắt đầu sản xuất.`
     });
     pushNotification('CUSTOMER', `Đơn ${o.code} đã bắt đầu sản xuất`, 'Xưởng DesInk đang tiến hành in ấn theo đúng mẫu đã duyệt.', 'order', o.customerId);
-    logAudit(actor.name, 'Bắt đầu sản xuất', o.code, 'Xuất kho phôi & mực, chuyển trạng thái Đang sản xuất.');
+    logAudit(actor.name, 'Bắt đầu sản xuất', o.code, 'Xuất kho vật liệu và mực in, chuyển trạng thái Đang sản xuất.');
     saveDb(`Bắt đầu sản xuất ${o.code}`);
     return { ok: true, order: o };
   }
 
   const PRODUCTION_STAGES = [
-    { pct: 25, label: 'Chuẩn bị phôi & File in', shortLabel: 'Chuẩn bị' },
+    { pct: 25, label: 'Chuẩn bị sản phẩm và File in', shortLabel: 'Chuẩn bị' },
     { pct: 50, label: 'Đang in ấn', shortLabel: 'In ấn' },
-    { pct: 75, label: 'Sấy & Ép nhiệt', shortLabel: 'Sấy/Ép' },
+    { pct: 75, label: 'Sấy và Ép nhiệt', shortLabel: 'Sấy/Ép' },
     { pct: 100, label: 'Hoàn tất in — Chuyển sang QC', shortLabel: 'QC' }
   ];
 
@@ -2338,7 +2398,7 @@
         note: `Bàn giao đơn vị vận chuyển ${carrier}.`
       });
       pushNotification('CUSTOMER', `Đơn ${o.code} đang được giao!`, `Mã vận đơn ${carrier}: ${tracking}.`, 'order', o.customerId);
-      logAudit(actor.name, 'QC Đạt & Tạo vận đơn', o.code, `${carrier} - ${tracking}`);
+      logAudit(actor.name, 'QC Đạt và Tạo vận đơn', o.code, `${carrier} - ${tracking}`);
       saveDb();
       return { ok: true, order: o, tracking };
     } else {
@@ -2368,7 +2428,7 @@
         qty: defectQty,
         supplier: `In lại ${o.code}`,
         staffName: actor.name,
-        note: `Tự động xuất phôi bổ sung do lỗi QC (${errType})`,
+        note: `Tự động xuất vật liệu bổ sung do lỗi QC (${errType})`,
         isDemoData: !!o.isDemoData,
         createdAt: nowISO()
       });
@@ -2394,7 +2454,7 @@
         status: 'LOI_SAN_XUAT_IN_LAI',
         label: `Báo lỗi QC (${defectQty} áo - ${errType})`,
         time: nowISO(),
-        note: `${desc} Đã tạo lệnh xuất phôi bù để in lại.`
+        note: `${desc} Đã tạo lệnh xuất vật liệu bù để in lại.`
       });
       pushNotification('ADMIN', `Sự cố sản xuất ${o.code}`, `${defectQty} áo lỗi (${errType}). Chờ theo dõi xử lý.`, 'system');
       logAudit(actor.name, 'Báo lỗi QC', o.code, `${defectQty} áo lỗi - ${errType}`);
@@ -2485,7 +2545,7 @@
       o.status = 'DA_HUY';
       o.history.push({
         status: 'DA_HUY',
-        label: 'Admin đã duyệt hủy đơn & hoàn tiền',
+        label: 'Quản lý đã duyệt hủy đơn và hoàn tiền',
         time: nowISO(),
         note: `Hoàn trả ${pct}% tương đương ${formatCurrency(o.cancelRequest.refundAmount)}.`
       });
@@ -2496,7 +2556,7 @@
       o.status = o.remainingPaid ? 'CHO_SAN_XUAT' : (o.depositPaid ? 'CHO_THIET_KE' : 'CHO_XAC_NHAN');
       o.history.push({
         status: o.status,
-        label: 'Admin từ chối yêu cầu hủy đơn',
+        label: 'Quản lý từ chối yêu cầu hủy đơn',
         time: nowISO(),
         note: 'Đơn hàng tiếp tục được xử lý theo tiến độ.'
       });
@@ -2522,13 +2582,13 @@
       qty: amount,
       supplier: String(supplier || 'Nhà cung cấp mặc định').trim(),
       staffName: actor.name,
-      note: String(note || 'Nhập bổ sung vật tư.').trim(),
+      note: String(note || 'Nhập bổ sung vật liệu.').trim(),
       isDemoData: !!actor.isDemo,
       createdAt: nowISO()
     });
     const unlocked = reconcileWaitingOrdersAfterImport(materialId);
-    logAudit(actor.name, 'Nhập kho vật tư', mat.code, `+${amount} ${mat.unit} từ ${supplier || 'NCC'}.`);
-    saveDb(`Nhập kho vật tư ${mat.code} (+${amount} ${mat.unit})`);
+    logAudit(actor.name, 'Nhập kho vật liệu', mat.code, `+${amount} ${mat.unit} từ ${supplier || 'NCC'}.`);
+    saveDb(`Nhập kho vật liệu ${mat.code} (+${amount} ${mat.unit})`);
     return { ok: true, material: mat, unlocked };
   }
 
@@ -2583,7 +2643,7 @@
   }
 
   function toggleStaffLock(actor, targetId) {
-    if (actor.id === targetId) return { ok: false, error: 'Không thể tự khóa chính tài khoản Admin đang đăng nhập!' };
+    if (actor.id === targetId) return { ok: false, error: 'Không thể tự khóa chính tài khoản Quản lý đang đăng nhập!' };
     const u = db.users.find((x) => x.id === targetId);
     if (!u) return { ok: false, error: 'Không tìm thấy tài khoản.' };
     u.status = u.status === 'LOCKED' ? 'ACTIVE' : 'LOCKED';

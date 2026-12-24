@@ -54,7 +54,7 @@
         </div>
 
         <div class="grid-2">
-          <div class="auth-field"><label>Đơn giá áo phôi (đ/áo)</label><input id="q-unit" type="number" class="form-control" value="${order.unitPrice || 199000}" /></div>
+          <div class="auth-field"><label>Đơn giá sản phẩm (đ/áo)</label><input id="q-unit" type="number" class="form-control" value="${order.unitPrice || 199000}" /></div>
           <div class="auth-field"><label>Phí in ${escapeHtml(order.printType)} (đ/áo)</label><input id="q-print" type="number" class="form-control" value="${defPrint}" /></div>
           <div class="auth-field"><label>Phí thiết kế (đ)</label><input id="q-design" type="number" class="form-control" value="${order.designFee || 100000}" /></div>
           <div class="auth-field"><label>Mức cọc (%)</label><input id="q-pct" type="number" min="10" max="100" class="form-control" value="${order.depositPercent || 30}" /></div>
@@ -67,7 +67,7 @@
       `,
       `
         <button type="button" class="btn btn-ghost" id="q-contact-btn">Liên hệ khách</button>
-        <button type="button" class="btn btn-primary" id="q-send-btn">Gửi báo giá &amp; Hóa đơn cọc</button>
+        <button type="button" class="btn btn-primary" id="q-send-btn">Gửi báo giá và Hóa đơn cọc</button>
       `
     );
 
@@ -178,11 +178,11 @@
 
   function openAddMaterialModal(user) {
     window.DesInk.App.openModal(
-      'Thêm vật tư mới vào kho',
+      'Thêm vật liệu mới vào kho',
       `
         <div class="grid-2">
-          <div class="auth-field"><label>Tên vật tư <span class="req">*</span></label><input id="am-name" class="form-control" placeholder="Vd: Áo hoodie nỉ cotton" /></div>
-          <div class="auth-field"><label>Loại vật tư</label><select id="am-type" class="form-control"><option>Phôi áo</option><option>Mực in</option><option>Decal</option><option>Đóng gói</option></select></div>
+          <div class="auth-field"><label>Tên vật liệu <span class="req">*</span></label><input id="am-name" class="form-control" placeholder="Vd: Áo hoodie nỉ cotton" /></div>
+          <div class="auth-field"><label>Loại vật liệu</label><select id="am-type" class="form-control"><option>Sản phẩm</option><option>Mực in</option><option>Decal</option><option>Đóng gói</option></select></div>
           <div class="auth-field"><label>Đơn vị tính</label><input id="am-unit" class="form-control" value="Áo" /></div>
           <div class="auth-field"><label>Tồn kho ban đầu</label><input id="am-stock" type="number" min="0" class="form-control" value="100" /></div>
         </div>
@@ -190,7 +190,7 @@
       `,
       `
         <button type="button" class="btn btn-ghost" onclick="window.DesInk.App.closeModal()">Hủy</button>
-        <button type="button" class="btn btn-primary" id="am-save">Lưu vật tư</button>
+        <button type="button" class="btn btn-primary" id="am-save">Lưu vật liệu</button>
       `,
       'modal-sm'
     );
@@ -204,7 +204,7 @@
       });
       if (!r.ok) return window.DesInk.App.toast(r.error, 'error');
       window.DesInk.App.closeModal();
-      window.DesInk.App.toast(`Đã thêm vật tư ${r.material.code}!`, 'success');
+      window.DesInk.App.toast(`Đã thêm vật liệu ${r.material.code}!`, 'success');
       window.DesInk.App.rerender();
     };
   }
@@ -597,7 +597,7 @@
         );
         uploadedAngles = compressed;
         renderPreviews();
-        window.DesInk.App.toast(`Đã tải & tối ưu ${uploadedAngles.length} ảnh mockup!`, 'success');
+        window.DesInk.App.toast(`Đã tải và tối ưu ${uploadedAngles.length} ảnh mockup!`, 'success');
       } catch (err) {
         window.DesInk.App.toast('Không thể đọc file ảnh đã chọn.', 'error');
       }
@@ -805,7 +805,7 @@
           <label>Kết quả kiểm tra QC</label>
           <select id="qc-res" class="form-control">
             <option value="PASS">✓ ĐẠT YÊU CẦU (Pass) — Tạo vận đơn giao hàng</option>
-            <option value="FAIL">✗ PHÁT HIỆN LỖI (Fail) — Báo lỗi &amp; xuất phôi in lại</option>
+            <option value="FAIL">✗ PHÁT HIỆN LỖI (Fail) — Báo lỗi và xuất vật liệu in lại</option>
           </select>
         </div>
         <div id="qc-pass-box">
@@ -821,7 +821,7 @@
         <div id="qc-fail-box" class="hidden">
           <div class="grid-2">
             <div class="auth-field"><label>Số lượng áo lỗi (tối đa ${maxQty})</label><input id="qc-qty" type="number" min="1" max="${maxQty}" class="form-control" value="1" /></div>
-            <div class="auth-field"><label>Loại lỗi</label><select id="qc-type" class="form-control"><option>Bong tróc mực</option><option>Lệch màu</option><option>Sai vị trí in</option><option>Rách / bẩn phôi áo</option></select></div>
+            <div class="auth-field"><label>Loại lỗi</label><select id="qc-type" class="form-control"><option>Bong tróc mực</option><option>Lệch màu</option><option>Sai vị trí in</option><option>Rách / bẩn sản phẩm</option></select></div>
           </div>
           <div id="qc-qty-err" class="auth-error hidden" style="margin-top:6px"></div>
           <div class="auth-field"><label>Mô tả chi tiết lỗi</label><textarea id="qc-desc" class="form-control" placeholder="Mô tả để lập phiếu Production_Error_Log..."></textarea></div>
@@ -878,14 +878,14 @@
         return window.DesInk.App.toast(r.error, 'error');
       }
       window.DesInk.App.closeModal();
-      window.DesInk.App.toast(resType === 'PASS' ? `QC Đạt! Đã tạo mã vận đơn ${r.tracking}.` : `Đã ghi nhận lỗi & tự động tạo lệnh xuất phôi in lại!`, resType === 'PASS' ? 'success' : 'warn');
+      window.DesInk.App.toast(resType === 'PASS' ? `QC Đạt! Đã tạo mã vận đơn ${r.tracking}.` : `Đã ghi nhận lỗi và tự động tạo lệnh xuất vật liệu in lại!`, resType === 'PASS' ? 'success' : 'warn');
       window.DesInk.App.rerender();
     };
   }
 
   function openImportMaterialModal(mat, user, suggestedQty) {
     window.DesInk.App.openModal(
-      `Nhập vật tư — ${mat.code} - ${mat.name}`,
+      `Nhập vật liệu — ${mat.code} - ${mat.name}`,
       `
         <div class="mini-stat-row mb-2" style="cursor:default"><span>Tồn kho hiện tại</span><strong>${mat.stock} ${escapeHtml(mat.unit)} (Tối thiểu: ${mat.minThreshold})</strong></div>
         <div class="auth-field"><label>Nhà cung cấp</label><input id="im-sup" class="form-control" value="Dệt May Hòa Thọ" /></div>
@@ -919,7 +919,7 @@
       <div class="page-header" data-reveal>
         <div>
           <h1 class="page-title">Xin chào, nhân viên sản xuất !</h1>
-          <p class="page-subtitle">Giám sát lệnh in, kiểm tra QC, vận đơn và cảnh báo kho nguyên vật liệu</p>
+          <p class="page-subtitle">Giám sát lệnh in, kiểm tra QC, vận đơn và cảnh báo kho vật liệu</p>
         </div>
         <button type="button" class="btn btn-primary btn-sm" id="ph-new-prod">+ Tạo lệnh sản xuất</button>
       </div>
@@ -943,20 +943,20 @@
                 <strong>${escapeHtml(o.code)}</strong> · ${escapeHtml(o.productName)} (SL: ${o.totalQty})
                 <div class="progress-track" style="width:180px"><div class="progress-fill ${o.thieuVatTu ? 'red' : ''}" style="width:${o.progress}%"></div></div>
               </div>
-              ${o.thieuVatTu ? `<span class="badge badge-red">Thiếu vật tư</span>` : statusBadge(o.status)}
+              ${o.thieuVatTu ? `<span class="badge badge-red">Thiếu vật liệu</span>` : statusBadge(o.status)}
             </div>
           `).join('') : `<div class="empty-state">Chưa có lệnh sản xuất nào (dữ liệu = 0). Bấm <strong>+ Tạo lệnh sản xuất</strong> để bắt đầu!</div>`}
         </section>
 
         <section class="card">
-          <h3 class="card-title mb-2">Cảnh báo vật tư</h3>
+          <h3 class="card-title mb-2">Cảnh báo vật liệu</h3>
           ${lowStock.map((m) => `
             <div class="mini-stat-row mb-1" data-go="produce-inventory">
               <span>⚠️ <strong>${escapeHtml(m.code)}</strong> ${escapeHtml(m.name)}</span>
               <span class="badge badge-red">${m.stock}/${m.minThreshold} ${escapeHtml(m.unit)}</span>
             </div>
           `).join('')}
-          ${!lowStock.length ? `<div class="empty-state">Kho nguyên vật liệu đều đủ định mức!</div>` : ''}
+          ${!lowStock.length ? `<div class="empty-state">Kho vật liệu đều đủ định mức!</div>` : ''}
         </section>
       </div>
     `;
@@ -989,7 +989,7 @@
               <div class="flex gap-2 flex-wrap" style="align-items:center">
                 <strong style="font-size:17px">${escapeHtml(o.code)} · ${escapeHtml(o.customerName)}</strong>
                 ${statusBadge(o.status)}
-                ${o.thieuVatTu ? `<span class="badge badge-red">⚠ Thiếu vật tư</span>` : ''}
+                ${o.thieuVatTu ? `<span class="badge badge-red">⚠ Thiếu vật liệu</span>` : ''}
               </div>
               <div class="text-muted mt-1" style="font-size:13.5px">${escapeHtml(o.productName)} · Số lượng: <strong>${o.totalQty}</strong> (${escapeHtml(sizesText(o.sizes))}) · Thời hạn: ${o.dueDate || '--'}</div>
               ${o.trackingCode ? `<div class="mt-1" style="font-size:13px">🚚 Vận đơn: <strong>${escapeHtml(o.carrier)} - ${escapeHtml(o.trackingCode)}</strong></div>` : ''}
@@ -1000,7 +1000,7 @@
             </div>
             <div class="order-card-actions">
               ${o.status === 'CHO_SAN_XUAT' ? (o.thieuVatTu
-                ? `<button type="button" class="btn btn-danger btn-sm" data-go-inv="1">Nhập vật tư ngay</button>`
+                ? `<button type="button" class="btn btn-danger btn-sm" data-go-inv="1">Nhập vật liệu ngay</button>`
                 : `<button type="button" class="btn btn-primary btn-sm" data-start-prod="${o.id}">Bắt đầu sản xuất</button>`) : ''}
               ${o.status === 'LOI_SAN_XUAT_IN_LAI' ? `<button type="button" class="btn btn-primary btn-sm" data-start-prod="${o.id}">Tiếp tục in lại</button>` : ''}
               ${o.status === 'DANG_SAN_XUAT' ? (() => {
@@ -1025,7 +1025,7 @@
       b.onclick = () => {
         const r = Store.startProduction(b.dataset.startProd, user);
         if (!r.ok) return window.DesInk.App.toast(r.error || r.message, 'error');
-        window.DesInk.App.toast('Đã xuất kho vật tư và bắt đầu sản xuất!', 'success');
+        window.DesInk.App.toast('Đã xuất kho vật liệu và bắt đầu sản xuất!', 'success');
         window.DesInk.App.rerender();
       };
     });
@@ -1085,9 +1085,9 @@
                     <td>${escapeHtml(r.materialName)}</td>
                     <td class="text-danger fw-700">${r.neededQty}</td>
                     <td>${r.orderCodes.length ? escapeHtml(r.orderCodes.join(' · ')) : '<span class="text-muted">Cảnh báo tồn tối thiểu</span>'}</td>
-                    <td><button type="button" class="btn btn-outline btn-sm" data-import="${r.materialId}" data-qty="${r.neededQty}">Nhập vật tư</button></td>
+                    <td><button type="button" class="btn btn-outline btn-sm" data-import="${r.materialId}" data-qty="${r.neededQty}">Nhập vật liệu</button></td>
                   </tr>
-                `).join('') : `<tr><td colspan="5" style="text-align:center;color:#64748b">Không có yêu cầu nhập vật tư nào.</td></tr>`}
+                `).join('') : `<tr><td colspan="5" style="text-align:center;color:#64748b">Không có yêu cầu nhập vật liệu nào.</td></tr>`}
               </tbody>
             </table>
           </div>
@@ -1117,7 +1117,7 @@
                       <td><strong>${m.stock}</strong></td>
                       <td>${m.minThreshold}</td>
                       <td>${low ? `<span class="badge badge-red">Sắp hết</span>` : `<span class="badge badge-green">Đủ hàng</span>`}</td>
-                      <td><button type="button" class="btn btn-outline btn-sm" data-import="${m.id}" data-qty="200">Nhập vật tư</button></td>
+                      <td><button type="button" class="btn btn-outline btn-sm" data-import="${m.id}" data-qty="200">Nhập vật liệu</button></td>
                     </tr>
                   `;
                 }).join('')}

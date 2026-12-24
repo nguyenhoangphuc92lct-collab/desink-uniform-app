@@ -44,8 +44,8 @@
         ${authError ? `<div class="auth-error">${Utils.escapeHtml(authError)}</div>` : ''}
         <form id="form-login" novalidate>
           <div class="auth-field">
-            <label for="login-id">Số điện thoại <span class="req">*</span></label>
-            <input id="login-id" class="form-control" type="tel" value="${Utils.escapeHtml(loginDraft.identifier)}" placeholder="${isStaffPortal ? 'Nhập số điện thoại nhân viên (10 số)' : 'Nhập số điện thoại (10 số, vd: 0900100001)'}" required />
+            <label for="login-id">${isStaffPortal ? 'Số điện thoại hoặc Mã nhân viên / Quản lý' : 'Số điện thoại'} <span class="req">*</span></label>
+            <input id="login-id" class="form-control" type="${isStaffPortal ? 'text' : 'tel'}" value="${Utils.escapeHtml(loginDraft.identifier)}" placeholder="${isStaffPortal ? 'Nhập SĐT (10 số) hoặc mã NV01, NV00' : 'Nhập số điện thoại (10 số, vd: 0900100001)'}" required />
           </div>
           <div class="auth-field">
             <label for="login-pw">Mật khẩu <span class="req">*</span></label>
@@ -98,21 +98,21 @@
           <p class="text-muted" style="font-size:12.5px;margin:-6px 0 12px">Tối thiểu 8 ký tự (dùng số điện thoại và mật khẩu này để đăng nhập lại sau này).</p>
           <label class="flex gap-2 mb-2" style="align-items:center;font-size:13.5px;color:#475569;cursor:pointer">
             <input type="checkbox" id="reg-terms" ${regDraft.agreeTerms ? 'checked' : ''} style="width:17px;height:17px;accent-color:#1d6cef" />
-            <span>Tôi đồng ý với Điều khoản dịch vụ &amp; Chính sách bảo mật</span>
+            <span>Tôi đồng ý với Điều khoản dịch vụ và Chính sách bảo mật</span>
           </label>
-          <button type="submit" class="btn btn-primary auth-submit">TIẾP TỤC &amp; NHẬN MÃ OTP</button>
+          <button type="submit" class="btn btn-primary auth-submit">TIẾP TỤC VÀ NHẬN MÃ OTP</button>
         </form>
         <p class="auth-footer-text">Bạn đã có tài khoản? <button type="button" class="auth-link auth-link-danger" id="go-login-link">Đăng nhập</button></p>
       `;
     } else if (authMode === 'forgot') {
       formHtml = `
         <h1 class="auth-title">Quên mật khẩu</h1>
-        <p class="auth-subtitle">Vui lòng nhập Số điện thoại đã đăng ký để nhận mã OTP</p>
+        <p class="auth-subtitle">${isStaffPortal ? 'Vui lòng nhập Số điện thoại hoặc Mã nhân viên / Quản lý đã đăng ký để nhận mã OTP' : 'Vui lòng nhập Số điện thoại đã đăng ký để nhận mã OTP'}</p>
         ${authError ? `<div class="auth-error">${Utils.escapeHtml(authError)}</div>` : ''}
         <form id="form-forgot" novalidate>
           <div class="auth-field">
-            <label for="forgot-id">Số điện thoại <span class="req">*</span></label>
-            <input id="forgot-id" class="form-control" type="tel" value="${Utils.escapeHtml(forgotDraft.identifier)}" placeholder="Nhập số điện thoại đã đăng ký (10 số)" maxlength="10" required />
+            <label for="forgot-id">${isStaffPortal ? 'Số điện thoại hoặc Mã NV / QL' : 'Số điện thoại'} <span class="req">*</span></label>
+            <input id="forgot-id" class="form-control" type="${isStaffPortal ? 'text' : 'tel'}" value="${Utils.escapeHtml(forgotDraft.identifier)}" placeholder="${isStaffPortal ? 'Nhập SĐT (10 số) hoặc mã NV01, NV00' : 'Nhập số điện thoại đã đăng ký (10 số)'}" ${isStaffPortal ? '' : 'maxlength="10"'} required />
           </div>
           <button type="submit" class="btn btn-primary auth-submit">GỬI MÃ OTP</button>
         </form>
@@ -144,7 +144,7 @@
           </p>
           <button type="submit" class="btn btn-primary auth-submit">${otp && otp.purpose === 'REGISTER' ? 'XÁC NHẬN ĐĂNG KÝ' : 'XÁC NHẬN OTP'}</button>
         </form>
-        <p class="auth-footer-text"><button type="button" class="auth-link" id="go-register-link">← Quay lại sửa thông tin</button> &nbsp;·&nbsp; <button type="button" class="auth-link" id="go-login-link">Đăng nhập</button></p>
+        <p class="auth-footer-text">${(isStaffPortal || (otp && otp.purpose === 'RESET')) ? '<button type="button" class="auth-link" id="go-forgot">← Quay lại Quên mật khẩu</button>' : '<button type="button" class="auth-link" id="go-register-link">← Quay lại sửa thông tin</button>'} &nbsp;·&nbsp; <button type="button" class="auth-link" id="go-login-link">Đăng nhập</button></p>
       `;
     } else if (authMode === 'reset') {
       formHtml = `

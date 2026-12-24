@@ -409,7 +409,7 @@
     const user = Store.getCurrentUser();
 
     if (wasLoggedIn && !user) {
-      toast('Tài khoản của bạn vừa bị Quản trị viên khóa hoặc đăng xuất!', 'error', 6000);
+      toast('Tài khoản của bạn vừa bị Quản lý khóa hoặc đăng xuất!', 'error', 6000);
       boot();
       return;
     }

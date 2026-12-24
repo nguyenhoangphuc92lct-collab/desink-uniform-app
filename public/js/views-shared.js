@@ -335,7 +335,7 @@
         </div>
 
         <div style="margin-top:16px;padding-top:10px;border-top:1px dashed #cbd5e1;font-size:11.5px;color:#64748b;display:flex;justify-content:space-between">
-          <span>Ghi chú: Báo giá có hiệu lực 48 giờ kể từ ngày lập (không áp dụng Voucher).</span>
+          <span>Ghi chú: Báo giá có hiệu lực 48 giờ kể từ ngày lập.</span>
           <span>Cảm ơn quý khách đã tin tưởng DesInk!</span>
         </div>
       </div>

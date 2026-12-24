@@ -118,7 +118,7 @@
           </div>
           <div>
             <span class="badge badge-blue mb-1">${escapeHtml(p.category)}</span>
-            <div style="font-size:26px;font-weight:800;color:#1d6cef;margin:8px 0">${formatCurrency(p.price)} <span style="font-size:13px;font-weight:500;color:#64748b">/ phôi áo</span></div>
+            <div style="font-size:26px;font-weight:800;color:#1d6cef;margin:8px 0">${formatCurrency(p.price)} <span style="font-size:13px;font-weight:500;color:#64748b">/ sản phẩm</span></div>
             <p class="text-muted" style="line-height:1.55">${escapeHtml(p.description)}</p>
             <div class="mini-stat-row mb-1" style="cursor:default"><span>Chất liệu</span><strong>${escapeHtml(p.fabric)}</strong></div>
             <div class="mini-stat-row mb-1" style="cursor:default"><span>Màu sắc</span><strong>${escapeHtml(p.color)}</strong></div>
@@ -249,7 +249,7 @@
     window.DesInk.App.openModal(
       `Yêu cầu hủy đơn ${order.code}`,
       `
-        <p class="text-muted">Lưu ý: Chỉ được yêu cầu hủy khi đơn hàng chưa bước vào giai đoạn <strong>Đang sản xuất</strong>. Yêu cầu sẽ được chuyển tới Sales &amp; Admin duyệt hoàn cọc.</p>
+        <p class="text-muted">Lưu ý: Chỉ được yêu cầu hủy khi đơn hàng chưa bước vào giai đoạn <strong>Đang sản xuất</strong>. Yêu cầu sẽ được chuyển tới Nhân viên và Quản lý duyệt hoàn cọc.</p>
         <div class="auth-field">
           <label>Lý do hủy đơn <span class="req">*</span></label>
           <textarea id="cancel-reason" class="form-control" placeholder="Nhập lý do muốn hủy đơn hàng..."></textarea>
@@ -266,7 +266,7 @@
       const res = Store.requestCancelOrder(order.id, user, reason);
       if (!res.ok) return window.DesInk.App.toast(res.error, 'error');
       window.DesInk.App.closeModal();
-      window.DesInk.App.toast('Đã gửi yêu cầu hủy đơn. Vui lòng chờ Admin phê duyệt.', 'success');
+      window.DesInk.App.toast('Đã gửi yêu cầu hủy đơn. Vui lòng chờ Quản lý phê duyệt.', 'success');
       window.DesInk.App.rerender();
     };
   }
@@ -387,7 +387,7 @@
     root.innerHTML = `
       <div class="page-header" data-reveal>
         <div>
-          <h1 class="page-title">Sản phẩm &amp; Mẫu phôi</h1>
+          <h1 class="page-title">Sản phẩm</h1>
           <p class="page-subtitle">Lia chuột vào danh mục hoặc thẻ sản phẩm để xem nhanh và bắt đầu thiết kế</p>
         </div>
         <button type="button" class="btn btn-primary" id="btn-custom-design-top">+ Thiết kế theo yêu cầu</button>
@@ -462,13 +462,13 @@
           <button type="button" class="back-btn" id="cd-back" title="Quay lại" aria-label="Quay lại">${backChevronSvg()}</button>
           <div>
             <h1 class="page-title">Thiết kế theo yêu cầu</h1>
-            <p class="page-subtitle">Đồng bộ tự động tổng số lượng theo bảng Size — báo giá chính thức sẽ do Sales gửi</p>
+            <p class="page-subtitle">Đồng bộ tự động tổng số lượng theo bảng Size — báo giá chính thức sẽ do Nhân viên gửi</p>
           </div>
         </div>
       </div>
 
       <div class="card" data-reveal>
-        <h3 class="card-title mb-2">1. Chọn sản phẩm phôi</h3>
+        <h3 class="card-title mb-2">1. Chọn sản phẩm</h3>
         <div class="order-card-item" style="margin-bottom:20px">
           <img src="${escapeHtml(prod.image)}" alt="${escapeHtml(prod.name)}" class="order-thumb" />
           <div class="order-card-body">
@@ -479,7 +479,7 @@
                 </select>
                 <div class="mt-1 flex gap-2 flex-wrap">
                   <span class="badge badge-gray">Chất liệu: ${escapeHtml(prod.fabric)}</span>
-                  <span class="badge badge-blue">Đơn giá phôi: ${formatCurrency(prod.price)}</span>
+                  <span class="badge badge-blue">Đơn giá sản phẩm: ${formatCurrency(prod.price)}</span>
                 </div>
               </div>
               <div>
@@ -517,7 +517,7 @@
 
         <div class="flex-between mb-1">
           <div>
-            <h3 class="card-title">3. Mô tả ý tưởng &amp; Tải ảnh tham khảo <span class="req">*</span></h3>
+            <h3 class="card-title">3. Mô tả ý tưởng và Tải ảnh tham khảo <span class="req">*</span></h3>
             <p class="text-muted" style="font-size:12.5px;margin:2px 0 0">Bắt buộc nhập đầy đủ thông tin (tải ít nhất 1 ảnh tham khảo HOẶC nhập mô tả chi tiết)</p>
           </div>
           <button type="button" class="btn btn-outline btn-sm" id="cd-add-desc">+ Thêm mô tả</button>
@@ -665,7 +665,7 @@
         .map((x) => `[${x.position}]: ${x.detail.trim()}`)
         .join('\n');
 
-      if (!prod) return showErr('Vui lòng chọn sản phẩm phôi.');
+      if (!prod) return showErr('Vui lòng chọn sản phẩm.');
       if (!String(designDraft.color || '').trim()) return showErr('Vui lòng chọn màu sắc yêu cầu.');
       if (sumSizes(designDraft.sizes) <= 0) return showErr('Vui lòng nhập ít nhất 1 áo trong bảng Size.');
       if (!String(designDraft.printType || '').trim()) return showErr('Vui lòng chọn kiểu in.');
@@ -818,7 +818,7 @@
         </div>
 
         <div class="mb-2" style="background:#f8fbff;border:1px solid #d9e5f7;border-radius:12px;padding:12px 16px">
-          <div><strong>Ghi chú từ Designer (${escapeHtml(ver.author)}):</strong> ${escapeHtml(ver.note)}</div>
+          <div><strong>Ghi chú từ Nhân viên (${escapeHtml(ver.author)}):</strong> ${escapeHtml(ver.note)}</div>
           <div class="text-muted mt-1" style="font-size:13px">File in gốc: <code>${escapeHtml(ver.vectorFile)}</code> · Cập nhật: ${formatDateTime(ver.createdAt)}</div>
           ${ver.customerFeedback ? `<div class="mt-1 text-danger" style="font-size:13.5px"><strong>Phản hồi chỉnh sửa trước đó:</strong> ${escapeHtml(ver.customerFeedback)}</div>` : ''}
           ${ver.feedbackImage ? `<div class="mt-1"><div class="text-muted" style="font-size:12px;margin-bottom:4px"><strong>Ảnh tham khảo bạn đã gửi kèm:</strong></div><img src="${escapeHtml(ver.feedbackImage)}" alt="Ảnh phản hồi chỉnh sửa" style="max-height:110px;border-radius:8px;border:1px solid #cbd5e1;background:#fff" /></div>` : ''}
@@ -867,7 +867,7 @@
           `Yêu cầu chỉnh sửa — ${o.code} (${ver.label})`,
           `
             <div class="mb-2 text-muted">${escapeHtml(o.productName)} · Khách hàng: <strong>${escapeHtml(user.name)}</strong></div>
-            ${isApproved ? `<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 12px;font-size:13px;color:#9a3412" class="mb-2">Mẫu này đang ở trạng thái <strong>Đã duyệt</strong>. Gửi yêu cầu chỉnh sửa sẽ mở khóa duyệt để Designer cập nhật phiên bản mới.</div>` : ''}
+            ${isApproved ? `<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 12px;font-size:13px;color:#9a3412" class="mb-2">Mẫu này đang ở trạng thái <strong>Đã duyệt</strong>. Gửi yêu cầu chỉnh sửa sẽ mở khóa duyệt để Nhân viên cập nhật phiên bản mới.</div>` : ''}
             <div class="auth-field">
               <label>Mô tả chi tiết điểm cần chỉnh sửa <span class="req">*</span></label>
               <textarea id="rev-text" class="form-control" placeholder="Vd: Đổi màu viền cổ áo đậm hơn, tăng kích thước logo mặt trước..."></textarea>
@@ -913,7 +913,7 @@
           const r = Store.customerRequestRevision(o.id, user, document.getElementById('rev-text').value, revImgData || undefined);
           if (!r.ok) return window.DesInk.App.toast(r.error, 'error');
           window.DesInk.App.closeModal();
-          window.DesInk.App.toast('Đã gửi phản hồi chỉnh sửa tới Designer!', 'success');
+          window.DesInk.App.toast('Đã gửi phản hồi chỉnh sửa tới Nhân viên!', 'success');
           window.DesInk.App.navigate('customer-designs');
         };
       };
@@ -923,7 +923,7 @@
       appBtn.onclick = () => {
         const r = Store.customerApproveDesign(o.id, user);
         if (!r.ok) return window.DesInk.App.toast(r.error, 'error');
-        window.DesInk.App.toast('Đã duyệt mẫu & khóa file in! Hãy chốt đơn đặt hàng.', 'success');
+        window.DesInk.App.toast('Đã duyệt mẫu và khóa file in! Hãy chốt đơn đặt hàng.', 'success');
         selectedDesignOrderId = o.id;
         window.DesInk.App.navigate('customer-checkout');
       };
@@ -970,8 +970,8 @@
         <div class="page-title-wrap">
           <button type="button" class="back-btn" id="co-back" title="Quay lại" aria-label="Quay lại">${backChevronSvg()}</button>
           <div>
-            <h1 class="page-title">Đặt hàng &amp; Thanh toán ${escapeHtml(o.code)}</h1>
-            <p class="page-subtitle">Công thức tự động: Phôi + In + Thiết kế + Vận chuyển − Tiền cọc đã thanh toán</p>
+            <h1 class="page-title">Đặt hàng và Thanh toán ${escapeHtml(o.code)}</h1>
+            <p class="page-subtitle">Công thức tự động: Sản phẩm + In + Thiết kế + Vận chuyển − Tiền cọc đã thanh toán</p>
           </div>
         </div>
       </div>
@@ -1039,7 +1039,7 @@
             </div>
 
             <div class="mt-2">
-              <div class="summary-row"><span>Tiền phôi (${totalQty} × ${formatCurrency(o.unitPrice)})</span><strong>${formatCurrency(calc.blankTotal)}</strong></div>
+              <div class="summary-row"><span>Tiền sản phẩm (${totalQty} × ${formatCurrency(o.unitPrice)})</span><strong>${formatCurrency(calc.blankTotal)}</strong></div>
               <div class="summary-row"><span>Phí in ${escapeHtml(o.printType)} (${totalQty} × ${formatCurrency(calc.printFeePerUnit)})</span><strong>${formatCurrency(calc.printTotal)}</strong></div>
               <div class="summary-row"><span>Phí thiết kế</span><strong>${formatCurrency(calc.designFee)}</strong></div>
               <div class="summary-row"><span>Phí vận chuyển</span><strong>${formatCurrency(calc.shippingFee)}</strong></div>
@@ -1050,7 +1050,7 @@
               </div>
             </div>
 
-            <button type="button" class="btn btn-primary mt-2" id="btn-place-order" style="width:100%;height:48px;font-size:16px">Đặt hàng &amp; Thanh toán</button>
+            <button type="button" class="btn btn-primary mt-2" id="btn-place-order" style="width:100%;height:48px;font-size:16px">Đặt hàng và Thanh toán</button>
           </div>
         </section>
       </div>
@@ -1078,7 +1078,7 @@
         if (!res.ok) return window.DesInk.App.toast(res.error, 'error');
         window.DesInk.App.toast(
           res.invCheck.missing
-            ? `Đặt hàng ${o.code} thành công! Đơn tạm chờ bổ sung phôi áo trong kho.`
+            ? `Đặt hàng ${o.code} thành công! Đơn tạm chờ bổ sung vật liệu trong kho.`
             : `Đặt hàng ${o.code} thành công! Đã chuyển xuống xưởng sản xuất.`,
           'success',
           5000
@@ -1158,7 +1158,7 @@
             </div>
             <strong class="text-primary">${formatCurrency(o.unitPrice)}</strong>
           </div>
-          <div class="summary-row"><span>Tạm tính (Phôi + In + Thiết kế)</span><strong>${formatCurrency(o.totalQty * (o.unitPrice + (o.printFeePerUnit || 0)) + (o.designFee || 0))}</strong></div>
+          <div class="summary-row"><span>Tạm tính (Sản phẩm + In + Thiết kế)</span><strong>${formatCurrency(o.totalQty * (o.unitPrice + (o.printFeePerUnit || 0)) + (o.designFee || 0))}</strong></div>
           <div class="summary-row"><span>Phí vận chuyển</span><strong>${formatCurrency(o.shippingFee)}</strong></div>
           <div class="summary-row"><span>Đã đặt cọc</span><strong class="text-success">${o.depositPaid ? formatCurrency(o.depositAmount) : 'Chưa cọc'}</strong></div>
           <div class="summary-row summary-total">
@@ -1373,7 +1373,7 @@
     root.querySelector('#form-contact').onsubmit = (e) => {
       e.preventDefault();
       Store.addContactMessage(user, root.querySelector('#ct-sub').value, root.querySelector('#ct-msg').value);
-      window.DesInk.App.toast('Đã gửi tin nhắn tới bộ phận Sales!', 'success');
+      window.DesInk.App.toast('Đã gửi tin nhắn tới Nhân viên hỗ trợ!', 'success');
       e.target.reset();
     };
   }

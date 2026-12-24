@@ -64,6 +64,7 @@
       ? orders.filter((o) => o.status === 'HOAN_TAT')
       : orders.filter((o) => o.status === 'HOAN_TAT' && inRange(o.deliveredAt || o.createdAt));
     const revenue = periodPayments.reduce((s, p) => s + (p.amount || 0), 0);
+    const estimatedProfit = Math.round(revenue * 0.35);
     const pendingCancels = orders.filter((o) => o.status === 'CHO_DUYET_HUY');
     const lowStock = db.materials.filter((m) => m.stock <= m.minThreshold);
 
@@ -129,7 +130,7 @@
         <div class="kpi-card" data-go="admin-monitor"><div class="kpi-icon">${kpiIcon('edit')}</div><div><div class="kpi-value">${designing}</div><div class="kpi-label">Đơn đang thiết kế</div></div></div>
         <div class="kpi-card" data-go="admin-monitor"><div class="kpi-icon">${kpiIcon('gear')}</div><div><div class="kpi-value">${producing}</div><div class="kpi-label">Đơn đang sản xuất</div></div></div>
         <div class="kpi-card" data-go="admin-monitor"><div class="kpi-icon">${kpiIcon('check')}</div><div><div class="kpi-value">${periodCompleted.length}</div><div class="kpi-label">Đơn hoàn tất (${escapeHtml(range.label)})</div></div></div>
-        <div class="kpi-card" data-go="admin-ops"><div class="kpi-icon">${kpiIcon('coin')}</div><div><div class="kpi-value" style="font-size:23px">${formatCurrency(revenue)}</div><div class="kpi-label">Doanh thu đã xác minh</div></div></div>
+        <div class="kpi-card" data-go="admin-ops"><div class="kpi-icon">${kpiIcon('coin')}</div><div><div class="kpi-value" style="font-size:23px">${formatCurrency(revenue)}</div><div class="kpi-label">Doanh thu đã xác minh</div><div class="text-success" style="font-size:12px;font-weight:600;margin-top:2px">Lợi nhuận ước tính: ${formatCurrency(estimatedProfit)}</div></div></div>
       </div>
       ${overdueCount > 0 ? `<div class="card mb-2" style="background:#fef2f2;border:1px solid #fecaca;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px" data-reveal><span style="color:#991b1b;font-weight:600">⚠ Phát hiện ${overdueCount} đơn hàng đang chậm tiến độ so với hạn giao!</span><button type="button" class="btn btn-outline btn-sm" id="adm-view-overdue">Xem ngay →</button></div>` : ''}
 
@@ -137,7 +138,7 @@
         <section class="card">
           <div class="card-header">
             <h3 class="card-title">Biểu đồ doanh thu theo tháng (triệu đ)</h3>
-            <span class="badge badge-blue">Dòng tiền cọc + Hoàn tất</span>
+            <span class="badge badge-blue">Lợi nhuận ước tính ~35%</span>
           </div>
           <div class="bar-chart">
             ${monthlyBars.map((b) => `
@@ -371,7 +372,7 @@
     root.innerHTML = `
       <div class="page-header" data-reveal>
         <div>
-          <h1 class="page-title">Sản phẩm &amp; Phôi áo</h1>
+          <h1 class="page-title">Sản phẩm</h1>
           <p class="page-subtitle">Tự động áp dụng Soft Delete nếu đã phát sinh đơn hàng, hoặc Hard Delete nếu chưa có đơn</p>
         </div>
         <button type="button" class="btn btn-primary" id="adm-add-prod">+ Thêm sản phẩm</button>
@@ -475,7 +476,7 @@
 
     root.innerHTML = `
       <div class="page-header" data-reveal>
-        <h1 class="page-title">Hủy đơn &amp; Sự cố</h1>
+        <h1 class="page-title">Hủy đơn và Sự cố</h1>
       </div>
 
       <div class="filter-bar" data-reveal>
@@ -488,7 +489,7 @@
         ${opsTab === 'cancels' ? `
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Lý do hủy</th><th>Đề xuất hoàn</th><th>Trạng thái</th><th>Quyết định Admin</th></tr></thead>
+              <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Lý do hủy</th><th>Đề xuất hoàn</th><th>Trạng thái</th><th>Quyết định Quản lý</th></tr></thead>
               <tbody>
                 ${cancels.length ? cancels.map((o) => `
                   <tr>
@@ -555,14 +556,14 @@
       b.onclick = () => {
         const r = Store.adminDecideCancel(b.dataset.oid, actor, b.dataset.dec, b.dataset.pct);
         if (r.ok) {
-          window.DesInk.App.toast(b.dataset.dec === 'APPROVE' ? 'Đã phê duyệt hủy đơn & hoàn tiền!' : 'Đã từ chối yêu cầu hủy đơn.', 'success');
+          window.DesInk.App.toast(b.dataset.dec === 'APPROVE' ? 'Đã phê duyệt hủy đơn và hoàn tiền!' : 'Đã từ chối yêu cầu hủy đơn.', 'success');
           window.DesInk.App.rerender();
         }
       };
     });
     root.querySelectorAll('[data-res-inc]').forEach((b) => {
       b.onclick = () => {
-        Store.resolveIncident(actor, b.dataset.resInc, 'Đã duyệt xuất bù phôi và kiểm tra máy in.');
+        Store.resolveIncident(actor, b.dataset.resInc, 'Đã duyệt xuất bù vật liệu và kiểm tra máy in.');
         window.DesInk.App.toast('Đã duyệt xử lý sự cố!', 'success');
         window.DesInk.App.rerender();
       };
@@ -633,7 +634,7 @@
                       <div class="flex-between" style="font-size:12px"><span>${o.progress}%</span></div>
                       <div class="progress-track"><div class="progress-fill ${o.status === 'HOAN_TAT' ? 'green' : (o.thieuVatTu || overdue ? 'red' : '')}" style="width:${o.progress}%"></div></div>
                     </td>
-                    <td>${statusBadge(o.status)} ${o.thieuVatTu ? `<span class="badge badge-red">Thiếu VT</span>` : ''} ${overdue ? `<span class="badge badge-red">⚠ Chậm tiến độ</span>` : ''}</td>
+                    <td>${statusBadge(o.status)} ${o.thieuVatTu ? `<span class="badge badge-red">Thiếu VL</span>` : ''} ${overdue ? `<span class="badge badge-red">⚠ Chậm tiến độ</span>` : ''}</td>
                     <td class="text-primary fw-700">${o.totalAmount ? formatCurrency(o.totalAmount) : 'Chờ báo giá'}</td>
                     <td class="text-success">${o.depositPaid ? formatCurrency(paidDeposit) : 'Chưa cọc'}</td>
                     <td>${o.totalAmount ? (o.remainingPaid ? `<span class="badge badge-green">Đã đủ</span>` : formatCurrency(remain)) : '--'}</td>
@@ -650,7 +651,7 @@
         <h3 class="card-title mb-2">Tổng quan cảnh báo vật liệu (${materials.length} mã)</h3>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>Mã VT</th><th>Tên vật liệu</th><th>Loại</th><th>Tồn hiện tại</th><th>Ngưỡng tối thiểu</th><th>Tình trạng</th></tr></thead>
+            <thead><tr><th>Mã VL</th><th>Tên vật liệu</th><th>Loại</th><th>Tồn hiện tại</th><th>Ngưỡng tối thiểu</th><th>Tình trạng</th></tr></thead>
             <tbody>
               ${materials.map((m) => {
                 const low = m.stock <= m.minThreshold;
