@@ -973,6 +973,7 @@
       if (inc.resolution) inc.resolution = String(inc.resolution).replace(/phôi áo/g, 'sản phẩm').replace(/phôi/g, 'vật liệu');
     });
     (data.orders || []).forEach((o) => {
+      if (o.productName) o.productName = String(o.productName).replace(/\s*\(Phôi\)/gi, '');
       if (o.assignedDesignerName === 'Trần Thị B') o.assignedDesignerName = 'Lê Minh Tuấn';
       if (o.note) o.note = String(o.note).replace(/phôi polo/g, 'vật liệu polo').replace(/phôi áo/g, 'sản phẩm');
       (o.versions || []).forEach((v) => {
@@ -1005,6 +1006,10 @@
       data.notifications = data.notifications.filter(
         (n) => n.id !== 'NT3' && !/DESINK10|mã giảm giá|voucher/i.test(String(n.title || '') + ' ' + String(n.body || ''))
       );
+      data.notifications.forEach((n) => {
+        if (n.title) n.title = String(n.title).replace(/nguyên vật liệu/gi, 'vật liệu').replace(/vật tư/gi, 'vật liệu');
+        if (n.body) n.body = String(n.body).replace(/nguyên vật liệu/gi, 'vật liệu').replace(/vật tư/gi, 'vật liệu');
+      });
     }
     if (Array.isArray(data.users)) {
       data.users.forEach((u) => {
