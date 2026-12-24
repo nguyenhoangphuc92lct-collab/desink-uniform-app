@@ -93,7 +93,7 @@
     root.innerHTML = `
       <div class="page-header" data-reveal>
         <div>
-          <h1 class="page-title">Xin chào, Admin !</h1>
+          <h1 class="page-title">Xin chào, Quản lý !</h1>
           <p class="page-subtitle">Bảng điều khiển tổng quan vận hành xưởng, doanh thu, kho và chất lượng QC</p>
         </div>
         <button type="button" class="btn btn-outline btn-sm" id="adm-reset-demo">↻ Khôi phục dữ liệu mẫu</button>
@@ -244,10 +244,10 @@
           <div class="auth-field">
             <label>Vai trò phân quyền (RBAC)</label>
             <select id="st-role" class="form-control">
-              ${['SALES', 'DESIGNER', 'PRODUCE', 'ADMIN'].map((r) => `<option value="${r}" ${(existing?.role || 'DESIGNER') === r ? 'selected' : ''}>${ROLE_LABELS[r]}</option>`).join('')}
+              ${['STAFF', 'ADMIN'].map((r) => `<option value="${r}" ${(existing?.role || 'STAFF') === r ? 'selected' : ''}>${ROLE_LABELS[r]}</option>`).join('')}
             </select>
           </div>
-          <div class="auth-field"><label>Chức danh</label><input id="st-pos" class="form-control" value="${escapeHtml(existing?.position || '')}" placeholder="Vd: Thiết kế, Sales..." /></div>
+          <div class="auth-field"><label>Chức danh</label><input id="st-pos" class="form-control" value="${escapeHtml(existing?.position || '')}" placeholder="Vd: Nhân viên, Quản lý..." /></div>
         </div>
         ${!existing ? `<p class="text-muted" style="font-size:12.5px">Mật khẩu mặc định khởi tạo cho nhân viên mới: <strong>Desink@123</strong></p>` : ''}
       `,
@@ -277,8 +277,8 @@
     root.innerHTML = `
       <div class="page-header" data-reveal>
         <div>
-          <h1 class="page-title">Nhân viên &amp; Phân quyền</h1>
-          <p class="page-subtitle">Quản lý tài khoản nhân viên theo vai trò (chặn tự khóa chính tài khoản Admin đang đăng nhập)</p>
+          <h1 class="page-title">Nhân viên và Phân quyền</h1>
+          <p class="page-subtitle">Quản lý tài khoản Nhân viên và Quản lý (chặn tự khóa chính tài khoản đang đăng nhập)</p>
         </div>
         <button type="button" class="btn btn-primary" id="adm-add-staff">+ Thêm nhân viên</button>
       </div>
@@ -323,14 +323,14 @@
 
   function openProductModal(actor, existing) {
     window.DesInk.App.openModal(
-      existing ? `Chỉnh sửa sản phẩm — ${existing.sku}` : 'Thêm sản phẩm / Phôi áo mới',
+      existing ? `Chỉnh sửa sản phẩm — ${existing.sku}` : 'Thêm sản phẩm mới',
       `
         <div class="grid-2">
           <div class="auth-field"><label>Mã sản phẩm (SKU)</label><input id="pm-sku" class="form-control" value="${escapeHtml(existing?.sku || '')}" placeholder="Vd: #TS11" ${existing ? 'disabled' : ''} /></div>
           <div class="auth-field"><label>Tên sản phẩm <span class="req">*</span></label><input id="pm-name" class="form-control" value="${escapeHtml(existing?.name || '')}" /></div>
           <div class="auth-field"><label>Danh mục</label><select id="pm-cat" class="form-control">${['Áo polo', 'Áo thun'].map((c) => `<option ${existing?.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
           <div class="auth-field"><label>Chất liệu</label><input id="pm-fab" class="form-control" value="${escapeHtml(existing?.fabric || 'Cotton 100%')}" /></div>
-          <div class="auth-field"><label>Đơn giá phôi (đ) <span class="req">*</span></label><input id="pm-price" type="number" class="form-control" value="${existing?.price || 199000}" /></div>
+          <div class="auth-field"><label>Đơn giá sản phẩm (đ) <span class="req">*</span></label><input id="pm-price" type="number" class="form-control" value="${existing?.price || 199000}" /></div>
           <div class="auth-field"><label>Trạng thái</label><select id="pm-status" class="form-control">${['Còn hàng', 'Hết hàng', 'Ngừng kinh doanh'].map((s) => `<option ${existing?.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
         </div>
         <div class="auth-field"><label>Mô tả</label><textarea id="pm-desc" class="form-control">${escapeHtml(existing?.description || '')}</textarea></div>
@@ -579,8 +579,8 @@
     root.innerHTML = `
       <div class="page-header" data-reveal>
         <div>
-          <h1 class="page-title">Giám sát đơn hàng &amp; Tồn kho</h1>
-          <p class="page-subtitle">Góc nhìn tổng hợp chỉ đọc dành riêng cho Quản trị viên (tách biệt với màn hình tác nghiệp của Sales / Designer / Sản xuất)</p>
+          <h1 class="page-title">Giám sát đơn hàng và Tồn kho</h1>
+          <p class="page-subtitle">Góc nhìn tổng hợp chỉ đọc dành riêng cho Quản lý xưởng</p>
         </div>
       </div>
 
@@ -634,7 +634,7 @@
       </section>
 
       <section class="card" data-reveal>
-        <h3 class="card-title mb-2">Tổng quan cảnh báo nguyên vật liệu (${materials.length} mã)</h3>
+        <h3 class="card-title mb-2">Tổng quan cảnh báo vật liệu (${materials.length} mã)</h3>
         <div class="table-wrap">
           <table class="data-table">
             <thead><tr><th>Mã VT</th><th>Tên vật liệu</th><th>Loại</th><th>Tồn hiện tại</th><th>Ngưỡng tối thiểu</th><th>Tình trạng</th></tr></thead>

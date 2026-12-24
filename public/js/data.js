@@ -57,7 +57,7 @@
   function isRoleAllowedInPortal(role, portal) {
     const p = portal || getPortal();
     if (p === 'CUSTOMER') return role === 'CUSTOMER';
-    return ['SALES', 'DESIGNER', 'PRODUCE', 'ADMIN'].includes(role);
+    return ['STAFF', 'ADMIN', 'SALES', 'DESIGNER', 'PRODUCE'].includes(role);
   }
   const INK_PER_SHIRT_LITER = 0.015;
   const OTP_TTL_SECONDS = 180; // 3 phút (thống nhất Doc 1.1)
@@ -68,17 +68,13 @@
 
   const ROLE_LABELS = {
     CUSTOMER: 'Khách hàng',
-    SALES: 'Nhân viên Sales',
-    DESIGNER: 'Nhân viên Thiết kế',
-    PRODUCE: 'Nhân viên Sản xuất',
-    ADMIN: 'Quản trị viên (Admin)'
+    STAFF: 'Nhân viên',
+    ADMIN: 'Quản lý'
   };
 
   const ROLE_DEFAULT_VIEW = {
     CUSTOMER: 'customer-home',
-    SALES: 'sales-home',
-    DESIGNER: 'designer-home',
-    PRODUCE: 'produce-home',
+    STAFF: 'staff-home',
     ADMIN: 'admin-home'
   };
 
@@ -209,48 +205,18 @@
           ]
         },
         {
-          id: 'NV02',
-          code: '#NV02',
+          id: 'NV01',
+          code: '#NV01',
           name: 'Lê Minh Tuấn',
-          email: 'sales@desink.vn',
+          email: 'staff@desink.vn',
           phone: '0900200001',
           passwordHash: demoHash,
-          role: 'SALES',
+          role: 'STAFF',
           status: 'ACTIVE',
-          position: 'Nhân viên Sales',
+          position: 'Nhân viên',
           failedLoginCount: 0,
           lockedUntil: null,
           createdAt: '2026-05-01T08:00:00Z',
-          addresses: []
-        },
-        {
-          id: 'NV01',
-          code: '#NV01',
-          name: 'Trần Thị B',
-          email: 'designer@desink.vn',
-          phone: '0900300001',
-          passwordHash: demoHash,
-          role: 'DESIGNER',
-          status: 'ACTIVE',
-          position: 'Thiết kế',
-          failedLoginCount: 0,
-          lockedUntil: null,
-          createdAt: '2026-05-05T08:00:00Z',
-          addresses: []
-        },
-        {
-          id: 'NV03',
-          code: '#NV03',
-          name: 'Phạm Hoàng Nam',
-          email: 'produce@desink.vn',
-          phone: '0900400001',
-          passwordHash: demoHash,
-          role: 'PRODUCE',
-          status: 'ACTIVE',
-          position: 'Sản xuất & Kho',
-          failedLoginCount: 0,
-          lockedUntil: null,
-          createdAt: '2026-05-10T08:00:00Z',
           addresses: []
         },
         {
@@ -262,7 +228,7 @@
           passwordHash: demoHash,
           role: 'ADMIN',
           status: 'ACTIVE',
-          position: 'Quản lý xưởng',
+          position: 'Quản lý',
           failedLoginCount: 0,
           lockedUntil: null,
           createdAt: '2026-04-01T08:00:00Z',
@@ -953,18 +919,18 @@
       ],
 
       notifications: [
-        { id: 'NT1', role: 'CUSTOMER', userId: 'KH01', category: 'order', title: 'Đơn hàng #DH0123 đang sản xuất', body: 'Xưởng đã xuất kho vật tư và đạt 70% tiến độ in ấn.', time: '2026-09-27T08:30:00Z', read: false },
-        { id: 'NT2', role: 'CUSTOMER', userId: 'KH01', category: 'order', title: 'Mẫu thiết kế #DH0124 đã sẵn sàng', body: 'Nhân viên thiết kế Trần Thị B đã gửi Phiên bản 2. Vui lòng xem và xác nhận duyệt.', time: '2026-09-26T16:40:00Z', read: false },
-        { id: 'NT4', role: 'SALES', userId: null, category: 'order', title: 'Yêu cầu báo giá mới #DH0125', body: 'Khách hàng Nguyễn Văn A vừa gửi yêu cầu 15 áo polo "CRIMSON".', time: '2026-09-27T07:45:00Z', read: false },
-        { id: 'NT5', role: 'SALES', userId: null, category: 'order', title: 'Yêu cầu hủy đơn #DH0129', body: 'Khách hàng Hoàng Việt Anh đề nghị hủy đơn và hoàn tiền cọc.', time: '2026-09-27T10:20:00Z', read: false },
-        { id: 'NT6', role: 'DESIGNER', userId: null, category: 'order', title: 'Đợi duyệt mẫu #DH0124', body: 'Phiên bản 2 của đơn #DH0124 đang chờ khách phản hồi.', time: '2026-09-26T16:40:00Z', read: false },
-        { id: 'NT7', role: 'PRODUCE', userId: null, category: 'system', title: 'Cảnh báo thiếu vật tư #VT01', body: 'Đơn #DH0128 cần 600 áo polo vải cotton nhưng kho chỉ còn 120 áo.', time: '2026-09-27T08:00:00Z', read: false },
-        { id: 'NT8', role: 'ADMIN', userId: null, category: 'system', title: 'Cảnh báo kho & đơn hủy', body: 'Có 2 vật tư chạm ngưỡng tối thiểu và 1 yêu cầu hủy đơn chờ phê duyệt.', time: '2026-09-27T10:25:00Z', read: false }
+        { id: 'NT1', role: 'CUSTOMER', userId: 'KH01', category: 'order', title: 'Đơn hàng #DH0123 đang sản xuất', body: 'Xưởng đã xuất kho vật liệu và đạt 70% tiến độ in ấn.', time: '2026-09-27T08:30:00Z', read: false },
+        { id: 'NT2', role: 'CUSTOMER', userId: 'KH01', category: 'order', title: 'Mẫu thiết kế #DH0124 đã sẵn sàng', body: 'Nhân viên đã gửi Phiên bản 2. Vui lòng xem và xác nhận duyệt.', time: '2026-09-26T16:40:00Z', read: false },
+        { id: 'NT4', role: 'STAFF', userId: null, category: 'order', title: 'Yêu cầu báo giá mới #DH0125', body: 'Khách hàng Nguyễn Văn A vừa gửi yêu cầu 15 áo polo "CRIMSON".', time: '2026-09-27T07:45:00Z', read: false },
+        { id: 'NT5', role: 'STAFF', userId: null, category: 'order', title: 'Yêu cầu hủy đơn #DH0129', body: 'Khách hàng Hoàng Việt Anh đề nghị hủy đơn và hoàn tiền cọc.', time: '2026-09-27T10:20:00Z', read: false },
+        { id: 'NT6', role: 'STAFF', userId: null, category: 'order', title: 'Đợi duyệt mẫu #DH0124', body: 'Phiên bản 2 của đơn #DH0124 đang chờ khách phản hồi.', time: '2026-09-26T16:40:00Z', read: false },
+        { id: 'NT7', role: 'STAFF', userId: null, category: 'system', title: 'Cảnh báo thiếu vật liệu #VT01', body: 'Đơn #DH0128 cần 600 áo polo vải cotton nhưng kho chỉ còn 120 áo.', time: '2026-09-27T08:00:00Z', read: false },
+        { id: 'NT8', role: 'ADMIN', userId: null, category: 'system', title: 'Cảnh báo kho và đơn hủy', body: 'Có 2 vật liệu chạm ngưỡng tối thiểu và 1 yêu cầu hủy đơn chờ phê duyệt.', time: '2026-09-27T10:25:00Z', read: false }
       ],
 
       auditLogs: [
-        { id: 'AUD1', actor: 'Hệ thống', action: 'Khởi tạo dữ liệu', target: 'DesInk DB', detail: 'Nạp dữ liệu mẫu 5 vai trò & 7 đơn hàng.', time: '2026-09-27T07:00:00Z' },
-        { id: 'AUD2', actor: 'Phạm Hoàng Nam', action: 'Xuất kho sản xuất', target: '#DH0123', detail: 'Xuất 5 áo thun đen #VT02 & 0.08L mực #VT04.', time: '2026-09-27T08:30:00Z' }
+        { id: 'AUD1', actor: 'Hệ thống', action: 'Khởi tạo dữ liệu', target: 'DesInk DB', detail: 'Nạp dữ liệu mẫu 3 vai trò (Khách hàng, Nhân viên, Quản lý) và 7 đơn hàng.', time: '2026-09-27T07:00:00Z' },
+        { id: 'AUD2', actor: 'Lê Minh Tuấn', action: 'Xuất kho sản xuất', target: '#DH0123', detail: 'Xuất 5 áo thun đen #VT02 và 0.08L mực #VT04.', time: '2026-09-27T08:30:00Z' }
       ],
 
       contactMessages: [],
@@ -972,7 +938,9 @@
     };
   }
 
-  const DEMO_USER_IDS = new Set(['KH01', 'KH02', 'NV00', 'NV01', 'NV02', 'NV03']);
+  const DEMO_USER_IDS = new Set(['KH01', 'KH02', 'NV00', 'NV01']);
+  const LEGACY_DEMO_STAFF_DROP = new Set(['NV02', 'NV03']);
+  const LEGACY_STAFF_ROLES = new Set(['SALES', 'DESIGNER', 'PRODUCE']);
   const DEMO_ORDER_IDS = new Set(['DH0123', 'DH0124', 'DH0125', 'DH0126', 'DH0127', 'DH0128', 'DH0129']);
   const DEMO_PAYMENT_IDS = new Set(['PAY01', 'PAY02', 'PAY03', 'PAY04', 'PAY05', 'PAY06', 'PAY07']);
   const DEMO_INCIDENT_IDS = new Set(['INC01']);
@@ -995,9 +963,57 @@
         (n) => n.id !== 'NT3' && !/DESINK10|mã giảm giá|voucher/i.test(String(n.title || '') + ' ' + String(n.body || ''))
       );
     }
-    (data.users || []).forEach((u) => {
-      if (typeof u.isDemo !== 'boolean') u.isDemo = DEMO_USER_IDS.has(u.id);
-    });
+    if (Array.isArray(data.users)) {
+      data.users.forEach((u) => {
+        if (typeof u.isDemo !== 'boolean') {
+          u.isDemo = DEMO_USER_IDS.has(u.id) || LEGACY_DEMO_STAFF_DROP.has(u.id);
+        }
+      });
+      // Gộp các tài khoản demo nhân viên cũ (NV01/NV02/NV03) thành duy nhất 1 tài khoản demo Nhân viên NV01
+      data.users = data.users.filter((u) => !(u.isDemo && LEGACY_DEMO_STAFF_DROP.has(u.id)));
+      data.users.forEach((u) => {
+        if (LEGACY_STAFF_ROLES.has(u.role)) {
+          u.role = 'STAFF';
+          u.position = 'Nhân viên';
+        }
+        if (u.id === 'NV01' && u.isDemo) {
+          u.code = '#NV01';
+          u.name = 'Lê Minh Tuấn';
+          u.email = 'staff@desink.vn';
+          u.phone = '0900200001';
+          u.role = 'STAFF';
+          u.position = 'Nhân viên';
+        }
+        if (u.id === 'NV00' && u.isDemo) {
+          u.position = 'Quản lý';
+        }
+      });
+      // Đảm bảo vẫn tồn tại NV01 demo nếu dữ liệu cũ chỉ còn NV02/NV03
+      if (!data.users.some((u) => u.role === 'STAFF' && u.isDemo)) {
+        const adminDemo = data.users.find((u) => u.id === 'NV00');
+        data.users.push({
+          id: 'NV01',
+          code: '#NV01',
+          name: 'Lê Minh Tuấn',
+          email: 'staff@desink.vn',
+          phone: '0900200001',
+          passwordHash: adminDemo ? adminDemo.passwordHash : hashPw('Desink@123'),
+          role: 'STAFF',
+          isDemo: true,
+          status: 'ACTIVE',
+          position: 'Nhân viên',
+          failedLoginCount: 0,
+          lockedUntil: null,
+          createdAt: '2026-05-01T08:00:00Z',
+          addresses: []
+        });
+      }
+    }
+    if (Array.isArray(data.notifications)) {
+      data.notifications.forEach((n) => {
+        if (LEGACY_STAFF_ROLES.has(n.role)) n.role = 'STAFF';
+      });
+    }
     (data.orders || []).forEach((o) => {
       if (typeof o.isDemoData !== 'boolean') o.isDemoData = DEMO_ORDER_IDS.has(o.id);
     });
@@ -1056,7 +1072,7 @@
         });
         targetDb.notifications.unshift({
           id: uid('NT'),
-          role: 'SALES',
+          role: 'STAFF',
           userId: null,
           category: 'order',
           title: `Đơn ${o.code} quá hạn cọc 48h`,
@@ -1448,19 +1464,19 @@
     order.thieuVatTu = missing;
     if (missing) {
       pushNotification(
-        'PRODUCE',
-        `Cảnh báo thiếu vật tư cho ${order.code}`,
+        'STAFF',
+        `Cảnh báo thiếu vật liệu cho ${order.code}`,
         `Đơn ${order.code} cần ${needShirts} ${shirtMat.name} và ${needInk}L mực. Vui lòng nhập kho!`,
         'system'
       );
       pushNotification(
         'ADMIN',
         `Tạm giữ sản xuất ${order.code}`,
-        `Đơn bị tạm giữ do thiếu nguyên vật liệu trong kho.`,
+        `Đơn bị tạm giữ do thiếu vật liệu trong kho.`,
         'system'
       );
       saveDb();
-      return { ok: false, missing: true, message: `Thiếu vật tư (${shirtMat.name}: cần ${needShirts}, tồn ${shirtMat.stock}). Đã tạo yêu cầu nhập kho tự động!` };
+      return { ok: false, missing: true, message: `Thiếu vật liệu (${shirtMat.name}: cần ${needShirts}, tồn ${shirtMat.stock}). Đã tạo yêu cầu nhập kho tự động!` };
     }
 
     if (autoDeduct && !order.materialReserved) {
@@ -1473,7 +1489,7 @@
         qty: needShirts,
         supplier: `Đơn ${order.code}`,
         staffName: actorName || 'Hệ thống',
-        note: `Xuất phôi tự động cho đơn ${order.code}`,
+        note: `Xuất sản phẩm tự động cho đơn ${order.code}`,
         createdAt: nowISO()
       });
       if (inkMat) {
@@ -1493,11 +1509,11 @@
       order.materialReserved = true;
 
       if (shirtMat.stock <= shirtMat.minThreshold) {
-        pushNotification('PRODUCE', `Vật tư ${shirtMat.code} sắp hết`, `Tồn kho ${shirtMat.name} còn ${shirtMat.stock} ${shirtMat.unit} (tối thiểu ${shirtMat.minThreshold}).`, 'system');
+        pushNotification('STAFF', `Vật liệu ${shirtMat.code} sắp hết`, `Tồn kho ${shirtMat.name} còn ${shirtMat.stock} ${shirtMat.unit} (tối thiểu ${shirtMat.minThreshold}).`, 'system');
         pushNotification('ADMIN', `Cảnh báo tồn kho ${shirtMat.code}`, `${shirtMat.name} dưới ngưỡng tối thiểu (${shirtMat.stock}/${shirtMat.minThreshold}).`, 'system');
       }
       if (inkMat && inkMat.stock <= inkMat.minThreshold) {
-        pushNotification('PRODUCE', `Vật tư ${inkMat.code} sắp hết`, `Tồn kho ${inkMat.name} còn ${inkMat.stock} ${inkMat.unit}.`, 'system');
+        pushNotification('STAFF', `Vật liệu ${inkMat.code} sắp hết`, `Tồn kho ${inkMat.name} còn ${inkMat.stock} ${inkMat.unit}.`, 'system');
       }
     }
 
@@ -1544,7 +1560,7 @@
     });
 
     if (unlockedCodes.length) {
-      pushNotification('PRODUCE', `Đã đủ vật tư cho ${unlockedCodes.join(', ')}`, `Các đơn hàng chờ đã được mở khóa sẵn sàng sản xuất.`, 'system');
+      pushNotification('STAFF', `Đã đủ vật liệu cho ${unlockedCodes.join(', ')}`, `Các đơn hàng chờ đã được mở khóa sẵn sàng sản xuất.`, 'system');
     }
     return unlockedCodes;
   }
@@ -1642,19 +1658,14 @@
   function startRegister(form) {
     reloadFromStorage();
     const portal = getPortal();
+    if (portal === 'STAFF') {
+      return { ok: false, error: 'Chức năng đăng ký tài khoản chỉ dành cho Khách hàng. Tài khoản Nhân viên do Quản lý cấp phát.' };
+    }
     const name = String(form.name || '').trim();
     const phone = normalizePhone(form.phone);
     const password = String(form.password || '');
     const confirmPassword = String(form.confirmPassword || '');
-
-    let role = 'CUSTOMER';
-    if (portal === 'STAFF') {
-      const requestedRole = String(form.role || 'SALES').toUpperCase();
-      if (!['SALES', 'DESIGNER', 'PRODUCE', 'ADMIN'].includes(requestedRole)) {
-        return { ok: false, error: 'Vai trò nhân viên không hợp lệ.' };
-      }
-      role = requestedRole;
-    }
+    const role = 'CUSTOMER';
 
     if (!name) return { ok: false, error: 'Vui lòng nhập họ và tên.' };
     if (!validatePhone(phone)) return { ok: false, error: 'Số điện thoại phải gồm đúng 10 chữ số bắt đầu bằng 0.' };
@@ -1666,8 +1677,8 @@
       return { ok: false, error: 'Số điện thoại này đã được đăng ký tài khoản. Vui lòng chuyển sang Đăng nhập hoặc dùng SĐT khác.' };
     }
 
-    const email = role === 'CUSTOMER' ? '' : `${phone}@desink.vn`;
-    const position = ROLE_LABELS[role] || 'Khách hàng';
+    const email = '';
+    const position = 'Khách hàng';
     const otp = issueOtp('REGISTER', phone, { name, email, phone, passwordHash: hashPw(password), role, position });
     return { ok: true, otp };
   }
@@ -1898,8 +1909,8 @@
     };
 
     db.orders.unshift(newOrder);
-    pushNotification('SALES', `Yêu cầu thiết kế mới ${code}`, `${user.name} gửi yêu cầu ${totalQty} × ${product.name}.`, 'order', null, !!user.isDemo);
-    pushNotification('CUSTOMER', `Đã tiếp nhận yêu cầu ${code}`, 'Bộ phận Sales sẽ sớm kiểm tra và gửi báo giá đặt cọc.', 'order', user.id, !!user.isDemo);
+    pushNotification('STAFF', `Yêu cầu thiết kế mới ${code}`, `${user.name} gửi yêu cầu ${totalQty} × ${product.name}.`, 'order', null, !!user.isDemo);
+    pushNotification('CUSTOMER', `Đã tiếp nhận yêu cầu ${code}`, 'Nhân viên xưởng sẽ sớm kiểm tra và gửi báo giá đặt cọc.', 'order', user.id, !!user.isDemo);
     logAudit(user.name, 'Gửi yêu cầu thiết kế', code, `Sản phẩm ${product.name}, SL: ${totalQty}`, !!user.isDemo);
     saveDb(`Khách gửi yêu cầu thiết kế ${code}`);
     return { ok: true, order: newOrder };
@@ -1918,7 +1929,7 @@
     const unitPrice = Math.max(1000, Number(form.unitPrice) || product.price);
     const designFee = Math.max(0, Number(form.designFee) || 100000);
     const totalAmount = totalQty * (unitPrice + estPrint) + designFee + 25000;
-    const status = form.status || (actor.role === 'DESIGNER' ? 'CHO_THIET_KE' : (actor.role === 'PRODUCE' ? 'CHO_SAN_XUAT' : 'CHO_XAC_NHAN'));
+    const status = form.status || 'CHO_XAC_NHAN';
     const sizes = { S: 0, M: totalQty, L: 0, XL: 0, '2XL': 0 };
 
     const newOrder = {
@@ -1961,8 +1972,8 @@
       carrier: '',
       materialReserved: false,
       thieuVatTu: false,
-      assignedDesignerId: actor.role === 'DESIGNER' ? actor.id : 'NV01',
-      assignedDesignerName: actor.role === 'DESIGNER' ? actor.name : 'Trần Thị B',
+      assignedDesignerId: actor.role === 'STAFF' ? actor.id : 'NV01',
+      assignedDesignerName: actor.role === 'STAFF' ? actor.name : 'Lê Minh Tuấn',
       versions: [],
       history: [{
         status,
@@ -2059,8 +2070,8 @@
         isDemoData: !!o.isDemoData,
         createdAt: nowISO()
       });
-    pushNotification('DESIGNER', `Đơn thiết kế mới ${o.code}`, `Khách đã thanh toán cọc. Vui lòng lên mẫu mockup 4 góc.`, 'order');
-    pushNotification('CUSTOMER', `Thanh toán cọc ${o.code} thành công`, `Đơn đã được chuyển tới nhà thiết kế ${o.assignedDesignerName}.`, 'order', o.customerId);
+    pushNotification('STAFF', `Đơn thiết kế mới ${o.code}`, `Khách đã thanh toán cọc. Vui lòng lên mẫu mockup 4 góc.`, 'order');
+    pushNotification('CUSTOMER', `Thanh toán cọc ${o.code} thành công`, `Đơn đã được chuyển tới nhân viên phụ trách thiết kế.`, 'order', o.customerId);
     logAudit(actor.name, 'Thanh toán cọc (Webhook)', o.code, `Thu ${formatCurrency(o.depositAmount)} qua ${o.paymentMethod}.`);
     saveDb(`Đã thanh toán cọc ${o.code}`);
     return { ok: true, order: o };
@@ -2127,7 +2138,7 @@
       time: nowISO(),
       note: feedback.trim()
     });
-    pushNotification('DESIGNER', `Khách yêu cầu sửa mẫu ${o.code}`, feedback.trim(), 'order');
+    pushNotification('STAFF', `Khách yêu cầu sửa mẫu ${o.code}`, feedback.trim(), 'order');
     logAudit(actor.name, 'Yêu cầu chỉnh sửa mẫu', o.code, feedback.trim());
     saveDb(`Khách yêu cầu chỉnh sửa ${o.code}`);
     return { ok: true, order: o };
@@ -2147,7 +2158,7 @@
       time: nowISO(),
       note: `Đã khóa file chuẩn in Is_Final = TRUE (${finalVer.vectorFile}). Chờ khách xác nhận đặt hàng sản xuất.`
     });
-    pushNotification('DESIGNER', `Khách đã duyệt ${o.code}`, `${finalVer.label} đã được chốt để in ấn.`, 'order');
+    pushNotification('STAFF', `Khách đã duyệt ${o.code}`, `${finalVer.label} đã được chốt để in ấn.`, 'order');
     pushNotification('CUSTOMER', `Đã duyệt mẫu ${o.code}`, 'Bạn có thể tiến hành đặt hàng sản xuất ngay!', 'order', o.customerId);
     logAudit(actor.name, 'Duyệt mẫu thiết kế', o.code, `Khóa phiên bản ${finalVer.label}.`);
     saveDb(`Khách đã duyệt mẫu ${o.code}`);
@@ -2211,7 +2222,7 @@
 
     const invCheck = checkAndReserveMaterialsForOrder(o, 'Hệ thống', false);
     if (!invCheck.missing) {
-      pushNotification('PRODUCE', `Lệnh sản xuất mới ${o.code}`, `Kho đủ vật tư cho ${totalQty} × ${o.productName}. Sẵn sàng in ấn!`, 'order');
+      pushNotification('STAFF', `Lệnh sản xuất mới ${o.code}`, `Kho đủ vật liệu cho ${totalQty} × ${o.productName}. Sẵn sàng in ấn!`, 'order');
     }
     pushNotification('CUSTOMER', `Đặt hàng thành công ${o.code}`, invCheck.missing ? 'Đơn đang chờ xưởng bổ sung phôi áo và sẽ sớm sản xuất.' : 'Đơn hàng đã chuyển xuống xưởng chờ sản xuất.', 'order', o.customerId);
     logAudit(actor.name, 'Chốt đơn & Thanh toán', o.code, `Tổng ${formatCurrency(o.totalAmount)}.`);
@@ -2440,7 +2451,7 @@
       time: nowISO(),
       note: `Lý do: ${reason.trim()}`
     });
-    pushNotification('SALES', `Yêu cầu hủy đơn ${o.code}`, reason.trim(), 'order');
+    pushNotification('STAFF', `Yêu cầu hủy đơn ${o.code}`, reason.trim(), 'order');
     pushNotification('ADMIN', `Đơn ${o.code} chờ duyệt hủy`, `Đề xuất hoàn dự kiến: ${refundPercent}%`, 'system');
     logAudit(actor.name, 'Yêu cầu hủy đơn', o.code, reason.trim());
     saveDb(`Yêu cầu hủy đơn ${o.code}`);
@@ -2456,7 +2467,7 @@
     o.cancelRequest.refundAmount = Math.round((paidTotal * pct) / 100);
     o.cancelRequest.salesProposed = true;
     o.cancelRequest.salesNote = String(note || '').trim();
-    pushNotification('ADMIN', `Sales đề xuất hoàn tiền ${o.code}`, `Mức hoàn: ${pct}% (${formatCurrency(o.cancelRequest.refundAmount)}).`, 'system');
+    pushNotification('ADMIN', `Nhân viên đề xuất hoàn tiền ${o.code}`, `Mức hoàn: ${pct}% (${formatCurrency(o.cancelRequest.refundAmount)}).`, 'system');
     logAudit(actor.name, 'Đề xuất hoàn tiền', o.code, `${pct}% (${formatCurrency(o.cancelRequest.refundAmount)})`);
     saveDb();
     return { ok: true, order: o };
@@ -2538,7 +2549,7 @@
       u.name = name;
       u.email = email;
       u.phone = phone;
-      u.role = form.role || u.role;
+      u.role = form.role ? (form.role === 'ADMIN' ? 'ADMIN' : 'STAFF') : u.role;
       u.position = form.position || ROLE_LABELS[u.role] || u.position;
       logAudit(actor.name, 'Cập nhật nhân viên', u.code, `${u.name} (${u.position})`);
       saveDb();
@@ -2547,7 +2558,7 @@
       if (db.users.some((x) => normalizeEmail(x.email) === email)) return { ok: false, error: 'Email đã tồn tại trong hệ thống.' };
       if (db.users.some((x) => normalizePhone(x.phone) === phone)) return { ok: false, error: 'Số điện thoại đã tồn tại trong hệ thống.' };
       const code = form.code ? (form.code.startsWith('#') ? form.code : '#' + form.code) : '#NV' + String(db.users.filter((x) => x.role !== 'CUSTOMER').length + 1).padStart(2, '0');
-      const role = form.role || 'DESIGNER';
+      const role = form.role === 'ADMIN' ? 'ADMIN' : 'STAFF';
       const u = {
         id: code.replace('#', ''),
         code,
@@ -2556,6 +2567,7 @@
         phone,
         passwordHash: hashPw('Desink@123'),
         role,
+        isDemo: false,
         status: 'ACTIVE',
         position: form.position || ROLE_LABELS[role],
         failedLoginCount: 0,
@@ -2691,14 +2703,20 @@
       message: String(message || '').trim(),
       createdAt: nowISO()
     });
-    pushNotification('SALES', `Tin nhắn liên hệ từ ${user.name}`, message, 'system');
+    pushNotification('STAFF', `Tin nhắn liên hệ từ ${user.name}`, message, 'system');
     saveDb();
     return { ok: true };
   }
 
+  function notificationMatchesRole(notifRole, userRole) {
+    if (notifRole === userRole) return true;
+    if (userRole === 'STAFF' && LEGACY_STAFF_ROLES.has(notifRole)) return true;
+    return false;
+  }
+
   function markNotificationsRead(user) {
     db.notifications.forEach((n) => {
-      if (n.role === user.role && (!n.userId || n.userId === user.id)) {
+      if (notificationMatchesRole(n.role, user.role) && (!n.userId || n.userId === user.id)) {
         n.read = true;
       }
     });
@@ -2752,7 +2770,7 @@
   function getUserNotifications(user) {
     if (!user) return [];
     return db.notifications.filter((n) => {
-      if (n.role !== user.role) return false;
+      if (!notificationMatchesRole(n.role, user.role)) return false;
       if (n.userId && n.userId !== user.id) return false;
       if (!user.isDemo && n.isDemoData) return false;
       return true;

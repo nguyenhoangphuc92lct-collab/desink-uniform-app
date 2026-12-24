@@ -111,11 +111,11 @@
         <div class="mini-stat-row mb-1" style="cursor:default"><span>Số tiền khách đã thanh toán</span><strong class="text-primary">${formatCurrency(paid)}</strong></div>
         <div class="mini-stat-row mb-2" style="cursor:default"><span>Lý do hủy</span><span>${escapeHtml(cr.reason)}</span></div>
         <div class="auth-field"><label>Đề xuất tỷ lệ hoàn cọc (%)</label><input id="rf-pct" type="number" min="0" max="100" class="form-control" value="${cr.refundPercent || 80}" /></div>
-        <div class="auth-field"><label>Ghi chú gửi Admin</label><textarea id="rf-note" class="form-control" placeholder="Vd: Đã trao đổi khách, đề xuất hoàn 80%...">${escapeHtml(cr.salesNote || '')}</textarea></div>
+        <div class="auth-field"><label>Ghi chú gửi Quản lý</label><textarea id="rf-note" class="form-control" placeholder="Vd: Đã trao đổi khách, đề xuất hoàn 80%...">${escapeHtml(cr.salesNote || '')}</textarea></div>
       `,
       `
         <button type="button" class="btn btn-ghost" onclick="window.DesInk.App.closeModal()">Đóng</button>
-        <button type="button" class="btn btn-primary" id="rf-send">Gửi đề xuất hoàn tiền tới Admin</button>
+        <button type="button" class="btn btn-primary" id="rf-send">Gửi đề xuất hoàn tiền tới Quản lý</button>
       `,
       'modal-sm'
     );
@@ -123,7 +123,7 @@
       const r = Store.salesProposeRefund(order.id, user, document.getElementById('rf-pct').value, document.getElementById('rf-note').value);
       if (!r.ok) return window.DesInk.App.toast(r.error, 'error');
       window.DesInk.App.closeModal();
-      window.DesInk.App.toast('Đã gửi đề xuất hoàn tiền tới Admin!', 'success');
+      window.DesInk.App.toast('Đã gửi đề xuất hoàn tiền tới Quản lý!', 'success');
       window.DesInk.App.rerender();
     };
   }
@@ -209,33 +209,49 @@
     };
   }
 
-  function renderSalesHome(root, user) {
+  function renderStaffHome(root, user) {
+    const db = Store.getDb();
     const orders = Store.getVisibleOrders(user);
     const waitQuote = orders.filter((o) => o.status === 'CHO_XAC_NHAN');
-    const designing = orders.filter((o) => ['CHO_THIET_KE', 'CHO_DUYET_MAU', 'YEU_CAU_CHINH_SUA'].includes(o.status));
-    const producing = orders.filter((o) => ['CHO_SAN_XUAT', 'DANG_SAN_XUAT', 'DANG_QC'].includes(o.status));
+    const needDesign = orders.filter((o) => ['CHO_THIET_KE', 'YEU_CAU_CHINH_SUA'].includes(o.status));
+    const waitApproval = orders.filter((o) => o.status === 'CHO_DUYET_MAU');
+    const producing = orders.filter((o) => ['CHO_SAN_XUAT', 'DANG_SAN_XUAT', 'DANG_QC', 'LOI_SAN_XUAT_IN_LAI'].includes(o.status));
     const cancels = orders.filter((o) => o.status === 'CHO_DUYET_HUY');
+    const lowStock = db.materials.filter((m) => m.stock <= m.minThreshold);
+
+    const quickActionHtml = (o) => {
+      if (o.status === 'CHO_XAC_NHAN') {
+        return `<button type="button" class="btn btn-primary btn-sm" data-quote="${o.id}">Báo giá</button>`;
+      }
+      if (['CHO_THIET_KE', 'YEU_CAU_CHINH_SUA'].includes(o.status)) {
+        return `<button type="button" class="btn btn-primary btn-sm" data-design="${o.id}">Gửi mẫu</button>`;
+      }
+      if (['CHO_SAN_XUAT', 'DANG_SAN_XUAT', 'DANG_QC', 'LOI_SAN_XUAT_IN_LAI'].includes(o.status)) {
+        return `<button type="button" class="btn btn-outline btn-sm" data-go="produce-orders">Sản xuất</button>`;
+      }
+      return `<button type="button" class="btn btn-ghost btn-sm" data-contact="${o.id}">Liên hệ</button>`;
+    };
 
     root.innerHTML = `
       <div class="page-header" data-reveal>
         <div>
-          <h1 class="page-title">Xin chào, nhân viên Sales !</h1>
-          <p class="page-subtitle">Theo dõi yêu cầu thiết kế mới, lập báo giá cọc và chăm sóc khách hàng</p>
+          <h1 class="page-title">Xin chào, Nhân viên !</h1>
+          <p class="page-subtitle">Không gian nội bộ thống nhất: báo giá, thiết kế mẫu, sản xuất, QC và kho vật liệu</p>
         </div>
         <button type="button" class="btn btn-primary btn-sm" id="sh-new-order">+ Tạo đơn mới</button>
       </div>
 
       <div class="kpi-grid" data-reveal>
-        <div class="kpi-card" data-go="sales-orders"><div class="kpi-icon">${kpiIcon('edit')}</div><div><div class="kpi-value">${waitQuote.length}</div><div class="kpi-label">Yêu cầu chờ báo giá</div></div></div>
-        <div class="kpi-card" data-go="sales-orders"><div class="kpi-icon">${kpiIcon('clock')}</div><div><div class="kpi-value">${designing.length}</div><div class="kpi-label">Đơn đang thiết kế</div></div></div>
-        <div class="kpi-card" data-go="sales-orders"><div class="kpi-icon">${kpiIcon('gear')}</div><div><div class="kpi-value">${producing.length}</div><div class="kpi-label">Đơn đang sản xuất</div></div></div>
-        <div class="kpi-card" data-go="sales-orders"><div class="kpi-icon">${kpiIcon('check')}</div><div><div class="kpi-value">${orders.length}</div><div class="kpi-label">Tổng đơn tháng này</div></div></div>
+        <div class="kpi-card" data-go="sales-orders"><div class="kpi-icon">${kpiIcon('edit')}</div><div><div class="kpi-value">${waitQuote.length}</div><div class="kpi-label">Chờ báo giá</div></div></div>
+        <div class="kpi-card" data-go="designer-orders"><div class="kpi-icon">${kpiIcon('clock')}</div><div><div class="kpi-value">${needDesign.length}</div><div class="kpi-label">Cần thiết kế / sửa mẫu</div></div></div>
+        <div class="kpi-card" data-go="produce-orders"><div class="kpi-icon">${kpiIcon('gear')}</div><div><div class="kpi-value">${producing.length}</div><div class="kpi-label">Đang sản xuất / QC</div></div></div>
+        <div class="kpi-card" data-go="produce-inventory"><div class="kpi-icon">${kpiIcon('alert')}</div><div><div class="kpi-value">${lowStock.length}</div><div class="kpi-label">Vật liệu sắp hết</div></div></div>
       </div>
 
       <div class="dashboard-split" data-reveal>
         <section class="card">
           <div class="card-header">
-            <h3 class="card-title">Đơn hàng gần đây</h3>
+            <h3 class="card-title">Đơn hàng gần đây (${orders.length})</h3>
             <button type="button" class="link-more" data-go="sales-orders">Xem tất cả →</button>
           </div>
           ${orders.length ? `
@@ -243,13 +259,13 @@
               <table class="data-table">
                 <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
                 <tbody>
-                  ${orders.slice(0, 6).map((o) => `
+                  ${orders.slice(0, 8).map((o) => `
                     <tr>
                       <td><strong>${escapeHtml(o.code)}</strong></td>
                       <td>${escapeHtml(o.customerName)}</td>
                       <td>${escapeHtml(o.productName)}</td>
                       <td>${statusBadge(o.status)}</td>
-                      <td>${o.status === 'CHO_XAC_NHAN' ? `<button type="button" class="btn btn-primary btn-sm" data-quote="${o.id}">Báo giá</button>` : `<button type="button" class="btn btn-ghost btn-sm" data-contact="${o.id}">Liên hệ</button>`}</td>
+                      <td>${quickActionHtml(o)}</td>
                     </tr>
                   `).join('')}
                 </tbody>
@@ -259,11 +275,23 @@
         </section>
 
         <section class="card">
-          <h3 class="card-title mb-2">Việc cần thực hiện</h3>
+          <h3 class="card-title mb-2">Việc cần thực hiện hôm nay</h3>
           ${waitQuote.map((o) => `
             <div class="mini-stat-row mb-1" data-quote="${o.id}">
               <span>📝 Báo giá yêu cầu <strong>${escapeHtml(o.code)}</strong></span>
-              <span class="badge badge-orange">Cần xử lý</span>
+              <span class="badge badge-orange">Báo giá</span>
+            </div>
+          `).join('')}
+          ${needDesign.map((o) => `
+            <div class="mini-stat-row mb-1" data-design="${o.id}">
+              <span>🎨 ${o.status === 'YEU_CAU_CHINH_SUA' ? 'Sửa mẫu' : 'Thiết kế'} <strong>${escapeHtml(o.code)}</strong></span>
+              <span class="badge badge-purple">Thiết kế</span>
+            </div>
+          `).join('')}
+          ${producing.filter((o) => o.status === 'DANG_QC' || o.status === 'CHO_SAN_XUAT').map((o) => `
+            <div class="mini-stat-row mb-1" data-go="produce-orders">
+              <span>${o.status === 'DANG_QC' ? '🔍 Kiểm tra QC' : '🏭 Chờ sản xuất'} <strong>${escapeHtml(o.code)}</strong></span>
+              <span class="badge ${o.thieuVatTu ? 'badge-red' : 'badge-cyan'}">${o.thieuVatTu ? 'Thiếu VL' : (o.status === 'DANG_QC' ? 'QC' : 'Sản xuất')}</span>
             </div>
           `).join('')}
           ${cancels.map((o) => `
@@ -272,7 +300,19 @@
               <span class="badge badge-red">Đơn hủy</span>
             </div>
           `).join('')}
-          ${!waitQuote.length && !cancels.length ? `<div class="empty-state">Tất cả đầu việc đã hoàn tất!</div>` : ''}
+          ${lowStock.map((m) => `
+            <div class="mini-stat-row mb-1" data-go="produce-inventory">
+              <span>📦 Nhập vật liệu <strong>${escapeHtml(m.code)}</strong> (${m.stock}/${m.minThreshold})</span>
+              <span class="badge badge-red">Sắp hết</span>
+            </div>
+          `).join('')}
+          ${waitApproval.length ? `
+            <div class="mini-stat-row mb-1" data-go="designer-orders">
+              <span>⏳ ${waitApproval.length} mẫu đang chờ khách duyệt</span>
+              <span class="badge badge-yellow">Theo dõi</span>
+            </div>
+          ` : ''}
+          ${!waitQuote.length && !needDesign.length && !producing.filter((o) => o.status === 'DANG_QC' || o.status === 'CHO_SAN_XUAT').length && !cancels.length && !lowStock.length ? `<div class="empty-state">Tất cả đầu việc đã hoàn tất!</div>` : ''}
         </section>
       </div>
     `;
@@ -282,12 +322,19 @@
     root.querySelectorAll('[data-quote]').forEach((el) => {
       el.onclick = () => { const o = orders.find((x) => x.id === el.dataset.quote); if (o) openQuoteModal(o, user); };
     });
+    root.querySelectorAll('[data-design]').forEach((el) => {
+      el.onclick = () => { const o = orders.find((x) => x.id === el.dataset.design); if (o) openUploadMockupModal(o, user); };
+    });
     root.querySelectorAll('[data-refund]').forEach((el) => {
       el.onclick = () => { const o = orders.find((x) => x.id === el.dataset.refund); if (o) openRefundModal(o, user); };
     });
     root.querySelectorAll('[data-contact]').forEach((el) => {
       el.onclick = () => { const o = orders.find((x) => x.id === el.dataset.contact); if (o) renderOrderContactModal(o); };
     });
+  }
+
+  function renderSalesHome(root, user) {
+    renderStaffHome(root, user);
   }
 
   function renderSalesOrders(root, user, searchQuery) {
@@ -305,7 +352,7 @@
 
     root.innerHTML = `
       <div class="page-header" data-reveal>
-        <h1 class="page-title">Đơn hàng</h1>
+        <h1 class="page-title">Đơn hàng và Báo giá</h1>
         <div class="flex gap-2">
           <select id="so-filter" class="filter-select">
             <option value="ALL">Mọi trạng thái</option>
@@ -666,7 +713,7 @@
     });
     root.innerHTML = `
       <div class="page-header" data-reveal>
-        <h1 class="page-title">Thiết kế (${list.length})</h1>
+        <h1 class="page-title">Thiết kế mẫu (${list.length})</h1>
         <div class="flex gap-2">
           <select id="ds-filter" class="filter-select">
             <option value="ALL">Mọi trạng thái</option>
@@ -920,7 +967,7 @@
 
     root.innerHTML = `
       <div class="page-header" data-reveal>
-        <h1 class="page-title">Sản xuất &amp; Tiến độ (${list.length})</h1>
+        <h1 class="page-title">Sản xuất và QC (${list.length})</h1>
         <div class="flex gap-2">
           <select id="pr-filter" class="filter-select">
             <option value="ALL">Mọi trạng thái</option>
@@ -1015,15 +1062,15 @@
       <div class="page-header" data-reveal>
         <h1 class="page-title">Kho vật liệu</h1>
         <div class="flex gap-2">
-          <button type="button" class="category-pill ${invTab === 'stock' ? 'active' : ''}" data-itab="stock">Tồn kho &amp; Yêu cầu nhập</button>
+          <button type="button" class="category-pill ${invTab === 'stock' ? 'active' : ''}" data-itab="stock">Tồn kho và Yêu cầu nhập</button>
           <button type="button" class="category-pill ${invTab === 'logs' ? 'active' : ''}" data-itab="logs">Lịch sử Xuất / Nhập (${logs.length})</button>
-          <button type="button" class="btn btn-primary btn-sm" id="inv-add-mat">+ Thêm vật tư</button>
+          <button type="button" class="btn btn-primary btn-sm" id="inv-add-mat">+ Thêm vật liệu</button>
         </div>
       </div>
 
       ${invTab === 'stock' ? `
         <section class="card mb-2" data-reveal>
-          <h3 class="card-title mb-2">Yêu cầu nhập vật tư (tự động từ đơn thiếu hàng)</h3>
+          <h3 class="card-title mb-2">Yêu cầu nhập vật liệu (tự động từ đơn thiếu hàng)</h3>
           <div class="table-wrap">
             <table class="data-table">
               <thead><tr><th>Mã</th><th>Vật liệu</th><th>Cần nhập</th><th>Đơn liên quan</th><th>Thao tác</th></tr></thead>
@@ -1112,6 +1159,7 @@
   }
 
   window.DesInk.StaffViews = {
+    renderStaffHome,
     renderSalesHome,
     renderSalesOrders,
     renderCustomersList,

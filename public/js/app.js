@@ -8,7 +8,7 @@
   let globalSearch = '';
   let revealObserver = null;
 
-  // Ma trận phân quyền màn hình nghiêm ngặt: Mỗi vai trò CHỈ được xem đúng tập view của mình
+  // Ma trận phân quyền màn hình: 3 vai trò (Khách hàng, Nhân viên, Quản lý)
   const ALLOWED_VIEWS_BY_ROLE = {
     CUSTOMER: [
       'customer-home',
@@ -22,31 +22,24 @@
       'shared-notifications',
       'shared-account'
     ],
-    SALES: [
-      'sales-home',
+    STAFF: [
+      'staff-home',
       'sales-orders',
-      'sales-customers',
-      'shared-notifications',
-      'shared-account'
-    ],
-    DESIGNER: [
-      'designer-home',
       'designer-orders',
-      'shared-notifications',
-      'shared-account'
-    ],
-    PRODUCE: [
-      'produce-home',
       'produce-orders',
       'produce-inventory',
+      'sales-customers',
       'shared-notifications',
       'shared-account'
     ],
     ADMIN: [
       'admin-home',
       'admin-monitor',
+      'sales-orders',
+      'designer-orders',
       'admin-produce',
       'admin-inventory',
+      'sales-customers',
       'admin-staff',
       'admin-products',
       'admin-pricing',
@@ -93,42 +86,28 @@
         { id: 'customer-contact', label: 'Liên hệ', icon: 'chat', match: ['customer-contact'] }
       ];
     }
-    if (role === 'SALES') {
+    if (role === 'STAFF') {
       return [
-        { id: 'sales-home', label: 'Trang chủ', icon: 'home' },
-        { id: 'sales-orders', label: 'Đơn hàng', icon: 'orders' },
+        { id: 'staff-home', label: 'Trang chủ', icon: 'home' },
+        { id: 'sales-orders', label: 'Đơn hàng và Báo giá', icon: 'orders' },
+        { id: 'designer-orders', label: 'Thiết kế mẫu', icon: 'edit' },
+        { id: 'produce-orders', label: 'Sản xuất và QC', icon: 'gear' },
+        { id: 'produce-inventory', label: 'Kho vật liệu', icon: 'box' },
         { id: 'sales-customers', label: 'Khách hàng', icon: 'people' },
         { id: 'shared-notifications', label: 'Thông báo', icon: 'bell', badge: notifBadge },
         { id: 'shared-account', label: 'Tài khoản', icon: 'user' }
       ];
     }
-    if (role === 'DESIGNER') {
-      return [
-        { id: 'designer-home', label: 'Trang chủ', icon: 'home' },
-        { id: 'designer-orders', label: 'Thiết kế', icon: 'edit' },
-        { id: 'shared-notifications', label: 'Thông báo', icon: 'bell', badge: notifBadge },
-        { id: 'shared-account', label: 'Tài khoản', icon: 'user' }
-      ];
-    }
-    if (role === 'PRODUCE') {
-      return [
-        { id: 'produce-home', label: 'Trang chủ', icon: 'home' },
-        { id: 'produce-orders', label: 'Sản xuất', icon: 'gear' },
-        { id: 'produce-inventory', label: 'Kho vật tư', icon: 'box' },
-        { id: 'shared-notifications', label: 'Thông báo', icon: 'bell', badge: notifBadge },
-        { id: 'shared-account', label: 'Tài khoản', icon: 'user' }
-      ];
-    }
-    // ADMIN — Quản trị, giám sát & theo dõi sản xuất
+    // ADMIN — Quản lý xưởng
     return [
       { id: 'admin-home', label: 'Trang chủ', icon: 'home' },
-      { id: 'admin-monitor', label: 'Giám sát đơn & Kho', icon: 'eye' },
+      { id: 'admin-monitor', label: 'Giám sát đơn và Kho', icon: 'eye' },
       { id: 'admin-produce', label: 'Sản xuất', icon: 'gear' },
-      { id: 'admin-inventory', label: 'Kho vật tư', icon: 'box' },
+      { id: 'admin-inventory', label: 'Kho vật liệu', icon: 'box' },
       { id: 'admin-staff', label: 'Nhân viên', icon: 'user' },
       { id: 'admin-products', label: 'Sản phẩm', icon: 'bag' },
       { id: 'admin-pricing', label: 'Bảng giá in', icon: 'tag' },
-      { id: 'admin-ops', label: 'Hủy & Sự cố', icon: 'shield' },
+      { id: 'admin-ops', label: 'Hủy và Sự cố', icon: 'shield' },
       { id: 'shared-notifications', label: 'Thông báo', icon: 'bell', badge: notifBadge },
       { id: 'shared-account', label: 'Tài khoản', icon: 'user' }
     ];
@@ -184,7 +163,7 @@
     const unread = Store.getUserNotifications(user).filter((n) => !n.read).length;
     const placeholder = user.role === 'CUSTOMER'
       ? 'Tìm kiếm sản phẩm áo đồng phục...'
-      : (user.role === 'SALES' ? 'Tìm mã đơn (#DH0123), khách hàng...' : 'Tìm kiếm nhanh...');
+      : 'Tìm mã đơn (#DH0123), khách hàng...';
 
     tb.innerHTML = `
       <div class="search-box">
@@ -215,7 +194,7 @@
       if (e.key === 'Enter') {
         globalSearch = sInput.value.trim();
         if (user.role === 'CUSTOMER') navigate('customer-products');
-        else if (user.role === 'SALES') navigate('sales-orders');
+        else if (user.role === 'STAFF') navigate('sales-orders');
         else if (user.role === 'ADMIN') navigate('admin-monitor');
         else rerender();
       }
@@ -258,14 +237,12 @@
       case 'customer-tracking': CustomerViews.renderTracking(root, user); break;
       case 'customer-contact': CustomerViews.renderContact(root, user); break;
 
-      case 'sales-home': StaffViews.renderSalesHome(root, user); break;
+      case 'staff-home': StaffViews.renderStaffHome(root, user); break;
       case 'sales-orders': StaffViews.renderSalesOrders(root, user, globalSearch); break;
       case 'sales-customers': StaffViews.renderCustomersList(root, user); break;
 
-      case 'designer-home': StaffViews.renderDesignerHome(root, user); break;
       case 'designer-orders': StaffViews.renderDesignerOrders(root, user); break;
 
-      case 'produce-home': StaffViews.renderProduceHome(root, user); break;
       case 'produce-orders': StaffViews.renderProduceOrders(root, user); break;
       case 'produce-inventory': StaffViews.renderInventory(root, user); break;
 

@@ -1,5 +1,5 @@
 {
-  "version": 189,
+  "version": 195,
   "db": {
     "users": [
       {
@@ -34,50 +34,18 @@
         "isDemo": true
       },
       {
-        "id": "NV02",
-        "code": "#NV02",
-        "name": "Lê Minh Tuấn",
-        "email": "sales@desink.vn",
-        "phone": "0900200001",
-        "passwordHash": "$2b$10$r4aqnvdsnk",
-        "role": "SALES",
-        "status": "ACTIVE",
-        "position": "Nhân viên Sales",
-        "failedLoginCount": 0,
-        "lockedUntil": null,
-        "createdAt": "2026-05-01T08:00:00Z",
-        "addresses": [],
-        "isDemo": true
-      },
-      {
         "id": "NV01",
         "code": "#NV01",
-        "name": "Trần Thị B",
-        "email": "designer@desink.vn",
-        "phone": "0900300001",
+        "name": "Lê Minh Tuấn",
+        "email": "staff@desink.vn",
+        "phone": "0900200001",
         "passwordHash": "$2b$10$r4aqnvdsnk",
-        "role": "DESIGNER",
+        "role": "STAFF",
         "status": "ACTIVE",
-        "position": "Thiết kế",
+        "position": "Nhân viên",
         "failedLoginCount": 0,
         "lockedUntil": null,
         "createdAt": "2026-05-05T08:00:00Z",
-        "addresses": [],
-        "isDemo": true
-      },
-      {
-        "id": "NV03",
-        "code": "#NV03",
-        "name": "Phạm Hoàng Nam",
-        "email": "produce@desink.vn",
-        "phone": "0900400001",
-        "passwordHash": "$2b$10$r4aqnvdsnk",
-        "role": "PRODUCE",
-        "status": "ACTIVE",
-        "position": "Sản xuất & Kho",
-        "failedLoginCount": 0,
-        "lockedUntil": null,
-        "createdAt": "2026-05-10T08:00:00Z",
         "addresses": [],
         "isDemo": true
       },
@@ -90,7 +58,7 @@
         "passwordHash": "$2b$10$r4aqnvdsnk",
         "role": "ADMIN",
         "status": "ACTIVE",
-        "position": "Quản lý xưởng",
+        "position": "Quản lý",
         "failedLoginCount": 0,
         "lockedUntil": null,
         "createdAt": "2026-04-01T08:00:00Z",
@@ -144,10 +112,10 @@
         "email": "nl.sales@test.vn",
         "phone": "0922111222",
         "passwordHash": "$2b$10$sm11pxdsnk",
-        "role": "SALES",
+        "role": "STAFF",
         "isDemo": false,
         "status": "ACTIVE",
-        "position": "Nhân viên Sales",
+        "position": "Nhân viên",
         "failedLoginCount": 0,
         "lockedUntil": null,
         "createdAt": "2026-12-20T14:35:43.238Z",
@@ -2544,7 +2512,7 @@
       },
       {
         "id": "NTPS514X",
-        "role": "PRODUCE",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Lệnh sản xuất mới #DH0134",
@@ -2566,7 +2534,7 @@
       },
       {
         "id": "NTS992G5",
-        "role": "DESIGNER",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Khách đã duyệt #DH0134",
@@ -2588,7 +2556,7 @@
       },
       {
         "id": "NTWO7JLY",
-        "role": "DESIGNER",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Khách yêu cầu sửa mẫu #DH0134",
@@ -2621,7 +2589,7 @@
       },
       {
         "id": "NTQUDIID",
-        "role": "DESIGNER",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Đơn thiết kế mới #DH0134",
@@ -2654,7 +2622,7 @@
       },
       {
         "id": "NTIB24LZ",
-        "role": "SALES",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Yêu cầu thiết kế mới #DH0134",
@@ -2676,7 +2644,7 @@
       },
       {
         "id": "NTPWOSCO",
-        "role": "SALES",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Yêu cầu thiết kế mới #DH0133",
@@ -2709,7 +2677,7 @@
       },
       {
         "id": "NTK6NMJV",
-        "role": "PRODUCE",
+        "role": "STAFF",
         "userId": null,
         "category": "system",
         "title": "Cảnh báo thiếu vật tư cho #DH0127",
@@ -2753,7 +2721,7 @@
       },
       {
         "id": "NTFS5VRQ",
-        "role": "PRODUCE",
+        "role": "STAFF",
         "userId": null,
         "category": "system",
         "title": "Vật tư #VT04 sắp hết",
@@ -2775,7 +2743,7 @@
       },
       {
         "id": "NTHEMS8I",
-        "role": "PRODUCE",
+        "role": "STAFF",
         "userId": null,
         "category": "system",
         "title": "Vật tư #VT01 sắp hết",
@@ -2786,7 +2754,7 @@
       },
       {
         "id": "NT5VI8M0",
-        "role": "PRODUCE",
+        "role": "STAFF",
         "userId": null,
         "category": "system",
         "title": "Đã đủ vật tư cho #DH0132",
@@ -2808,7 +2776,7 @@
       },
       {
         "id": "NTTASQK4",
-        "role": "PRODUCE",
+        "role": "STAFF",
         "userId": null,
         "category": "system",
         "title": "Cảnh báo thiếu vật tư cho #DH0127",
@@ -2841,7 +2809,7 @@
       },
       {
         "id": "NTGHRYB5",
-        "role": "PRODUCE",
+        "role": "STAFF",
         "userId": null,
         "category": "system",
         "title": "Cảnh báo thiếu vật tư cho #DH0132",
@@ -2863,7 +2831,7 @@
       },
       {
         "id": "NTVA727Y",
-        "role": "DESIGNER",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Khách đã duyệt #DH0132",
@@ -2885,7 +2853,7 @@
       },
       {
         "id": "NT5MT847",
-        "role": "DESIGNER",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Khách yêu cầu sửa mẫu #DH0132",
@@ -2918,7 +2886,7 @@
       },
       {
         "id": "NTWX0ORB",
-        "role": "DESIGNER",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Đơn thiết kế mới #DH0132",
@@ -2951,7 +2919,7 @@
       },
       {
         "id": "NTKC1QC4",
-        "role": "SALES",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Yêu cầu thiết kế mới #DH0132",
@@ -2973,7 +2941,7 @@
       },
       {
         "id": "NTOK631Y",
-        "role": "SALES",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Yêu cầu hủy đơn #DH0131",
@@ -2995,7 +2963,7 @@
       },
       {
         "id": "NTFH71V7",
-        "role": "SALES",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Yêu cầu thiết kế mới #DH0131",
@@ -3017,7 +2985,7 @@
       },
       {
         "id": "NTLC89KH",
-        "role": "PRODUCE",
+        "role": "STAFF",
         "userId": null,
         "category": "system",
         "title": "Cảnh báo thiếu vật tư cho #DH0127",
@@ -3072,7 +3040,7 @@
       },
       {
         "id": "NTT1454C",
-        "role": "PRODUCE",
+        "role": "STAFF",
         "userId": null,
         "category": "system",
         "title": "Vật tư #VT04 sắp hết",
@@ -3094,7 +3062,7 @@
       },
       {
         "id": "NTRQRGYV",
-        "role": "PRODUCE",
+        "role": "STAFF",
         "userId": null,
         "category": "system",
         "title": "Vật tư #VT01 sắp hết",
@@ -3116,7 +3084,7 @@
       },
       {
         "id": "NTGRFXA3",
-        "role": "PRODUCE",
+        "role": "STAFF",
         "userId": null,
         "category": "system",
         "title": "Đã đủ vật tư cho #DH0128",
@@ -3160,7 +3128,7 @@
       },
       {
         "id": "NTWNEY29",
-        "role": "PRODUCE",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Lệnh sản xuất mới #DH0127",
@@ -3182,7 +3150,7 @@
       },
       {
         "id": "NTE654B9",
-        "role": "DESIGNER",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Đơn thiết kế mới #DH0125",
@@ -3226,7 +3194,7 @@
       },
       {
         "id": "NTZCAG6F",
-        "role": "SALES",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Yêu cầu thiết kế mới #DH0130",
@@ -3259,7 +3227,7 @@
       },
       {
         "id": "NT4",
-        "role": "SALES",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Yêu cầu báo giá mới #DH0125",
@@ -3270,7 +3238,7 @@
       },
       {
         "id": "NT5",
-        "role": "SALES",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Yêu cầu hủy đơn #DH0129",
@@ -3281,7 +3249,7 @@
       },
       {
         "id": "NT6",
-        "role": "DESIGNER",
+        "role": "STAFF",
         "userId": null,
         "category": "order",
         "title": "Đợi duyệt mẫu #DH0124",
@@ -3292,7 +3260,7 @@
       },
       {
         "id": "NT7",
-        "role": "PRODUCE",
+        "role": "STAFF",
         "userId": null,
         "category": "system",
         "title": "Cảnh báo thiếu vật tư #VT01",
@@ -4056,7 +4024,7 @@
     "contactMessages": [],
     "pendingOtp": null
   },
-  "updatedAt": "2026-12-22T04:30:17.191Z",
+  "updatedAt": "2026-12-24T10:20:48.936Z",
   "eventLabel": "Cập nhật dữ liệu",
-  "clientId": "tab_js587f10g9l8"
+  "clientId": "tab_w59xr6f3unzj"
 }

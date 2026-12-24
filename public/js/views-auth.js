@@ -8,7 +8,7 @@
 
   // Lưu nháp form để khi báo lỗi validation không bao giờ bị xóa trắng ô đã nhập
   let loginDraft = { identifier: '' };
-  let regDraft = { name: '', phone: '', password: '', confirmPassword: '', role: 'SALES', agreeTerms: false };
+  let regDraft = { name: '', phone: '', password: '', confirmPassword: '', agreeTerms: false };
   let forgotDraft = { identifier: '' };
 
   function eyeIcon(open) {
@@ -28,6 +28,7 @@
     const portal = Store.getPortal();
     const isStaffPortal = portal === 'STAFF';
     if (mode) authMode = mode;
+    if (isStaffPortal && authMode === 'register') authMode = 'login';
     clearOtpTimer();
     const root = document.getElementById('auth-root');
     if (!root) return;
@@ -39,7 +40,7 @@
     if (authMode === 'login') {
       formHtml = `
         <h1 class="auth-title">${isStaffPortal ? 'Đăng nhập Nội bộ' : 'Đăng nhập'}</h1>
-        <p class="auth-subtitle">${isStaffPortal ? 'Dành cho Sales, Designer, Sản xuất &amp; Admin — hỗ trợ cả tài khoản tự tạo &amp; Demo' : 'Chào mừng trở lại cổng Khách hàng xưởng in ấn DesInk'}</p>
+        <p class="auth-subtitle">${isStaffPortal ? 'Dành cho Nhân viên và Quản lý xưởng — truy cập toàn bộ nghiệp vụ nội bộ DesInk' : 'Chào mừng trở lại cổng Khách hàng xưởng in ấn DesInk'}</p>
         ${authError ? `<div class="auth-error">${Utils.escapeHtml(authError)}</div>` : ''}
         <form id="form-login" novalidate>
           <div class="auth-field">
@@ -59,30 +60,21 @@
           </div>
           <button type="submit" class="btn btn-primary auth-submit">ĐĂNG NHẬP</button>
         </form>
-        <p class="auth-footer-text">Bạn chưa có tài khoản? <button type="button" class="auth-link auth-link-danger" id="go-register-link">Tạo tài khoản mới (dữ liệu = 0)</button></p>
+        ${isStaffPortal
+          ? `<p class="auth-footer-text" style="font-size:13px;color:#64748b">Tài khoản Nhân viên mới do Quản lý tạo trong mục Nhân viên (dữ liệu ban đầu = 0).</p>`
+          : `<p class="auth-footer-text">Bạn chưa có tài khoản? <button type="button" class="auth-link auth-link-danger" id="go-register-link">Tạo tài khoản mới (dữ liệu = 0)</button></p>`}
         <p class="auth-footer-text" style="margin-top:8px;font-size:13px">${isStaffPortal ? 'Bạn là khách hàng? <a href="index.html" class="auth-link">Về Cổng Khách hàng →</a>' : 'Bạn là nhân viên xưởng? <a href="staff.html" class="auth-link">Mở Cổng Nội bộ →</a>'}</p>
       `;
     } else if (authMode === 'register') {
       formHtml = `
-        <h1 class="auth-title">${isStaffPortal ? 'Tạo tài khoản Nội bộ' : 'Đăng ký Khách hàng'}</h1>
-        <p class="auth-subtitle">${isStaffPortal ? 'Tài khoản mới bắt đầu với <strong>0 đơn / 0 thông báo</strong> để tự quản lý công việc riêng' : 'Tài khoản mới bắt đầu với <strong>0 đơn hàng</strong>, tự do chọn mẫu thiết kế theo ý thích'}</p>
+        <h1 class="auth-title">Đăng ký Khách hàng</h1>
+        <p class="auth-subtitle">Tài khoản mới bắt đầu với <strong>0 đơn hàng</strong>, tự do chọn mẫu thiết kế theo ý thích</p>
         ${authError ? `<div class="auth-error">${Utils.escapeHtml(authError)}</div>` : ''}
         <form id="form-register" novalidate>
           <div class="auth-field">
             <label for="reg-name">Họ và tên <span class="req">*</span></label>
             <input id="reg-name" class="form-control" type="text" value="${Utils.escapeHtml(regDraft.name)}" placeholder="Nhập họ và tên đầy đủ" required />
           </div>
-          ${isStaffPortal ? `
-            <div class="auth-field">
-              <label for="reg-role">Vai trò làm việc <span class="req">*</span></label>
-              <select id="reg-role" class="form-control">
-                <option value="SALES" ${regDraft.role === 'SALES' ? 'selected' : ''}>💼 Nhân viên Sales (Tiếp nhận &amp; Báo giá)</option>
-                <option value="DESIGNER" ${regDraft.role === 'DESIGNER' ? 'selected' : ''}>🎨 Nhân viên Thiết kế (Bản vẽ &amp; Mockup)</option>
-                <option value="PRODUCE" ${regDraft.role === 'PRODUCE' ? 'selected' : ''}>🏭 Nhân viên Sản xuất &amp; Kho (QC &amp; Vật tư)</option>
-                <option value="ADMIN" ${regDraft.role === 'ADMIN' ? 'selected' : ''}>🛡️ Quản trị viên (Admin)</option>
-              </select>
-            </div>
-          ` : ''}
           <div class="auth-field">
             <label for="reg-phone">Số điện thoại <span class="req">*</span></label>
             <input id="reg-phone" class="form-control" type="tel" value="${Utils.escapeHtml(regDraft.phone)}" placeholder="10 số bắt đầu bằng 0 (vd: 0987654321)" maxlength="10" required />
@@ -181,10 +173,8 @@
 
     const demoBtnsHtml = isStaffPortal
       ? `
-          <button type="button" class="demo-pill" data-demo-role="SALES">💼 Sales (Lê Minh Tuấn)</button>
-          <button type="button" class="demo-pill" data-demo-role="DESIGNER">🎨 Designer (Trần Thị B)</button>
-          <button type="button" class="demo-pill" data-demo-role="PRODUCE">🏭 Sản xuất &amp; Kho</button>
-          <button type="button" class="demo-pill" data-demo-role="ADMIN">🛡️ Admin (Quách Học Kỳ)</button>
+          <button type="button" class="demo-pill" data-demo-role="STAFF">💼 Nhân viên (Lê Minh Tuấn)</button>
+          <button type="button" class="demo-pill" data-demo-role="ADMIN">🛡️ Quản lý (Quách Học Kỳ)</button>
         `
       : `
           <button type="button" class="demo-pill" data-demo-role="CUSTOMER" data-demo-uid="KH01">👤 Nguyễn Văn A</button>
@@ -199,10 +189,10 @@
             <h2 class="brand-wordmark">DesInk</h2>
           </div>
           <div class="auth-tabs">
-            <button type="button" class="auth-tab ${isReg ? 'active' : ''}" id="tab-register">Đăng ký</button>
-            <button type="button" class="auth-tab ${!isReg ? 'active' : ''}" id="tab-login">${isStaffPortal ? 'Đăng nhập' : 'Đăng nhập'}</button>
+            ${isStaffPortal ? '' : `<button type="button" class="auth-tab ${isReg ? 'active' : ''}" id="tab-register">Đăng ký</button>`}
+            <button type="button" class="auth-tab ${!isReg ? 'active' : ''}" id="tab-login">Đăng nhập</button>
           </div>
-          <p class="auth-slogan">${isStaffPortal ? 'DesInk Workspace<br/>Hệ thống Nội bộ Nhân viên &amp; Quản lý' : 'Cổng Khách hàng DesInk<br/>Thiết kế &amp; Đặt in đồng phục theo yêu cầu'}</p>
+          <p class="auth-slogan">${isStaffPortal ? 'DesInk Workspace<br/>Hệ thống Nội bộ Nhân viên và Quản lý' : 'Cổng Khách hàng DesInk<br/>Thiết kế và Đặt in đồng phục theo yêu cầu'}</p>
         </div>
         <div class="auth-form-col">
           ${formHtml}
@@ -225,13 +215,11 @@
     const ph = root.querySelector('#reg-phone');
     const pw = root.querySelector('#reg-pw');
     const pw2 = root.querySelector('#reg-pw2');
-    const role = root.querySelector('#reg-role');
     const t = root.querySelector('#reg-terms');
     if (n) regDraft.name = n.value;
     if (ph) regDraft.phone = ph.value;
     if (pw) regDraft.password = pw.value;
     if (pw2) regDraft.confirmPassword = pw2.value;
-    if (role) regDraft.role = role.value;
     if (t) regDraft.agreeTerms = t.checked;
   }
 
@@ -298,7 +286,6 @@
           phone: regDraft.phone,
           password: regDraft.password,
           confirmPassword: regDraft.confirmPassword,
-          role: regDraft.role,
           agreeTerms: regDraft.agreeTerms
         });
         if (!res.ok) {
@@ -415,7 +402,7 @@
         authError = '';
         if (res.purpose === 'REGISTER') {
           loginDraft.identifier = res.user.phone;
-          regDraft = { name: '', phone: '', password: '', confirmPassword: '', role: 'SALES', agreeTerms: false };
+          regDraft = { name: '', phone: '', password: '', confirmPassword: '', agreeTerms: false };
           window.DesInk.App.toast(
             'Đăng ký tài khoản thành công! Vui lòng đăng nhập bằng số điện thoại và mật khẩu vừa tạo.',
             'success',

@@ -104,7 +104,7 @@
                 <div class="auth-field">
                   <label>Email công vụ <span class="text-muted" style="font-weight:500">(không thể tự đổi)</span></label>
                   <input id="pf-email" class="form-control" value="${escapeHtml(user.email || '')}" disabled readonly style="background:#f1f5f9;color:#64748b;cursor:not-allowed" />
-                  <div class="text-muted" style="font-size:12px;margin-top:4px">Email nhân viên do Quản trị viên quản lý, không thể tự thay đổi.</div>
+                  <div class="text-muted" style="font-size:12px;margin-top:4px">Email nhân viên do Quản lý quản lý, không thể tự thay đổi.</div>
                 </div>
                 <div class="auth-field"><label>Chức danh / Bộ phận</label><input class="form-control" value="${escapeHtml(user.position || Constants.ROLE_LABELS[user.role])}" disabled /></div>
               `
