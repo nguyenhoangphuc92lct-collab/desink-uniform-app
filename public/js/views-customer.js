@@ -164,7 +164,7 @@
           <div class="text-muted mt-1" style="font-size:13px">Số lượng: <strong>${qty}</strong> (${escapeHtml(sizesText(order.sizes))})</div>
         </div>
 
-        <div class="summary-row"><span>Tiền phôi (${qty} × ${formatCurrency(order.unitPrice || 0)})</span><strong>${formatCurrency(blankTotal)}</strong></div>
+        <div class="summary-row"><span>Tiền sản phẩm (${qty} × ${formatCurrency(order.unitPrice || 0)})</span><strong>${formatCurrency(blankTotal)}</strong></div>
         <div class="summary-row"><span>Phí in ${escapeHtml(order.printType)} (${qty} × ${formatCurrency(order.printFeePerUnit || 0)})</span><strong>${formatCurrency(printTotal)}</strong></div>
         <div class="summary-row"><span>Phí thiết kế</span><strong>${formatCurrency(designFee)}</strong></div>
         <div class="summary-row"><span>Phí vận chuyển</span><strong>${formatCurrency(shippingFee)}</strong></div>
@@ -182,10 +182,15 @@
       `,
       `
         <button type="button" class="btn btn-ghost" id="qs-track-btn">Xem lịch sử đơn</button>
+        <button type="button" class="btn btn-outline" id="qs-print-btn">🖨 In báo giá</button>
         <button type="button" class="btn btn-primary" id="qs-pay-btn">Thanh toán cọc (${formatCurrency(depositAmount)})</button>
       `,
       'modal-sm'
     );
+    document.getElementById('qs-print-btn').onclick = () => {
+      window.DesInk.App.closeModal();
+      window.DesInk.SharedViews.openInvoicePrintModal(order);
+    };
     document.getElementById('qs-track-btn').onclick = () => {
       window.DesInk.App.closeModal();
       selectedTrackingId = order.id;
@@ -196,7 +201,7 @@
       openPaymentQrModal(order, 'DEPOSIT', () => {
         const r = Store.payDeposit(order.id, user, 'Chuyển khoản ngân hàng');
         if (!r.ok) return window.DesInk.App.toast(r.error, 'error');
-        window.DesInk.App.toast(`Thanh toán cọc ${order.code} thành công! Đã chuyển tới Designer.`, 'success');
+        window.DesInk.App.toast(`Thanh toán cọc ${order.code} thành công! Đã chuyển tới Nhân viên thiết kế.`, 'success');
         window.DesInk.App.rerender();
       });
     };
@@ -1123,6 +1128,7 @@
             ${o.trackingCode ? `<div class="mt-1" style="font-size:13.5px">🚚 Vận đơn <strong>${escapeHtml(o.carrier)}</strong>: <code style="color:#1d6cef;font-weight:700">${escapeHtml(o.trackingCode)}</code></div>` : ''}
             <div class="flex gap-2 mt-2 flex-wrap">
               ${o.status === 'DANG_GIAO_HANG' ? `<button type="button" class="btn btn-success btn-sm" id="tr-confirm-received">✓ Xác nhận đã nhận hàng</button>` : ''}
+              <button type="button" class="btn btn-outline btn-sm" id="tr-print">🖨 In phiếu đơn</button>
               <button type="button" class="btn btn-ghost btn-sm" id="tr-cancel" ${canCancel ? '' : 'disabled title="Không thể hủy khi đang sản xuất/giao hàng"'}>Hủy đơn</button>
               <button type="button" class="btn btn-outline btn-sm" id="tr-contact">Liên hệ shop</button>
             </div>
@@ -1192,6 +1198,8 @@
     }
     const cancelBtn = root.querySelector('#tr-cancel');
     if (cancelBtn && canCancel) cancelBtn.onclick = () => openCancelModal(o, user);
+    const trPrintBtn = root.querySelector('#tr-print');
+    if (trPrintBtn) trPrintBtn.onclick = () => window.DesInk.SharedViews.openInvoicePrintModal(o);
     root.querySelector('#tr-contact').onclick = () => window.DesInk.App.navigate('customer-contact');
   }
 

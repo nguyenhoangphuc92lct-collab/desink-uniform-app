@@ -148,7 +148,7 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 28px 20px;
+  padding: 28px 20px 88px;
   gap: 18px;
 }
 
@@ -2383,6 +2383,83 @@ table.data-table tbody tr:last-child td {
 .text-success { color: var(--success); }
 .fw-700 { font-weight: 700; }
 
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--navy-900);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mobile-menu-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1190;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.sidebar-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.print-invoice-sheet {
+  background: #fff;
+  color: #000;
+  padding: 8px 4px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.print-invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 2px solid #173368;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.print-invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.print-invoice-table th,
+.print-invoice-table td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.print-invoice-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+
+#print-root {
+  display: none;
+}
+
 /* ============ Responsive ============ */
 @media (max-width: 1200px) {
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2398,15 +2475,62 @@ table.data-table tbody tr:last-child td {
   .auth-tab, .auth-tab.active { width: auto; padding: 0 22px; border-radius: 999px; height: 44px; font-size: 15px; }
   .auth-tab.active::before, .auth-tab.active::after { display: none; }
   .auth-form-col { padding: 28px 24px 32px; border-radius: 26px; }
+  .mobile-menu-btn { display: inline-flex; }
   .app-shell { flex-direction: column; }
-  .sidebar { width: 100%; height: auto; position: static; padding: 14px; }
-  .sidebar-nav { flex-direction: row; overflow-x: auto; padding-left: 0; }
-  .nav-item { white-space: nowrap; border-radius: 999px; }
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 270px;
+    max-width: 82vw;
+    height: 100vh;
+    z-index: 1200;
+    padding: 18px 14px;
+    transform: translateX(-100%);
+    transition: transform 0.25s var(--ease-out);
+    box-shadow: 12px 0 36px rgba(15, 23, 42, 0.28);
+    overflow-y: auto;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-nav { flex-direction: column; overflow-y: auto; overflow-x: hidden; padding-left: 4px; }
+  .nav-item { white-space: normal; border-radius: 14px; }
   .nav-item.active::before, .nav-item.active::after { display: none; }
-  .main-surface { border-radius: 24px 24px 0 0; }
-  .topbar { border-radius: 24px 24px 0 0; padding: 0 16px; }
-  .view-root { padding: 16px 16px 40px; }
+  .main-surface { border-radius: 0; }
+  .topbar { border-radius: 0; padding: 10px 14px; gap: 10px; flex-wrap: nowrap; }
+  .search-box { flex: 1; min-width: 0; }
+  .role-badge-static { display: none; }
+  .view-root { padding: 16px 14px 48px; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-2, .grid-3, .auth-grid-2 { grid-template-columns: 1fr; }
   .hero-overlay { max-width: 100%; background: rgba(226, 240, 255, 0.88); }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff !important; color: #000 !important; }
+  #scroll-progress,
+  .sidebar,
+  .sidebar-backdrop,
+  .topbar,
+  .back-to-top,
+  .toast-root,
+  .modal-backdrop,
+  .no-print {
+    display: none !important;
+  }
+  body.printing-invoice #app-shell,
+  body.printing-invoice #auth-root {
+    display: none !important;
+  }
+  body.printing-invoice #print-root {
+    display: block !important;
+    padding: 0;
+    background: #fff;
+  }
+  .print-invoice-sheet {
+    padding: 0;
+    font-size: 12.5pt;
+    color: #000;
+  }
 }

@@ -353,11 +353,12 @@
     root.innerHTML = `
       <div class="page-header" data-reveal>
         <h1 class="page-title">Đơn hàng và Báo giá</h1>
-        <div class="flex gap-2">
+        <div class="flex gap-2 flex-wrap">
           <select id="so-filter" class="filter-select">
             <option value="ALL">Mọi trạng thái</option>
             ${Object.entries(ORDER_STATUS).filter(([k]) => !['DA_HUY', 'CHO_DUYET_HUY'].includes(k)).map(([k, v]) => `<option value="${k}" ${salesFilter === k ? 'selected' : ''}>${v.label}</option>`).join('')}
           </select>
+          <button type="button" class="btn btn-outline btn-sm" id="so-export-csv">⬇ Xuất CSV</button>
           <button type="button" class="btn btn-primary btn-sm" id="so-new-order">+ Tạo đơn mới</button>
         </div>
       </div>
@@ -383,6 +384,7 @@
                     <td>
                       <div class="flex gap-2">
                         ${o.status === 'CHO_XAC_NHAN' ? `<button type="button" class="btn btn-primary btn-sm" data-quote="${o.id}">Báo giá</button>` : ''}
+                        <button type="button" class="btn btn-outline btn-sm" data-print-order="${o.id}">🖨 In</button>
                         <button type="button" class="btn btn-outline btn-sm" data-contact="${o.id}">Liên hệ</button>
                       </div>
                     </td>
@@ -417,8 +419,10 @@
     `;
 
     root.querySelector('#so-new-order').onclick = () => openStaffCreateOrderModal(user, 'CHO_XAC_NHAN');
+    root.querySelector('#so-export-csv').onclick = () => window.DesInk.SharedViews.exportOrdersCsv(list, 'desink-don-hang');
     root.querySelector('#so-filter').onchange = (e) => { salesFilter = e.target.value; renderSalesOrders(root, user, searchQuery); window.DesInk.App.refreshReveal(); };
     root.querySelectorAll('[data-quote]').forEach((b) => { b.onclick = () => { const o = orders.find((x) => x.id === b.dataset.quote); if (o) openQuoteModal(o, user); }; });
+    root.querySelectorAll('[data-print-order]').forEach((b) => { b.onclick = () => { const o = orders.find((x) => x.id === b.dataset.printOrder); if (o) window.DesInk.SharedViews.openInvoicePrintModal(o); }; });
     root.querySelectorAll('[data-contact]').forEach((b) => { b.onclick = () => { const o = orders.find((x) => x.id === b.dataset.contact); if (o) renderOrderContactModal(o); }; });
     root.querySelectorAll('[data-refund]').forEach((b) => { b.onclick = () => { const o = orders.find((x) => x.id === b.dataset.refund); if (o) openRefundModal(o, user); }; });
   }

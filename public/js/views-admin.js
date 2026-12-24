@@ -96,7 +96,10 @@
           <h1 class="page-title">Xin chào, Quản lý !</h1>
           <p class="page-subtitle">Bảng điều khiển tổng quan vận hành xưởng, doanh thu, kho và chất lượng QC</p>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" id="adm-reset-demo">↻ Khôi phục dữ liệu mẫu</button>
+        <div class="flex gap-2 flex-wrap">
+          <button type="button" class="btn btn-outline btn-sm" id="adm-export-report">⬇ Xuất CSV báo cáo</button>
+          <button type="button" class="btn btn-outline btn-sm" id="adm-reset-demo">↻ Khôi phục dữ liệu mẫu</button>
+        </div>
       </div>
 
       <section class="card mb-2" data-reveal style="padding:12px 16px">
@@ -223,6 +226,12 @@
         window.DesInk.App.navigate('admin-monitor');
       };
     }
+    root.querySelector('#adm-export-report').onclick = () => {
+      const targetList = (statsPeriod === 'custom' && (!statsStart && !statsEnd))
+        ? orders
+        : orders.filter((o) => inRange(o.deliveredAt || o.createdAt));
+      window.DesInk.SharedViews.exportOrdersCsv(targetList.length ? targetList : orders, `desink-bao-cao-${statsPeriod}`);
+    };
     root.querySelector('#adm-reset-demo').onclick = () => {
       Store.resetDemoData();
       window.DesInk.App.toast('Đã khôi phục toàn bộ dữ liệu mẫu ban đầu!', 'success');
@@ -589,7 +598,10 @@
       <section class="card mb-2" data-reveal>
         <div class="card-header flex-wrap gap-2">
           <h3 class="card-title">Toàn bộ đơn hàng trong xưởng (${orders.length}/${allOrders.length})</h3>
-          <span class="badge badge-blue">Chỉ giám sát</span>
+          <div class="flex gap-2" style="align-items:center">
+            <button type="button" class="btn btn-outline btn-sm" id="mon-export-csv">⬇ Xuất CSV</button>
+            <span class="badge badge-blue">Chỉ giám sát</span>
+          </div>
         </div>
         <div class="flex gap-2 flex-wrap mb-2" style="align-items:center">
           <input type="text" id="mon-search" class="form-control" style="height:36px;max-width:240px" placeholder="Tìm mã đơn / tên khách..." value="${escapeHtml(monSearch)}" />
@@ -605,7 +617,7 @@
         </div>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>SL</th><th>Tiến độ</th><th>Trạng thái</th><th>Giá trị</th><th>Đã cọc</th><th>Còn lại</th></tr></thead>
+            <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>SL</th><th>Tiến độ</th><th>Trạng thái</th><th>Giá trị</th><th>Đã cọc</th><th>Còn lại</th><th>In</th></tr></thead>
             <tbody>
               ${orders.length ? orders.map((o) => {
                 const overdue = Store.isOrderOverdue(o);
@@ -625,9 +637,10 @@
                     <td class="text-primary fw-700">${o.totalAmount ? formatCurrency(o.totalAmount) : 'Chờ báo giá'}</td>
                     <td class="text-success">${o.depositPaid ? formatCurrency(paidDeposit) : 'Chưa cọc'}</td>
                     <td>${o.totalAmount ? (o.remainingPaid ? `<span class="badge badge-green">Đã đủ</span>` : formatCurrency(remain)) : '--'}</td>
+                    <td><button type="button" class="btn btn-outline btn-sm" data-mon-print="${o.id}">🖨 In</button></td>
                   </tr>
                 `;
-              }).join('') : `<tr><td colspan="9" style="text-align:center;color:#64748b">Không tìm thấy đơn hàng phù hợp bộ lọc.</td></tr>`}
+              }).join('') : `<tr><td colspan="10" style="text-align:center;color:#64748b">Không tìm thấy đơn hàng phù hợp bộ lọc.</td></tr>`}
             </tbody>
           </table>
         </div>
@@ -658,6 +671,13 @@
       </section>
     `;
 
+    root.querySelector('#mon-export-csv').onclick = () => window.DesInk.SharedViews.exportOrdersCsv(orders, 'desink-giam-sat-don');
+    root.querySelectorAll('[data-mon-print]').forEach((b) => {
+      b.onclick = () => {
+        const o = allOrders.find((x) => x.id === b.dataset.monPrint);
+        if (o) window.DesInk.SharedViews.openInvoicePrintModal(o);
+      };
+    });
     root.querySelector('#mon-search').oninput = (e) => { monSearch = e.target.value; };
     root.querySelector('#mon-search').onkeydown = (e) => { if (e.key === 'Enter') { renderAdminMonitor(root, user); window.DesInk.App.refreshReveal(); } };
     root.querySelector('#mon-status').onchange = (e) => { monStatus = e.target.value; renderAdminMonitor(root, user); window.DesInk.App.refreshReveal(); };

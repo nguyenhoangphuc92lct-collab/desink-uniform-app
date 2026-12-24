@@ -64,8 +64,35 @@
     tag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
     shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
     eye: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
-    logout: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`
+    logout: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`,
+    menu: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`
   };
+
+  function ensureSidebarBackdrop() {
+    let bd = document.getElementById('sidebar-backdrop');
+    if (!bd) {
+      bd = document.createElement('div');
+      bd.id = 'sidebar-backdrop';
+      bd.className = 'sidebar-backdrop';
+      bd.onclick = closeMobileSidebar;
+      document.body.appendChild(bd);
+    }
+    return bd;
+  }
+
+  function openMobileSidebar() {
+    const sb = document.getElementById('sidebar');
+    const bd = ensureSidebarBackdrop();
+    if (sb) sb.classList.add('open');
+    if (bd) bd.classList.add('open');
+  }
+
+  function closeMobileSidebar() {
+    const sb = document.getElementById('sidebar');
+    const bd = document.getElementById('sidebar-backdrop');
+    if (sb) sb.classList.remove('open');
+    if (bd) bd.classList.remove('open');
+  }
 
   function isViewAllowed(user, viewId) {
     if (!user || !Store.isRoleAllowedInPortal(user.role)) return false;
@@ -166,6 +193,7 @@
       : 'Tìm mã đơn (#DH0123), khách hàng...';
 
     tb.innerHTML = `
+      <button type="button" class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Mở menu điều hướng">${ICONS.menu}</button>
       <div class="search-box">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input id="global-search" class="search-input" type="search" placeholder="${placeholder}" value="${globalSearch.replace(/"/g, '&quot;')}" />
@@ -206,6 +234,8 @@
       }
     };
 
+    const mmBtn = tb.querySelector('#btn-mobile-menu');
+    if (mmBtn) mmBtn.onclick = openMobileSidebar;
     tb.querySelector('#tb-notif').onclick = () => navigate('shared-notifications');
     tb.querySelector('#tb-account').onclick = () => navigate('shared-account');
   }
@@ -272,6 +302,7 @@
   }
 
   function navigate(viewId) {
+    closeMobileSidebar();
     const user = Store.getCurrentUser();
     if (!user) return boot();
     if (!isViewAllowed(user, viewId)) {
@@ -513,7 +544,12 @@
     refreshReveal
   };
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMobileSidebar();
+  });
+
   document.addEventListener('DOMContentLoaded', async () => {
+    ensureSidebarBackdrop();
     initScrollEffects();
     await Store.initRealtime(handleRemoteUpdate, handleStatusChange);
     boot();

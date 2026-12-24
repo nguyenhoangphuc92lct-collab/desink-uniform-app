@@ -174,9 +174,215 @@
     }
   }
 
+  function csvCell(val) {
+    const s = String(val == null ? '' : val).replace(/"/g, '""');
+    return `"${s}"`;
+  }
+
+  function exportOrdersCsv(orders, filenamePrefix) {
+    const list = Array.isArray(orders) ? orders : [];
+    if (!list.length) {
+      window.DesInk.App.toast('Không có đơn hàng nào để xuất báo cáo CSV.', 'error');
+      return false;
+    }
+    const headers = [
+      'Mã đơn',
+      'Khách hàng',
+      'SĐT',
+      'Sản phẩm',
+      'Màu sắc',
+      'Kiểu in',
+      'Số lượng',
+      'Trạng thái',
+      'Hạn giao',
+      'Tổng tiền (VNĐ)',
+      'Đã cọc',
+      'Đã thanh toán đủ',
+      'Ngày tạo'
+    ];
+    const rows = list.map((o) => {
+      const statusLabel = (ORDER_STATUS[o.status] && ORDER_STATUS[o.status].label) || o.status || '';
+      return [
+        o.code || '',
+        o.customerName || '',
+        o.customerPhone || '',
+        o.productName || '',
+        o.color || '',
+        o.printType || '',
+        o.totalQty || 0,
+        statusLabel,
+        o.dueDate || '',
+        o.totalAmount || 0,
+        o.depositPaid ? 'Đã cọc' : 'Chưa cọc',
+        o.remainingPaid ? 'Đã đủ' : 'Chưa đủ',
+        formatDateTime(o.createdAt)
+      ].map(csvCell).join(',');
+    });
+    const csv = '\uFEFF' + [headers.map(csvCell).join(','), ...rows].join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const pad = (n) => String(n).padStart(2, '0');
+    const d = new Date();
+    const stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${filenamePrefix || 'desink-bao-cao'}-${stamp}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    window.DesInk.App.toast(`Đã xuất ${list.length} đơn hàng ra tệp CSV.`, 'success');
+    return true;
+  }
+
+  function buildInvoiceSheetHtml(order) {
+    const qty = order.totalQty || Utils.sumSizes(order.sizes);
+    const prodTotal = qty * (order.unitPrice || 0);
+    const printTotal = qty * (order.printFeePerUnit || 0);
+    const designFee = order.designFee || 0;
+    const shippingFee = order.shippingFee || 0;
+    const totalAmount = order.totalAmount || (prodTotal + printTotal + designFee + shippingFee);
+    const depositAmount = order.depositAmount || Math.round((totalAmount * (order.depositPercent || 30)) / 100);
+    const paidDeposit = order.depositPaid ? depositAmount : 0;
+    const remain = order.remainingPaid ? 0 : Math.max(0, totalAmount - paidDeposit);
+    const statusLabel = (ORDER_STATUS[order.status] && ORDER_STATUS[order.status].label) || order.status || '';
+    const quoteCode = order.quoteCode || ('BG-' + String(order.code || order.id).replace(/[^0-9A-Z]/gi, ''));
+
+    return `
+      <div class="print-invoice-sheet">
+        <div class="print-invoice-header">
+          <div>
+            <h2 style="margin:0;color:#173368;font-size:20px">DESINK UNIFORM</h2>
+            <div style="font-size:12.5px;color:#475569">Xưởng in ấn và thiết kế đồng phục theo yêu cầu</div>
+            <div style="font-size:12px;color:#475569">desink-uniform.netlify.app</div>
+          </div>
+          <div style="text-align:right">
+            <h3 style="margin:0;font-size:16px;color:#173368">PHIẾU ĐƠN / HÓA ĐƠN</h3>
+            <div style="font-size:13px">Mã đơn: <strong>${escapeHtml(order.code)}</strong></div>
+            <div style="font-size:12.5px;color:#475569">Mã báo giá: <strong>${escapeHtml(quoteCode)}</strong></div>
+            <div style="font-size:12px;color:#475569">Ngày lập: ${formatDateTime(order.quotedAt || order.createdAt)}</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px;font-size:13px">
+          <div>
+            <strong>Khách hàng:</strong> ${escapeHtml(order.customerName || '--')}<br/>
+            <strong>Số điện thoại:</strong> ${escapeHtml(order.customerPhone || '--')}<br/>
+            <strong>Địa chỉ nhận:</strong> ${escapeHtml(order.address || '--')}
+          </div>
+          <div>
+            <strong>Trạng thái:</strong> ${escapeHtml(statusLabel)} (${order.progress || 0}%)<br/>
+            <strong>Hạn giao dự kiến:</strong> ${escapeHtml(order.dueDate || '--')}<br/>
+            <strong>Thanh toán:</strong> ${escapeHtml(order.paymentMethod || 'Chuyển khoản ngân hàng')}
+          </div>
+        </div>
+
+        <table class="print-invoice-table">
+          <thead>
+            <tr>
+              <th>Hạng mục</th>
+              <th>Chi tiết</th>
+              <th style="text-align:right">SL</th>
+              <th style="text-align:right">Đơn giá</th>
+              <th style="text-align:right">Thành tiền</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sản phẩm đồng phục</strong></td>
+              <td>${escapeHtml(order.productName || '--')} · Màu: ${escapeHtml(order.color || '--')} · Size: ${escapeHtml(Utils.sizesText(order.sizes))}</td>
+              <td style="text-align:right">${qty}</td>
+              <td style="text-align:right">${formatCurrency(order.unitPrice || 0)}</td>
+              <td style="text-align:right">${formatCurrency(prodTotal)}</td>
+            </tr>
+            <tr>
+              <td><strong>Phí in ấn</strong></td>
+              <td>${escapeHtml(order.printType || '--')} (${escapeHtml(order.printPosition || '--')})</td>
+              <td style="text-align:right">${qty}</td>
+              <td style="text-align:right">${formatCurrency(order.printFeePerUnit || 0)}</td>
+              <td style="text-align:right">${formatCurrency(printTotal)}</td>
+            </tr>
+            <tr>
+              <td><strong>Phí thiết kế</strong></td>
+              <td>Thiết kế mẫu 4 góc và chỉnh sửa</td>
+              <td style="text-align:right">1</td>
+              <td style="text-align:right">${formatCurrency(designFee)}</td>
+              <td style="text-align:right">${formatCurrency(designFee)}</td>
+            </tr>
+            <tr>
+              <td><strong>Phí vận chuyển</strong></td>
+              <td>${escapeHtml(order.shippingMethod || 'Giao hàng tiêu chuẩn')}</td>
+              <td style="text-align:right">1</td>
+              <td style="text-align:right">${formatCurrency(shippingFee)}</td>
+              <td style="text-align:right">${formatCurrency(shippingFee)}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-left:auto;max-width:320px;font-size:13.5px">
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-top:2px solid #173368">
+            <strong>Tổng giá trị đơn hàng:</strong>
+            <strong style="color:#173368">${formatCurrency(totalAmount)}</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:3px 0">
+            <span>Tiền cọc (${order.depositPercent || 30}%):</span>
+            <strong>${formatCurrency(depositAmount)} (${order.depositPaid ? 'Đã cọc' : 'Chưa cọc'})</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:3px 0">
+            <span>Còn lại cần thanh toán:</span>
+            <strong>${order.remainingPaid ? '0đ (Đã đủ)' : formatCurrency(remain)}</strong>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;padding-top:10px;border-top:1px dashed #cbd5e1;font-size:11.5px;color:#64748b;display:flex;justify-content:space-between">
+          <span>Ghi chú: Báo giá có hiệu lực 48 giờ kể từ ngày lập (không áp dụng Voucher).</span>
+          <span>Cảm ơn quý khách đã tin tưởng DesInk!</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function printInvoiceHtml(html) {
+    let pr = document.getElementById('print-root');
+    if (!pr) {
+      pr = document.createElement('div');
+      pr.id = 'print-root';
+      document.body.appendChild(pr);
+    }
+    pr.innerHTML = html;
+    document.body.classList.add('printing-invoice');
+    const cleanup = () => {
+      document.body.classList.remove('printing-invoice');
+      pr.innerHTML = '';
+      window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
+    setTimeout(() => {
+      window.print();
+      setTimeout(cleanup, 1200);
+    }, 60);
+  }
+
+  function openInvoicePrintModal(order) {
+    if (!order) return;
+    const sheetHtml = buildInvoiceSheetHtml(order);
+    window.DesInk.App.openModal(
+      `Xem trước phiếu đơn — ${order.code}`,
+      sheetHtml,
+      `
+        <button type="button" class="btn btn-ghost" onclick="window.DesInk.App.closeModal()">Đóng</button>
+        <button type="button" class="btn btn-primary" id="btn-do-print-invoice">🖨 In hóa đơn (A4)</button>
+      `
+    );
+    const btn = document.getElementById('btn-do-print-invoice');
+    if (btn) btn.onclick = () => printInvoiceHtml(sheetHtml);
+  }
+
   window.DesInk.SharedViews = {
     statusBadge,
     renderNotifications,
-    renderAccount
+    renderAccount,
+    exportOrdersCsv,
+    openInvoicePrintModal
   };
 })();
