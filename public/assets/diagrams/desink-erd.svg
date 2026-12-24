@@ -15,28 +15,29 @@
 <rect x="18" y="18" width="2364" height="88" rx="18" fill="#0F172A"/>
 <rect x="18" y="76" width="2364" height="30" fill="#0F172A"/>
 <text x="52" y="57" font-size="29" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">MÔ HÌNH THỰC THỂ - LIÊN KẾT (ERD) — HỆ THỐNG DESINK</text>
-<text x="52" y="88" font-size="15.5" fill="#CBD5E1">Hình 3.9 · 17 thực thể chuẩn hóa · 14 quan hệ khóa ngoại (FK) · 2 tham chiếu logic · Đồng bộ ANSI SQL (database/desink-schema.sql)</text>
+<text x="52" y="88" font-size="15.5" fill="#CBD5E1">Hình 3.27 · 17 thực thể chuẩn hóa · 14 quan hệ khóa ngoại (FK) · 2 tham chiếu logic · Đồng bộ ANSI SQL (database/desink-schema.sql)</text>
 <rect x="2065" y="42" width="295" height="40" rx="20" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
 <text x="2213" y="67" text-anchor="middle" font-size="14" font-weight="600" fill="#93C5FD">Không Voucher · Không Đánh giá</text>
 <rect x="44" y="122" width="2312" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
-<rect x="68" y="133" width="18" height="18" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
-<text x="94" y="147" font-size="13.5" font-weight="600" fill="#1E293B">Khách hàng &amp; Hệ thống (5)</text>
-<rect x="319.0" y="133" width="18" height="18" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
-<text x="345.0" y="147" font-size="13.5" font-weight="600" fill="#1E293B">Kho &amp; Vật tư (3)</text>
-<rect x="499.8" y="133" width="18" height="18" rx="4" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2"/>
-<text x="525.8" y="147" font-size="13.5" font-weight="600" fill="#1E293B">Sản phẩm &amp; Bảng giá (2)</text>
-<rect x="735.2" y="133" width="18" height="18" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
-<text x="761.2" y="147" font-size="13.5" font-weight="600" fill="#1E293B">Đơn hàng &amp; Thiết kế (4)</text>
-<rect x="970.6" y="133" width="18" height="18" rx="4" fill="#FFF1F2" stroke="#BE123C" stroke-width="2"/>
-<text x="996.6" y="147" font-size="13.5" font-weight="600" fill="#1E293B">Thanh toán, Hủy &amp; QC (3)</text>
-<polygon points="1525,143 1541,132 1557,143 1541,154" fill="#FEF3C7" stroke="#92400E" stroke-width="1.6"/>
-<text x="1565" y="147" font-size="13.5" fill="#334155">Quan hệ (◇)</text>
-<line x1="1673" y1="143" x2="1719" y2="143" stroke="#334155" stroke-width="2.2"/>
-<text x="1727" y="147" font-size="13.5" fill="#334155">FK bắt buộc / 1:N / 1:0..1</text>
-<line x1="1928" y1="143" x2="1974" y2="143" stroke="#64748B" stroke-width="2" stroke-dasharray="6 5"/>
-<text x="1982" y="147" font-size="13.5" fill="#334155">Tham chiếu logic (không FK)</text>
-<text x="2173" y="147" font-size="13.5" fill="#0F172A" text-decoration="underline" font-weight="700">PK</text>
-<text x="2199" y="147" font-size="13.5" fill="#334155">Khóa chính</text>
+<rect x="64" y="133" width="18" height="18" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+<text x="89" y="147" font-size="13" font-weight="600" fill="#1E293B">Khách hàng và Hệ thống (5)</text>
+<rect x="299.20000000000005" y="133" width="18" height="18" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+<text x="324.20000000000005" y="147" font-size="13" font-weight="600" fill="#1E293B">Kho và Vật liệu (3)</text>
+<rect x="484.00000000000006" y="133" width="18" height="18" rx="4" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2"/>
+<text x="509.00000000000006" y="147" font-size="13" font-weight="600" fill="#1E293B">Sản phẩm và Bảng giá (2)</text>
+<rect x="704.8000000000001" y="133" width="18" height="18" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+<text x="729.8000000000001" y="147" font-size="13" font-weight="600" fill="#1E293B">Đơn hàng và Thiết kế (4)</text>
+<rect x="925.6000000000001" y="133" width="18" height="18" rx="4" fill="#FFF1F2" stroke="#BE123C" stroke-width="2"/>
+<text x="950.6000000000001" y="147" font-size="13" font-weight="600" fill="#1E293B">Thanh toán, Hủy và QC (3)</text>
+<line x1="1450" y1="131" x2="1450" y2="155" stroke="#CBD5E1" stroke-width="1.2"/>
+<polygon points="1480,143 1496,132 1512,143 1496,154" fill="#FEF3C7" stroke="#92400E" stroke-width="1.6"/>
+<text x="1520" y="147" font-size="13.5" fill="#334155">Quan hệ (◇)</text>
+<line x1="1628" y1="143" x2="1674" y2="143" stroke="#334155" stroke-width="2.2"/>
+<text x="1682" y="147" font-size="13.5" fill="#334155">FK bắt buộc / 1:N / 1:0..1</text>
+<line x1="1883" y1="143" x2="1929" y2="143" stroke="#64748B" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1937" y="147" font-size="13.5" fill="#334155">Tham chiếu logic (không FK)</text>
+<text x="2128" y="147" font-size="13.5" fill="#0F172A" text-decoration="underline" font-weight="700">PK</text>
+<text x="2154" y="147" font-size="13.5" fill="#334155">Khóa chính</text>
 <path d="M 200 515 L 200 395" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linejoin="round"/>
 <polygon points="200,427 264,455 200,483 136,455" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
 <text x="200" y="452" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">yêu cầu</text>
@@ -56,7 +57,7 @@
 <path d="M 353 565 L 430 565 L 430 305 L 505 305" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linejoin="round"/>
 <polygon points="430,417 494,445 430,473 366,445" fill="#FEF3C7" stroke="#B45309" stroke-width="2" filter="url(#shadow)"/>
 <text x="430" y="442" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">cấu thành</text>
-<text x="430" y="457" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">phôi</text>
+<text x="430" y="457" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">sản phẩm</text>
 <rect x="356.0" y="555" width="44" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
 <text x="378" y="569.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">0..1</text>
 <rect x="470.0" y="295" width="24" height="20" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
@@ -166,7 +167,7 @@
 <rect x="48" y="200" width="305" height="195.0" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
 <rect x="48" y="200" width="305" height="48" rx="10" fill="#0F766E"/>
 <rect x="48" y="234" width="305" height="14" fill="#0F766E"/>
-<text x="200.5" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Yêu cầu nhập vật tư</text>
+<text x="200.5" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Yêu cầu nhập vật liệu</text>
 <text x="200.5" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">restock_requests</text>
 <text x="62" y="268" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
 <rect x="316.6" y="256" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
@@ -186,7 +187,7 @@
 <rect x="48" y="515" width="305" height="195.0" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
 <rect x="48" y="515" width="305" height="48" rx="10" fill="#0F766E"/>
 <rect x="48" y="549" width="305" height="14" fill="#0F766E"/>
-<text x="200.5" y="537" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Nguyên vật liệu</text>
+<text x="200.5" y="537" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Vật liệu</text>
 <text x="200.5" y="555" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">materials</text>
 <text x="62" y="583" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
 <rect x="316.6" y="571" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
@@ -224,7 +225,7 @@
 <rect x="505" y="200" width="325" height="216.5" rx="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
 <rect x="505" y="200" width="325" height="48" rx="10" fill="#6D28D9"/>
 <rect x="505" y="234" width="325" height="14" fill="#6D28D9"/>
-<text x="667.5" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Sản phẩm / Phôi áo</text>
+<text x="667.5" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Sản phẩm</text>
 <text x="667.5" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">products</text>
 <text x="519" y="268" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
 <rect x="793.6" y="256" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
@@ -289,7 +290,7 @@
 <rect x="1025" y="495" width="415" height="431.5" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
 <rect x="1025" y="495" width="415" height="48" rx="10" fill="#B45309"/>
 <rect x="1025" y="529" width="415" height="14" fill="#B45309"/>
-<text x="1232.5" y="517" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Đơn hàng &amp; YC Thiết kế</text>
+<text x="1232.5" y="517" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Đơn hàng và YC Thiết kế</text>
 <text x="1232.5" y="535" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">orders</text>
 <text x="1039" y="563" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
 <rect x="1403.6" y="551" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
@@ -387,7 +388,7 @@
 <rect x="2040" y="200" width="312" height="195.0" rx="10" fill="#FFFFFF" stroke="#BE123C" stroke-width="2.2"/>
 <rect x="2040" y="200" width="312" height="48" rx="10" fill="#BE123C"/>
 <rect x="2040" y="234" width="312" height="14" fill="#BE123C"/>
-<text x="2196.0" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Yêu cầu hủy &amp; hoàn tiền</text>
+<text x="2196.0" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Yêu cầu hủy và hoàn tiền</text>
 <text x="2196.0" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">cancel_requests</text>
 <text x="2054" y="268" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
 <rect x="2315.6" y="256" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
@@ -407,7 +408,7 @@
 <rect x="2040" y="520" width="312" height="195.0" rx="10" fill="#FFFFFF" stroke="#BE123C" stroke-width="2.2"/>
 <rect x="2040" y="520" width="312" height="48" rx="10" fill="#BE123C"/>
 <rect x="2040" y="554" width="312" height="14" fill="#BE123C"/>
-<text x="2196.0" y="542" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Thanh toán &amp; hóa đơn</text>
+<text x="2196.0" y="542" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Thanh toán và hóa đơn</text>
 <text x="2196.0" y="560" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">payments</text>
 <text x="2054" y="588" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
 <rect x="2315.6" y="576" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
@@ -427,7 +428,7 @@
 <rect x="2040" y="835" width="312" height="195.0" rx="10" fill="#FFFFFF" stroke="#BE123C" stroke-width="2.2"/>
 <rect x="2040" y="835" width="312" height="48" rx="10" fill="#BE123C"/>
 <rect x="2040" y="869" width="312" height="14" fill="#BE123C"/>
-<text x="2196.0" y="857" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Sự cố sản xuất &amp; lỗi QC</text>
+<text x="2196.0" y="857" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Sự cố sản xuất và lỗi QC</text>
 <text x="2196.0" y="875" text-anchor="middle" font-size="12" font-weight="600" fill="#E2E8F0" class="mono">incidents</text>
 <text x="2054" y="903" font-size="12.5" fill="#0F172A" class="mono" text-decoration="underline" font-weight="700">id</text>
 <rect x="2315.6" y="891" width="26.4" height="16" rx="4" fill="#FEF3C7"/>
@@ -524,6 +525,6 @@
 <text x="2060" y="1274" font-size="12" fill="#334155">• contact_messages là bảng độc lập</text>
 <text x="2060" y="1292" font-size="12" fill="#334155">  lưu form Liên hệ từ cổng khách.</text>
 <text x="2060" y="1310" font-size="12" fill="#334155">• Không còn bảng Voucher / Đánh giá.</text>
-<text x="48" y="1442" font-size="12.5" fill="#64748B">DesInk — Ứng dụng quản lý xưởng in ấn &amp; thiết kế đồng phục theo yêu cầu · Nguồn schema: database/desink-schema.sql (version 187)</text>
+<text x="48" y="1442" font-size="12.5" fill="#64748B">DesInk — Ứng dụng quản lý xưởng in ấn và thiết kế đồng phục theo yêu cầu · Nguồn schema: database/desink-schema.sql (version 192)</text>
 <text x="2352" y="1442" text-anchor="end" font-size="12.5" fill="#64748B">Bản vector SVG tương tác: desink-uniform.netlify.app/diagrams.html#erd</text>
 </svg>
